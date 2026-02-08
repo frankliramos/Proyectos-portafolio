@@ -103,9 +103,11 @@ temp/
 # data/processed/*.parquet
 
 # Model checkpoints (if too large)
-# Uncomment if models are too large:
-# models/*.pth
-# models/*.pkl
+# Large model files are excluded from repository
+models/*.pkl
+!models/feature_cols_v1.pkl
+!models/scaler_v1.pkl
+!models/scaler_fd001.pkl
 
 # Results and outputs
 # results/
