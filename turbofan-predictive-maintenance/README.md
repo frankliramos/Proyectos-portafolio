@@ -4,6 +4,8 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.0+-red.svg)](https://streamlit.io)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-orange.svg)](https://pytorch.org)
 
+[🇪🇸 Versión en Español](./README_ES.md)
+
 ## 📋 Project Overview
 
 This project implements a **predictive maintenance solution** for turbofan aircraft engines using deep learning techniques. The goal is to predict the **Remaining Useful Life (RUL)** of engines based on sensor data, enabling proactive maintenance and preventing catastrophic failures.
@@ -48,7 +50,7 @@ The dataset simulates turbofan engine degradation under various operational cond
 ## 🏗️ Project Structure
 
 ```
-Proyecto 1/
+turbofan-predictive-maintenance/
 ├── app.py                          # Streamlit dashboard application
 ├── README.md                       # This file
 ├── requirements.txt                # Python dependencies
@@ -91,7 +93,7 @@ Proyecto 1/
 1. **Clone the repository**:
 ```bash
 git clone https://github.com/frankliramos/Proyectos-portafolio.git
-cd "Proyectos-portafolio/Proyecto 1"
+cd Proyectos-portafolio/turbofan-predictive-maintenance
 ```
 
 2. **Create a virtual environment** (recommended):
@@ -308,8 +310,6 @@ predictions_df.to_csv('fleet_predictions.csv')
 
 **Franklin Ramos**
 - Portfolio: [GitHub Portfolio](https://github.com/frankliramos/Proyectos-portafolio)
-- LinkedIn: [Connect with me](#) <!-- Add your LinkedIn -->
-- Email: [Your email](#) <!-- Add your email -->
 
 ## 📄 License
 
@@ -317,9 +317,7 @@ This project is part of a data science portfolio. See `LICENSE` file for details
 
 ## 🙏 Acknowledgments
 
-- NASA Ames Research Center for the CMAPSS dataset
-- Streamlit community for the amazing dashboard framework
-- PyTorch team for the deep learning framework
+- NASA Ames Research Center for providing the CMAPSS dataset
 
 ---
 

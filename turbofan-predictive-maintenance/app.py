@@ -2,11 +2,10 @@
 """
 Streamlit Dashboard for Predictive Maintenance
 
-Dashboard interactivo para monitoreo de salud de motores turbofan
-y predicción de Remaining Useful Life (RUL).
+Interactive dashboard for monitoring turbofan engine health
+and predicting Remaining Useful Life (RUL).
 
 Author: Franklin Ramos
-Date: 2026-02-03
 """
 
 import streamlit as st
