@@ -1,89 +1,114 @@
+import json
 import streamlit as st
 import pandas as pd
 import sys
 from pathlib import Path
 
-# Add project root to path
 root_path = Path(__file__).parent
 sys.path.append(str(root_path))
 
+from src.config import BASE_DIR, MODELS_DIR
 from src.data_loader import load_raw_data
-from src.preprocessing import preprocess_data, get_train_test_splits
-from src.modeling import train_xgboost
+from src.preprocessing import get_train_test_splits, load_preprocessor, preprocess_data
+from xgboost import XGBClassifier
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# Page configuration
 st.set_page_config(
-    page_title="Sistema de Predicción de Churn", page_icon="📊", layout="wide"
+    page_title="Sistema de Predicción de Churn", layout="wide"
 )
 
 
-# Cache for data and model — combined so the model is always consistent with the data
-@st.cache_data
-def load_data_and_model():
-    df_raw = load_raw_data()
-    df_ml = preprocess_data(df_raw)
-    X_train, X_test, y_train, y_test = get_train_test_splits(df_ml)
-    model = train_xgboost(X_train, y_train, X_test, y_test)
-    return df_raw, df_ml, model, X_train, X_test, y_train, y_test
+@st.cache_resource
+def load_data_and_model(metadata_json):
+    metadata = json.loads(metadata_json)
+    model_path = MODELS_DIR / metadata["model_file"]
+    model = XGBClassifier()
+    model.load_model(model_path)
+    encoder = load_preprocessor(model_path)
 
+    df_ml = preprocess_data(load_raw_data(), encode=False)
+    _, X_test, _, y_test = get_train_test_splits(
+        df_ml,
+        target=metadata["target"],
+        test_size=metadata["test_size"],
+        random_state=metadata["random_state"],
+    )
+    probs = model.predict_proba(encoder.transform(X_test))[:, 1]
+    return model, encoder, metadata, probs, y_test
 
-# Load data and model
-df_raw, df_ml, model, X_train, X_test, y_train, y_test = load_data_and_model()
-
-# Compute predictions
-probs = model.predict_proba(X_test)[:, 1]
-
-# ======= DASHBOARD LAYOUT =======
-
-st.title("📊 Sistema de Predicción de Churn - Telecomunicaciones")
+st.title("Sistema de Predicción de Churn - Telecomunicaciones")
 st.markdown("---")
 
-# Main KPIs
-col1, col2, col3, col4 = st.columns(4)
+try:
+    results = json.loads((BASE_DIR / "results" / "metrics.json").read_text(encoding="utf-8"))
+except FileNotFoundError:
+    results = None
+    st.warning("Falta results/metrics.json. Genéralo con python -m src.pipeline.")
 
-with col1:
-    st.metric(label="📈 ROC-AUC", value="0.8448", delta="Sin fuga de datos")
+try:
+    metadata_json = (MODELS_DIR / "metadata.json").read_text(encoding="utf-8")
+    model, encoder, metadata, probs, y_test = load_data_and_model(metadata_json)
+except FileNotFoundError as error:
+    st.error(f"Falta un archivo para abrir el panel. {error}")
+    st.stop()
 
-with col2:
-    st.metric(label="🎯 Recall Churn", value="55%", delta="Moderado")
+if results is not None and results["model_file"] != metadata["model_file"]:
+    results = None
+    st.warning("Las métricas guardadas corresponden a otro modelo. Ejecuta python -m src.pipeline.")
 
-with col3:
-    st.metric(label="💰 Ahorro Anual", value="$74,076", delta="+40% vs baseline")
+if results is not None:
+    test_metrics = results["test"]
+    recall = test_metrics["classification_report"]["Churn"]["recall"]
+    col1, col2, col3 = st.columns(3)
+    col1.metric("ROC-AUC", f"{test_metrics['roc_auc']:.4f}")
+    col2.metric("Recall Churn", f"{recall:.0%}")
+    col3.metric("Tasa de Churn", f"{test_metrics['churn_rate']:.1%}")
 
-with col4:
-    churn_rate = (y_test.sum() / len(y_test)) * 100
-    st.metric(label="⚠️ Tasa de Churn", value=f"{churn_rate:.1f}%", delta="Alta")
+    scenario = results["business_scenario"]
+    low, high = scenario["net_savings_annualized"]
+    success_low, success_high = scenario["success_rate"]
+    cost_low, cost_high = scenario["offer_cost_share_of_monthly_charge"]
+    months = scenario["annualization_months"]
+    st.markdown(
+        "**Ahorro neto anualizado en test (escenario sin verificar)** "
+        f"{low:,.2f} a {high:,.2f} USD"
+    )
+    st.caption(
+        f"El escenario supone {success_low:.0%}–{success_high:.0%} de éxito en retención, "
+        f"{cost_low:.0%}–{cost_high:.0%} del cargo mensual por cada oferta "
+        f"(incluidos los falsos positivos) y {months} meses equivalentes."
+    )
 
 st.markdown("---")
 
-# Tabs for different sections
 tab1, tab2, tab3 = st.tabs(
-    ["🔍 Análisis General", "👤 Predicción Individual", "📊 Segmentación"]
+    ["Análisis General", "Predicción Individual", "Segmentación"]
 )
 
-# === TAB 1: Overall Analysis ===
 with tab1:
     st.header("Distribución de Riesgo de Churn")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        # Probability distribution
         fig, ax = plt.subplots(figsize=(8, 5))
         ax.hist(probs, bins=50, color="#FF6B6B", edgecolor="black", alpha=0.7)
         ax.set_xlabel("Probabilidad de Churn", fontsize=12)
         ax.set_ylabel("Número de Clientes", fontsize=12)
         ax.set_title("Distribución de Probabilidades de Churn", fontsize=14)
-        ax.axvline(0.5, color="red", linestyle="--", label="Umbral de Decisión")
+        ax.axvline(
+            metadata["decision_threshold"], color="red", linestyle="--", label="Umbral de Decisión"
+        )
         ax.legend()
         st.pyplot(fig)
 
     with col2:
-        # Risk segmentation
         risk_segments = pd.cut(
-            probs, bins=[0, 0.3, 0.7, 1.0], labels=["Bajo", "Medio", "Alto"]
+            probs,
+            bins=[0, 0.3, 0.7, 1.0],
+            labels=["Bajo", "Medio", "Alto"],
+            include_lowest=True,
         )
         risk_counts = risk_segments.value_counts().sort_index()
 
@@ -98,123 +123,91 @@ with tab1:
 
     st.markdown("---")
 
-    # Feature importance
-    st.subheader("📌 Variables Más Importantes")
-    feature_importance = model.get_booster().get_score(importance_type="gain")
-    feature_df = (
-        pd.DataFrame(
-            {
-                "Feature": list(feature_importance.keys()),
-                "Importance": list(feature_importance.values()),
-            }
+    if results is not None and results["feature_importance"]["gain"]:
+        st.subheader("Variables Más Importantes")
+        feature_df = pd.DataFrame(
+            results["feature_importance"]["gain"][:10], columns=["Feature", "Importance"]
         )
-        .sort_values("Importance", ascending=False)
-        .head(10)
-    )
 
-    fig, ax = plt.subplots(figsize=(10, 6))
-    sns.barplot(data=feature_df, x="Importance", y="Feature", palette="viridis", ax=ax)
-    ax.set_title("Top 10 Variables más Importantes", fontsize=14)
-    st.pyplot(fig)
+        fig, ax = plt.subplots(figsize=(10, 6))
+        sns.barplot(data=feature_df, x="Importance", y="Feature", palette="viridis", ax=ax)
+        ax.set_title("Top 10 Variables por Gain", fontsize=14)
+        st.pyplot(fig)
 
-# === TAB 2: Individual Prediction ===
 with tab2:
-    st.header("👤 Simulador de Predicción Individual")
-    st.markdown("Ingresa los datos de un cliente para predecir su riesgo de churn")
+    st.header("Simulador de Predicción Individual")
 
-    col1, col2 = st.columns(2)
+    categories = metadata["category_mapping"]
+    internet_service = st.selectbox("Internet Service", categories["Internet Service"])
+    inputs = {"Internet Service": internet_service}
 
-    with col1:
-        tenure = st.slider("Meses como cliente (Tenure)", 0, 72, 12)
-        monthly_charges = st.slider("Cargo Mensual ($)", 18, 120, 65)
-        contract = st.selectbox(
-            "Tipo de Contrato", ["Month-to-month", "One year", "Two year"]
-        )
+    with st.form("churn_prediction"):
+        columns = st.columns(2)
+        for index, name in enumerate(metadata["input_columns"]):
+            if name == "Internet Service":
+                continue
 
-    with col2:
-        internet_service = st.selectbox(
-            "Servicio de Internet", ["No", "DSL", "Fiber optic"]
-        )
-        tech_support = st.selectbox("Soporte Técnico", ["No", "Yes"])
-        dependents = st.selectbox("¿Tiene Dependientes?", ["No", "Yes"])
+            with columns[index % 2]:
+                if name in categories:
+                    options = categories[name]
+                    if internet_service == "No" and "No internet service" in options:
+                        inputs[name] = st.selectbox(
+                            name, ["No internet service"], disabled=True
+                        )
+                    else:
+                        inputs[name] = st.selectbox(
+                            name, [option for option in options if option != "No internet service"]
+                        )
+                elif name == "Senior Citizen":
+                    inputs[name] = st.selectbox(name, [0, 1])
+                elif name == "Tenure Months":
+                    inputs[name] = st.number_input(name, min_value=0, step=1)
+                else:
+                    inputs[name] = st.number_input(name, min_value=0.0)
 
-    if st.button("🔮 Predecir Riesgo"):
-        # Build a feature vector from user inputs.
-        # Features not exposed in the form use the training-set median as a neutral
-        # default (using X_train avoids any test-set leakage).
-        input_features = X_train.median().copy()
+        submitted = st.form_submit_button("Predecir Riesgo")
 
-        # Categorical encodings mirror LabelEncoder's alphabetical ordering used during
-        # preprocessing (sklearn LabelEncoder sorts unique values alphabetically).
-        contract_enc = {"Month-to-month": 0, "One year": 1, "Two year": 2}
-        internet_enc = {"DSL": 0, "Fiber optic": 1, "No": 2}
-        # Tech Support unique values sorted: No(0), No internet service(1), Yes(2).
-        # The form only exposes "No" and "Yes"; "No internet service" cannot be selected
-        # and will fall back to the training-set median when internet_service == "No".
-        tech_support_enc = {"No": 0, "Yes": 2}
-        dependents_enc = {"No": 0, "Yes": 1}
-
-        # Override with user-supplied values
-        for col, val in [
-            ("Tenure Months", tenure),
-            ("Monthly Charges", monthly_charges),
-            # Approximate Total Charges from tenure × monthly rate
-            ("Total Charges", tenure * monthly_charges),
-        ]:
-            if col in input_features.index:
-                input_features[col] = val
-
-        for col, mapping, user_val in [
-            ("Contract", contract_enc, contract),
-            ("Internet Service", internet_enc, internet_service),
-            ("Tech Support", tech_support_enc, tech_support),
-            ("Dependents", dependents_enc, dependents),
-        ]:
-            if col in input_features.index:
-                input_features[col] = mapping.get(user_val, input_features[col])
-
-        input_df = pd.DataFrame([input_features])
-        sample_prob = model.predict_proba(input_df)[0, 1]
+    if submitted:
+        input_df = pd.DataFrame([inputs], columns=metadata["input_columns"])
+        sample_prob = model.predict_proba(encoder.transform(input_df))[0, 1]
 
         st.markdown("---")
 
         if sample_prob < 0.3:
-            risk_color = "🟢"
-            risk_label = "BAJO RIESGO"
+            risk_label = "Bajo riesgo"
             recommendation = (
-                "✅ Cliente estable. Mantener estrategia de fidelización estándar."
+                "Mantener el plan de fidelización."
             )
         elif sample_prob < 0.7:
-            risk_color = "🟡"
-            risk_label = "RIESGO MEDIO"
+            risk_label = "Riesgo medio"
             recommendation = (
-                "⚠️ Monitorear. Considerar campaña de email con beneficios exclusivos."
+                "Hacer seguimiento y considerar un correo con beneficios."
             )
         else:
-            risk_color = "🔴"
-            risk_label = "ALTO RIESGO"
-            recommendation = "🚨 Acción inmediata. Contacto telefónico personalizado + oferta especial."
+            risk_label = "Alto riesgo"
+            recommendation = "Llamar cuanto antes y ofrecer un beneficio personalizado."
 
         col1, col2 = st.columns([1, 2])
 
         with col1:
             st.metric(label="Probabilidad de Churn", value=f"{sample_prob*100:.1f}%")
-            st.markdown(f"### {risk_color} {risk_label}")
+            st.markdown(f"### {risk_label}")
 
         with col2:
             st.info(recommendation)
 
-# === TAB 3: Segmentation ===
 with tab3:
-    st.header("📊 Análisis de Segmentación")
+    st.header("Análisis de Segmentación")
 
-    # Create dataframe with segments
     segment_df = pd.DataFrame(
         {
             "Probabilidad": probs,
             "Real_Churn": y_test.values,
             "Segmento": pd.cut(
-                probs, bins=[0, 0.3, 0.7, 1.0], labels=["Bajo", "Medio", "Alto"]
+                probs,
+                bins=[0, 0.3, 0.7, 1.0],
+                labels=["Bajo", "Medio", "Alto"],
+                include_lowest=True,
             ),
         }
     )
@@ -233,13 +226,12 @@ with tab3:
 
     st.markdown("---")
 
-    # Recommended strategies
-    st.subheader("🎯 Estrategias de Retención Recomendadas")
+    st.subheader("Estrategias de Retención Recomendadas")
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.markdown("### 🟢 Bajo Riesgo")
+        st.markdown("### Bajo Riesgo")
         st.markdown(
             """
         - Programa de fidelización
@@ -249,7 +241,7 @@ with tab3:
         )
 
     with col2:
-        st.markdown("### 🟡 Riesgo Medio")
+        st.markdown("### Riesgo Medio")
         st.markdown(
             """
         - Campaña de email personalizada
@@ -259,7 +251,7 @@ with tab3:
         )
 
     with col3:
-        st.markdown("### 🔴 Alto Riesgo")
+        st.markdown("### Alto Riesgo")
         st.markdown(
             """
         - Contacto telefónico inmediato

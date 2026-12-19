@@ -4,12 +4,9 @@ from src.config import RAW_DATA_PATH
 
 
 def load_raw_data():
-    """
-    Load the churn dataset from the raw folder.
-    Handles conversion of critical data types.
-    """
+    """Read the churn workbook and convert total charges to numbers."""
     if not RAW_DATA_PATH.exists():
-        raise FileNotFoundError(f"File not found at: {RAW_DATA_PATH}")
+        raise FileNotFoundError(f"File not found: {RAW_DATA_PATH}")
 
     df = pd.read_excel(RAW_DATA_PATH)
     df.columns = [col.strip() for col in df.columns]
@@ -22,13 +19,10 @@ def load_raw_data():
 
 
 def get_data_summary(df):
-    """
-    Print an executive summary of the loaded data.
-    """
-    print("✅ Data loaded successfully.")
-    print(f"📊 Total records: {df.shape[0]}")
-    print(f"🧬 Total variables: {df.shape[1]}")
-    print(f"🎯 Current churn rate: {(df['Churn Value'].mean() * 100):.2f}%")
+    print("Data loaded.")
+    print(f"Rows: {df.shape[0]}")
+    print(f"Columns: {df.shape[1]}")
+    print(f"Churn rate: {(df['Churn Value'].mean() * 100):.2f}%")
     return df.info()
 
 

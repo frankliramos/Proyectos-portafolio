@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -9,13 +8,20 @@ MODELS_DIR = BASE_DIR / "models"
 REPORTS_DIR = BASE_DIR / "reports"
 
 TARGET = "Churn Value"
+RANDOM_STATE = 42
+TEST_SIZE = 0.20
+VALIDATION_SHARE = 0.25  # Share of the data left after reserving the test set.
+EARLY_STOPPING_ROUNDS = 30
+DECISION_THRESHOLD = 0.5
+TOP_CUSTOMER_SHARE = 0.10
+CV_SPLITS = 5
+CV_REPEATS = 2
+BOOTSTRAP_SAMPLES = 1000
 
-# Columns derived from (or recorded after) the churn outcome: never use as features.
+# Exclude columns that can leak churn information.
 LEAKAGE_COLS = [
     "Churn Label",
-    "Churn Reason",  # post-mortem info or duplicate of target
-    "Churn Score",  # score correlated with churn (leaks the target)
-    "CLTV",  # derived value metric, suspected target leakage
+    "Churn Reason",  # Recorded after churn
+    "Churn Score",  # Existing churn score
+    "CLTV",  # Possible leakage from a derived metric
 ]
-
-GPU_CONFIG = {"tree_method": "gpu_hist", "device": "cuda", "predictor": "gpu_predictor"}

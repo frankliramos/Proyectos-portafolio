@@ -1,0 +1,516 @@
+{
+  "model_file": "xgboost_churn_v2_ef6c50150e73407eaff092c502d31c46.json",
+  "random_state": 42,
+  "git_sha": "e19e1d420dc4cb9de43b4e061300f255f38af4be",
+  "sha256": {
+    "dataset": "1bcbc0ccc9b352175216979102628e579cfbde2c3ff57b005de168a433122640",
+    "model": "376d717d0e50e218bff30914076d79ddd83b48e401e963dad52523b733325e5c",
+    "source_files": {
+      "src/__init__.py": "7a8f78e20312daaae675fab7a6c440c42ea83c4d43109f879bd8ec6dc94963e9",
+      "src/business_metrics.py": "40ca7f54eea02024a228a9c38fb191594cee31a482e5b3f3a7be600fad0d7289",
+      "src/config.py": "0da857849dfa52875c491ef64f2795dbad27114ebfd9d45222fda5f210d3e3cd",
+      "src/data_loader.py": "d6ae410796a0afb5b028565eabd600edec41d1f6ff0356035a24b3ec3cd6febe",
+      "src/modeling.py": "04c5bbf6b959af5188219334ff1545d5a28eec1189dd551573b6c087f6ab9138",
+      "src/pipeline.py": "c3058ef3786fe2709c462d3c7dfd07e122f63b0070e7fbc1add880de1b63d9fb",
+      "src/preprocessing.py": "8dc051b0156a56cb46e0b429a09a7aa8aaf1bbcb9d6b271437f5b3d5655aef4a"
+    }
+  },
+  "decision_threshold": 0.7368137240409851,
+  "test": {
+    "roc_auc": 0.8565540313622153,
+    "roc_auc_ci_95": [
+      0.8362889767237593,
+      0.8764619339171769
+    ],
+    "pr_auc": 0.6710822467430859,
+    "pr_auc_ci_95": [
+      0.6290520471696732,
+      0.7163238405266441
+    ],
+    "brier_score": 0.13238614797592163,
+    "precision_at_k": {
+      "k": 141,
+      "value": 0.7801418439716312
+    },
+    "confusion_matrix": [
+      [
+        1017,
+        18
+      ],
+      [
+        293,
+        81
+      ]
+    ],
+    "calibration_curve": {
+      "mean_predicted_probability": [
+        0.032561372011536506,
+        0.14606523589562562,
+        0.2490133150615765,
+        0.35049073242005846,
+        0.4471279431033779,
+        0.5431497445148704,
+        0.6427409420274708,
+        0.7481186082586646,
+        0.8528915676203641,
+        0.9194021125634512
+      ],
+      "observed_churn_rate": [
+        0.036585365853658534,
+        0.1638418079096045,
+        0.31297709923664124,
+        0.3523809523809524,
+        0.3333333333333333,
+        0.584070796460177,
+        0.6164383561643836,
+        0.765625,
+        0.7818181818181819,
+        1.0
+      ]
+    },
+    "classification_report": {
+      "No Churn": {
+        "precision": 0.7763358778625954,
+        "recall": 0.9826086956521739,
+        "f1-score": 0.8673773987206823,
+        "support": 1035.0
+      },
+      "Churn": {
+        "precision": 0.8181818181818182,
+        "recall": 0.21657754010695188,
+        "f1-score": 0.34249471458773784,
+        "support": 374.0
+      },
+      "accuracy": 0.7792760823278921,
+      "macro avg": {
+        "precision": 0.7972588480222068,
+        "recall": 0.5995931178795629,
+        "f1-score": 0.6049360566542101,
+        "support": 1409.0
+      },
+      "weighted avg": {
+        "precision": 0.7874433169537162,
+        "recall": 0.7792760823278921,
+        "f1-score": 0.7280543867506886,
+        "support": 1409.0
+      }
+    },
+    "churn_rate": 0.2654364797728886,
+    "risk_segments": {
+      "Bajo": 882,
+      "Medio": 402,
+      "Alto": 125
+    }
+  },
+  "cv": {
+    "folds": 5,
+    "repeats": 2,
+    "models": {
+      "XGBoost": {
+        "roc_auc": {
+          "mean": 0.8622036292653208,
+          "std": 0.010829221466165943
+        },
+        "pr_auc": {
+          "mean": 0.6850083109979815,
+          "std": 0.020970065683379075
+        }
+      },
+      "DummyClassifier": {
+        "roc_auc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pr_auc": {
+          "mean": 0.2653532460941748,
+          "std": 9.93453669776583e-05
+        }
+      },
+      "LogisticRegression": {
+        "roc_auc": {
+          "mean": 0.858221949518097,
+          "std": 0.009929044914836028
+        },
+        "pr_auc": {
+          "mean": 0.6765278492450186,
+          "std": 0.020797233796564583
+        }
+      }
+    }
+  },
+  "business_scenario": {
+    "verified": false,
+    "success_rate": [
+      0.15,
+      0.35
+    ],
+    "offer_cost_share_of_monthly_charge": [
+      0.1,
+      0.25
+    ],
+    "annualization_months": 12,
+    "net_savings_monthly": [
+      -1018.5499999999997,
+      1447.4924999999998
+    ],
+    "net_savings_annualized": [
+      -12222.599999999997,
+      17369.909999999996
+    ],
+    "revenue_at_risk_monthly": 6396.25
+  },
+  "feature_importance": {
+    "gain": [
+      [
+        "Contract_Month-to-month",
+        91.2155532836914
+      ],
+      [
+        "Online Security_No",
+        26.304088592529297
+      ],
+      [
+        "Internet Service_Fiber optic",
+        20.4171085357666
+      ],
+      [
+        "Dependents_Yes",
+        17.422603607177734
+      ],
+      [
+        "Tech Support_No",
+        14.956820487976074
+      ],
+      [
+        "Contract_Two year",
+        14.44110107421875
+      ],
+      [
+        "Dependents_No",
+        12.53994083404541
+      ],
+      [
+        "Internet Service_DSL",
+        11.720865249633789
+      ],
+      [
+        "Tenure Months",
+        7.172603130340576
+      ],
+      [
+        "Contract_One year",
+        7.05499267578125
+      ],
+      [
+        "Phone Service_Yes",
+        6.562526702880859
+      ],
+      [
+        "Online Security_No internet service",
+        6.063319206237793
+      ],
+      [
+        "Internet Service_No",
+        6.029207706451416
+      ],
+      [
+        "Paperless Billing_Yes",
+        5.954410076141357
+      ],
+      [
+        "Streaming TV_No",
+        5.457662105560303
+      ],
+      [
+        "Streaming Movies_Yes",
+        4.781950950622559
+      ],
+      [
+        "Streaming TV_Yes",
+        4.7640604972839355
+      ],
+      [
+        "Phone Service_No",
+        4.578981876373291
+      ],
+      [
+        "Multiple Lines_No",
+        4.567394256591797
+      ],
+      [
+        "Payment Method_Electronic check",
+        4.287779808044434
+      ],
+      [
+        "Total Charges",
+        4.095291614532471
+      ],
+      [
+        "Paperless Billing_No",
+        3.9481942653656006
+      ],
+      [
+        "Device Protection_No",
+        3.8880136013031006
+      ],
+      [
+        "Streaming Movies_No",
+        3.848463296890259
+      ],
+      [
+        "Multiple Lines_Yes",
+        3.7788310050964355
+      ],
+      [
+        "Monthly Charges",
+        3.44437313079834
+      ],
+      [
+        "Online Backup_No",
+        3.4262006282806396
+      ],
+      [
+        "Online Backup_Yes",
+        3.262887477874756
+      ],
+      [
+        "Partner_No",
+        3.1743788719177246
+      ],
+      [
+        "Partner_Yes",
+        2.941946506500244
+      ],
+      [
+        "Tech Support_Yes",
+        2.9204165935516357
+      ],
+      [
+        "Multiple Lines_No phone service",
+        2.7615537643432617
+      ],
+      [
+        "Gender_Female",
+        2.709627389907837
+      ],
+      [
+        "Online Security_Yes",
+        2.589384078979492
+      ],
+      [
+        "Senior Citizen_No",
+        2.582801580429077
+      ],
+      [
+        "Payment Method_Mailed check",
+        2.537644147872925
+      ],
+      [
+        "Senior Citizen_Yes",
+        2.4573922157287598
+      ],
+      [
+        "Gender_Male",
+        2.3758492469787598
+      ],
+      [
+        "Payment Method_Bank transfer (automatic)",
+        2.306262731552124
+      ],
+      [
+        "Payment Method_Credit card (automatic)",
+        2.1985971927642822
+      ],
+      [
+        "Device Protection_Yes",
+        2.0148909091949463
+      ]
+    ],
+    "shap_mean_abs_test": [
+      [
+        "Contract_Month-to-month",
+        0.6555485725402832
+      ],
+      [
+        "Tenure Months",
+        0.39473024010658264
+      ],
+      [
+        "Dependents_No",
+        0.3643033504486084
+      ],
+      [
+        "Monthly Charges",
+        0.23184777796268463
+      ],
+      [
+        "Online Security_No",
+        0.21024666726589203
+      ],
+      [
+        "Internet Service_Fiber optic",
+        0.1805001199245453
+      ],
+      [
+        "Contract_Two year",
+        0.1785655915737152
+      ],
+      [
+        "Tech Support_No",
+        0.1554388552904129
+      ],
+      [
+        "Total Charges",
+        0.12106628715991974
+      ],
+      [
+        "Payment Method_Electronic check",
+        0.11524483561515808
+      ],
+      [
+        "Dependents_Yes",
+        0.0753263458609581
+      ],
+      [
+        "Multiple Lines_No",
+        0.06985031813383102
+      ],
+      [
+        "Paperless Billing_No",
+        0.06809120625257492
+      ],
+      [
+        "Internet Service_DSL",
+        0.050455205142498016
+      ],
+      [
+        "Streaming TV_Yes",
+        0.04594366252422333
+      ],
+      [
+        "Partner_No",
+        0.04516160488128662
+      ],
+      [
+        "Online Backup_No",
+        0.037833280861377716
+      ],
+      [
+        "Streaming Movies_Yes",
+        0.037290774285793304
+      ],
+      [
+        "Contract_One year",
+        0.033590495586395264
+      ],
+      [
+        "Streaming TV_No",
+        0.028006695210933685
+      ],
+      [
+        "Gender_Female",
+        0.024518821388483047
+      ],
+      [
+        "Phone Service_No",
+        0.022182192653417587
+      ],
+      [
+        "Paperless Billing_Yes",
+        0.02169971913099289
+      ],
+      [
+        "Senior Citizen_No",
+        0.020358560606837273
+      ],
+      [
+        "Internet Service_No",
+        0.015438870526850224
+      ],
+      [
+        "Partner_Yes",
+        0.013639711774885654
+      ],
+      [
+        "Multiple Lines_Yes",
+        0.012561806477606297
+      ],
+      [
+        "Online Backup_Yes",
+        0.012130944058299065
+      ],
+      [
+        "Online Security_Yes",
+        0.011180990375578403
+      ],
+      [
+        "Streaming Movies_No",
+        0.011180120520293713
+      ],
+      [
+        "Phone Service_Yes",
+        0.010634960606694221
+      ],
+      [
+        "Device Protection_No",
+        0.009392870590090752
+      ],
+      [
+        "Payment Method_Credit card (automatic)",
+        0.007641329430043697
+      ],
+      [
+        "Payment Method_Mailed check",
+        0.005861347541213036
+      ],
+      [
+        "Device Protection_Yes",
+        0.005648124031722546
+      ],
+      [
+        "Online Security_No internet service",
+        0.005016873124986887
+      ],
+      [
+        "Tech Support_Yes",
+        0.004237893503159285
+      ],
+      [
+        "Payment Method_Bank transfer (automatic)",
+        0.003922782372683287
+      ],
+      [
+        "Senior Citizen_Yes",
+        0.0027262333314865828
+      ],
+      [
+        "Gender_Male",
+        0.0019598675426095724
+      ],
+      [
+        "Multiple Lines_No phone service",
+        0.0006334569188766181
+      ],
+      [
+        "Online Backup_No internet service",
+        0.0
+      ],
+      [
+        "Device Protection_No internet service",
+        0.0
+      ],
+      [
+        "Tech Support_No internet service",
+        0.0
+      ],
+      [
+        "Streaming TV_No internet service",
+        0.0
+      ],
+      [
+        "Streaming Movies_No internet service",
+        0.0
+      ]
+    ]
+  }
+}
