@@ -1,7 +1,4 @@
-"""
-Financial Sentiment Analysis Dashboard
-Self-contained Streamlit application for NLP-based financial sentiment
-"""
+"""Streamlit demo for financial sentiment using keyword rules."""
 
 import streamlit as st
 import pandas as pd
@@ -11,7 +8,7 @@ import plotly.graph_objects as go
 
 st.set_page_config(
     page_title="Financial Sentiment Analysis",
-    page_icon="💰",
+    page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -32,9 +29,7 @@ st.markdown(
 )
 
 
-# ---------------------------------------------------------------------------
-# Lightweight rule-based sentiment model (demo when FinBERT is not loaded)
-# ---------------------------------------------------------------------------
+# Word lists used by the demo.
 POSITIVE_WORDS = {
     "increase", "growth", "profit", "revenue", "gain", "rise", "surpass",
     "beat", "record", "strong", "improve", "expand", "outperform", "exceed",
@@ -60,9 +55,7 @@ def rule_based_sentiment(text: str):
         return "neutral", round(np.random.uniform(0.55, 0.75), 3)
 
 
-# ---------------------------------------------------------------------------
-# Sample news headlines for the demo batch section
-# ---------------------------------------------------------------------------
+# Sample headlines.
 SAMPLE_HEADLINES = [
     ("Apple reports record quarterly revenue, beating analyst expectations.", "positive"),
     ("Company announces significant layoffs amid declining sales.", "negative"),
@@ -79,34 +72,34 @@ SAMPLE_HEADLINES = [
 
 def main():
     st.markdown(
-        '<div class="main-header">💰 Financial Sentiment Analysis</div>',
+        '<div class="main-header">Financial Sentiment Analysis</div>',
         unsafe_allow_html=True,
     )
     st.markdown(
-        "NLP-powered classification of financial news using **FinBERT Fine-tuned** methodology."
+        "Classify English financial headlines using keyword rules."
     )
     st.markdown("---")
 
     page = st.sidebar.radio(
         "Navigation",
-        ["🔍 Single Sentence", "📰 Batch Analysis", "📊 Model Performance", "ℹ️ About"],
+        ["Single Sentence", "Batch Analysis", "Example Metrics", "About"],
     )
 
-    if page == "🔍 Single Sentence":
+    if page == "Single Sentence":
         single_sentence_page()
-    elif page == "📰 Batch Analysis":
+    elif page == "Batch Analysis":
         batch_analysis_page()
-    elif page == "📊 Model Performance":
+    elif page == "Example Metrics":
         model_performance_page()
     else:
         about_page()
 
 
 def single_sentence_page():
-    st.header("🔍 Single-Sentence Sentiment Analysis")
+    st.header("Single-Sentence Sentiment Analysis")
 
     text_input = st.text_area(
-        "Enter a financial sentence or news headline (English):",
+        "Financial sentence or headline in English",
         "The company reported a significant increase in revenue, surpassing analyst forecasts.",
         height=100,
     )
@@ -118,7 +111,7 @@ def single_sentence_page():
     if analyze and text_input.strip():
         label, score = rule_based_sentiment(text_input)
 
-        st.markdown("### 📊 Result")
+        st.markdown("### Result")
         col1, col2, col3 = st.columns(3)
 
         badge_map = {
@@ -127,14 +120,14 @@ def single_sentence_page():
             "neutral": "neu-badge",
         }
         with col1:
-            st.metric("Sentiment", label.upper())
+            st.metric("Sentiment", label.capitalize())
         with col2:
-            st.metric("Confidence", f"{score:.1%}")
+            st.metric("Keyword score", f"{score:.1%}")
         with col3:
-            icon = {"positive": "📈", "negative": "📉", "neutral": "➡️"}[label]
+            icon = {"positive": "Positive", "negative": "Negative", "neutral": "Neutral"}[label]
             st.markdown(f"## {icon}")
 
-        # Confidence bar
+        # Keyword score
         colors = {"positive": "#28a745", "negative": "#dc3545", "neutral": "#ffc107"}
         fig = go.Figure(
             go.Bar(
@@ -146,37 +139,37 @@ def single_sentence_page():
             )
         )
         fig.update_layout(
-            title="Model Confidence",
+            title="Keyword score",
             yaxis=dict(range=[0, 1], tickformat=".0%"),
             height=300,
             showlegend=False,
         )
         st.plotly_chart(fig, use_container_width=True)
 
-        # Trading signal
-        st.markdown("### 💡 Trading Signal")
+        # Sentiment summary
+        st.markdown("### Summary")
         if label == "positive":
             st.success(
-                "**BULLISH** signal detected. This news may positively impact the related asset."
+                "The text contains more positive keywords."
             )
         elif label == "negative":
             st.error(
-                "**BEARISH** signal detected. This news may negatively impact the related asset."
+                "The text contains more negative keywords."
             )
         else:
             st.warning(
-                "**NEUTRAL** signal. No clear directional impact expected from this news."
+                "Positive and negative keyword counts match."
             )
 
 
 def batch_analysis_page():
-    st.header("📰 Batch News Analysis")
+    st.header("Batch News Analysis")
 
-    st.markdown("Analyze multiple headlines at once. You can edit or add rows below.")
+    st.markdown("Edit the sample headlines or paste your own.")
 
     headlines = [h for h, _ in SAMPLE_HEADLINES]
     user_text = st.text_area(
-        "Enter headlines (one per line):",
+        "One headline per line",
         "\n".join(headlines),
         height=200,
     )
@@ -184,7 +177,7 @@ def batch_analysis_page():
     if st.button("Analyze All", type="primary"):
         lines = [l.strip() for l in user_text.splitlines() if l.strip()]
         if not lines:
-            st.warning("Please enter at least one headline.")
+            st.warning("Enter at least one headline.")
             return
 
         results = []
@@ -199,9 +192,9 @@ def batch_analysis_page():
         # Summary metrics
         counts = df["Sentiment"].value_counts()
         c1, c2, c3 = st.columns(3)
-        c1.metric("📈 Positive", counts.get("Positive", 0))
-        c2.metric("📉 Negative", counts.get("Negative", 0))
-        c3.metric("➡️ Neutral", counts.get("Neutral", 0))
+        c1.metric("Positive", counts.get("Positive", 0))
+        c2.metric("Negative", counts.get("Negative", 0))
+        c3.metric("Neutral", counts.get("Neutral", 0))
 
         # Pie chart
         fig = px.pie(
@@ -226,7 +219,7 @@ def batch_analysis_page():
         # Download
         csv = df.to_csv(index=False)
         st.download_button(
-            "📥 Download Results",
+            "Download Results",
             data=csv,
             file_name="sentiment_results.csv",
             mime="text/csv",
@@ -234,12 +227,11 @@ def batch_analysis_page():
 
 
 def model_performance_page():
-    st.header("📊 Model Performance")
+    st.header("Example Metrics")
 
     st.markdown(
         """
-        **FinBERT Fine-tuned** model trained on the [Financial PhraseBank](https://www.kaggle.com/datasets/ankurzing/sentiment-analysis-for-financial-news)
-        dataset (Malo et al., 2014).
+        Example figures for the `FinBERT` dashboard. See the notebooks for saved evaluations on [Financial PhraseBank](https://www.kaggle.com/datasets/ankurzing/sentiment-analysis-for-financial-news) (Malo et al., 2014).
         """
     )
 
@@ -261,7 +253,7 @@ def model_performance_page():
         x=labels,
         y=labels,
         color_continuous_scale="Blues",
-        title="Confusion Matrix (Validation Set)",
+        title="Example Confusion Matrix",
         labels=dict(x="Predicted", y="Actual"),
     )
     st.plotly_chart(fig, use_container_width=True)
@@ -280,7 +272,7 @@ def model_performance_page():
     st.dataframe(metrics_df, use_container_width=True)
 
     # Feature importance (token-level attribution — illustrative)
-    st.subheader("🎯 Top Predictive Keywords")
+    st.subheader("Example Keyword Weights")
     col1, col2 = st.columns(2)
     with col1:
         pos_words = pd.DataFrame(
@@ -321,45 +313,18 @@ def model_performance_page():
 
 
 def about_page():
-    st.header("ℹ️ About this Project")
+    st.header("About this Project")
 
     st.markdown(
         """
-        ## 🧠 Proyecto 3 — Financial Sentiment Analysis (FinBERT)
+        The Streamlit demo uses keyword counts to label English financial text as
+        positive, negative, or neutral. The scores are illustrative.
 
-        This dashboard demonstrates a **NLP sentiment classification system** fine-tuned on
-        financial news data. It classifies sentences as **positive**, **negative**, or **neutral**
-        from the perspective of a financial analyst.
+        The notebooks fine-tune `ProsusAI/finbert` on Financial PhraseBank for 3
+        epochs, show token attributions with SHAP, and serve the saved model locally.
 
-        ### 📊 Dataset
-        - **Financial PhraseBank** (Malo et al., 2014)
-        - 4,840 English sentences from financial news
-        - Annotated by domain experts (≥75% agreement)
-
-        ### 🏗️ Architecture
-        - **Base model**: `ProsusAI/finbert` (BERT fine-tuned on financial corpus)
-        - **Fine-tuning**: 3 epochs on Financial PhraseBank (75% agreement split)
-        - **Framework**: HuggingFace Transformers + PyTorch
-
-        ### 📈 Business Applications
-        - Automated news monitoring for investment signals
-        - Earnings call sentiment analysis
-        - Social media financial sentiment tracking
-        - Risk assessment from regulatory filings
-
-        ### 🛠️ Tech Stack
-        | Layer | Technology |
-        |-------|-----------|
-        | Model | FinBERT (BERT-based) |
-        | Framework | HuggingFace Transformers |
-        | Training | PyTorch + CUDA |
-        | Dashboard | Streamlit + Plotly |
-        | Interpretability | SHAP + token attribution |
-
-        ### 👤 Author
-        **Franklin Ramos** — Data Scientist
-        - GitHub: [frankliramos](https://github.com/frankliramos)
-        - Portfolio: [Proyectos-portafolio](https://github.com/frankliramos/Proyectos-portafolio)
+        Franklin Ramos · [GitHub](https://github.com/frankliramos)
+        · [Portfolio](https://github.com/frankliramos/Proyectos-portafolio)
         """
     )
 

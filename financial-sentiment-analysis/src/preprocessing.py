@@ -1,6 +1,4 @@
-"""
-Data preprocessing functions for customer churn prediction
-"""
+"""Data preprocessing functions for customer churn prediction."""
 
 import pandas as pd
 import numpy as np
@@ -10,20 +8,10 @@ from .config import NUMERIC_FEATURES, CATEGORICAL_FEATURES, BINARY_FEATURES, TAR
 
 
 def preprocess_data(df, fit_scaler=True, scaler=None):
-    """
-    Preprocess customer data for modeling
-    
-    Args:
-        df: Input DataFrame
-        fit_scaler: Whether to fit a new scaler or use existing
-        scaler: Existing scaler object (if fit_scaler=False)
-        
-    Returns:
-        tuple: (processed_df, scaler)
-    """
+    """Encode categories and scale numeric columns, returning the scaler for reuse."""
     df = df.copy()
     
-    # Handle missing values if any
+    # Fill missing numeric values with the median.
     df = df.fillna(df.median(numeric_only=True))
     
     # One-hot encode categorical features
@@ -42,17 +30,7 @@ def preprocess_data(df, fit_scaler=True, scaler=None):
 
 
 def split_data(df, test_size=0.2, random_state=42):
-    """
-    Split data into train and test sets with stratification
-    
-    Args:
-        df: Input DataFrame
-        test_size: Proportion of test set
-        random_state: Random seed
-        
-    Returns:
-        tuple: (X_train, X_test, y_train, y_test)
-    """
+    """Split features and labels while preserving class proportions."""
     if TARGET not in df.columns:
         raise ValueError(f"Target column '{TARGET}' not found in DataFrame")
     
@@ -67,17 +45,7 @@ def split_data(df, test_size=0.2, random_state=42):
 
 
 def handle_class_imbalance(X_train, y_train, method='smote'):
-    """
-    Handle class imbalance using SMOTE or other techniques
-    
-    Args:
-        X_train: Training features
-        y_train: Training labels
-        method: Method to use ('smote' or 'class_weights')
-        
-    Returns:
-        tuple: (X_resampled, y_resampled) or (X_train, y_train, class_weights)
-    """
+    """Resample with SMOTE or return class weights."""
     if method == 'smote':
         try:
             from imblearn.over_sampling import SMOTE

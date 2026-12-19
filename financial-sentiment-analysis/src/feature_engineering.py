@@ -1,21 +1,11 @@
-"""
-Feature engineering functions for customer churn prediction
-"""
+"""Feature engineering functions for customer churn prediction."""
 
 import pandas as pd
 import numpy as np
 
 
 def create_derived_features(df):
-    """
-    Create new features from existing ones
-    
-    Args:
-        df: Input DataFrame
-        
-    Returns:
-        DataFrame with new features
-    """
+    """Add customer features to a copy of the data."""
     df = df.copy()
     
     # Balance to salary ratio
@@ -64,16 +54,7 @@ def create_derived_features(df):
 
 
 def select_features(df, feature_list=None):
-    """
-    Select specific features for modeling
-    
-    Args:
-        df: Input DataFrame
-        feature_list: List of features to keep (None = keep all)
-        
-    Returns:
-        DataFrame with selected features
-    """
+    """Keep the requested columns that exist in the data."""
     if feature_list is None:
         return df
     
@@ -87,16 +68,7 @@ def select_features(df, feature_list=None):
 
 
 def create_interaction_features(df, feature_pairs=None):
-    """
-    Create interaction features between specified pairs
-    
-    Args:
-        df: Input DataFrame
-        feature_pairs: List of tuples (feature1, feature2) to interact
-        
-    Returns:
-        DataFrame with interaction features
-    """
+    """Multiply each pair of columns when both are present."""
     if feature_pairs is None:
         # Default interactions
         feature_pairs = [

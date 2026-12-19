@@ -1,13 +1,5 @@
 # src/inference.py
-"""
-Inference Engine for RUL Prediction
-
-This module provides the RULInference class to generate Remaining Useful Life
-(RUL) predictions using the trained LSTM model.
-
-Author: Franklin Ramos
-Date: 2026-02-03
-"""
+"""Load the saved LSTM and estimate RUL from engine data."""
 
 import torch
 import numpy as np
@@ -27,40 +19,10 @@ logger = logging.getLogger(__name__)
 
 
 class RULInference:
-    """
-    Inference engine for Remaining Useful Life (RUL) predictions.
-
-    This class encapsulates the trained LSTM model, scaler, and metadata
-    required to generate RUL predictions on engine sensor data.
-
-    Attributes:
-        project_root (Path): Project root path.
-        device (torch.device): Inference device (CPU or CUDA).
-        scaler (StandardScaler): Scaler for feature normalization.
-        feature_cols (list): Expected feature column names.
-        model (LSTMPredictor): Loaded LSTM model.
-
-    Example:
-        >>> from pathlib import Path
-        >>> inference_engine = RULInference(Path("."))
-        >>> engine_data = df[df['id'] == 42].sort_values('cycle')
-        >>> rul = inference_engine.predict(engine_data)
-        >>> print(f"Predicted RUL: {rul:.1f} cycles")
-        Predicted RUL: 52.3 cycles
-    """
+    """Inference engine for Remaining Useful Life (RUL) predictions."""
 
     def __init__(self, project_root: Union[str, Path]):
-        """
-        Initialize the inference engine by loading model artifacts.
-
-        Args:
-            project_root (Union[str, Path]): Project root path where
-                'models/' and 'data/' directories live.
-
-        Raises:
-            FileNotFoundError: If model files are missing.
-            RuntimeError: If the model fails to load.
-        """
+        """Initialize the inference engine by loading model artifacts."""
         self.project_root = Path(project_root)
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -68,7 +30,7 @@ class RULInference:
         logger.info(f"Project root: {self.project_root}")
 
         try:
-            # 1. Load metadata and scaler
+            # Load metadata and scaler
             scaler_path = self.project_root / "models" / "scaler_v1.pkl"
             feature_cols_path = self.project_root / "models" / "feature_cols_v1.pkl"
             model_path = self.project_root / "models" / "lstm_model_v1.pth"
@@ -84,7 +46,7 @@ class RULInference:
             logger.info(f"Scaler loaded: {scaler_path.name}")
             logger.info(f"Expected features: {len(self.feature_cols)} columns")
 
-            # 2. Initialize and load the model
+            # Initialize and load the model
             input_dim = len(self.feature_cols)
             self.model = LSTMPredictor(input_dim=input_dim, hidden_dim=64, num_layers=2)
             self.model.load_state_dict(
@@ -107,34 +69,7 @@ class RULInference:
     def predict(
         self, engine_data: pd.DataFrame, sequence_length: int = 30
     ) -> Optional[float]:
-        """
-        Predict RUL for an engine given its historical data.
-
-        Args:
-            engine_data (pd.DataFrame): Engine data with at least 'sequence_length'
-                rows and all columns in 'feature_cols'.
-            sequence_length (int, optional): Number of consecutive cycles to use
-                for prediction. Default: 30.
-
-        Returns:
-            Optional[float]: Predicted RUL in cycles (>= 0), or None if there is
-                not enough data.
-
-        Raises:
-            ValueError: If required columns are missing in engine_data.
-            RuntimeError: If inference fails.
-
-        Notes:
-            - DataFrame must be sorted by cycle.
-            - If len(engine_data) < sequence_length, returns None.
-            - Negative predictions are clipped to 0.
-
-        Example:
-            >>> engine_data = df[df['id'] == 1].sort_values('cycle')
-            >>> rul = inference_engine.predict(engine_data, sequence_length=30)
-            >>> if rul is not None:
-            ...     print(f"RUL: {rul:.1f} cycles")
-        """
+        """Predict RUL for an engine given its historical data."""
         try:
             # Validation: enough data
             if len(engine_data) < sequence_length:
@@ -186,23 +121,7 @@ class RULInference:
     def predict_batch(
         self, engine_ids: list, data_df: pd.DataFrame, sequence_length: int = 30
     ) -> dict:
-        """
-        Predict RUL for multiple engines.
-
-        Args:
-            engine_ids (list): List of engine IDs.
-            data_df (pd.DataFrame): DataFrame with data for all engines.
-            sequence_length (int, optional): Sequence length. Default: 30.
-
-        Returns:
-            dict: Dictionary {engine_id: rul_prediction}.
-                  Values are None for engines without enough data.
-
-        Example:
-            >>> results = inference_engine.predict_batch([1, 2, 3], df)
-            >>> print(results)
-            {1: 45.3, 2: 78.2, 3: 12.5}
-        """
+        """Predict RUL for multiple engines."""
         results = {}
         logger.info(f"Batch prediction for {len(engine_ids)} engines")
 

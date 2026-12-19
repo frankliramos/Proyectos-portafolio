@@ -3,8 +3,7 @@
 ## English
 
 ### Overview
-This project includes scripts to prepare the NASA CMAPSS FD001 dataset for
-both model training and dashboard visualization.
+The scripts turn the NASA CMAPSS FD001 text files into two Parquet files.
 
 ### Raw Data Files (data/raw/)
 - `train_FD001.txt`: Training data (100 engines, ~20,631 cycles)
@@ -12,8 +11,8 @@ both model training and dashboard visualization.
 - `RUL_FD001.txt`: True RUL values for the test set
 
 ### Processed Data (data/processed/)
-- `fd001_prepared.parquet`: Prepared training data (ALL cycles)
-- `fd001_test_prepared.parquet`: Prepared test data (ALL cycles)
+- `fd001_prepared.parquet`: Prepared training data (all cycles)
+- `fd001_test_prepared.parquet`: Prepared test data (all cycles)
 
 ### Preparation Scripts
 
@@ -25,7 +24,7 @@ Steps:
 1. Load `train_FD001.txt`
 2. Compute RUL per cycle
 3. Rename columns (`s_N` -> `sensor_N`, `op_N` -> `op_setting_N`)
-4. Save to `fd001_prepared.parquet` with ALL cycles
+4. Save to `fd001_prepared.parquet` with all cycles
 
 2. `prepare_test_data.py`
 ```bash
@@ -35,7 +34,7 @@ Steps:
 1. Load `test_FD001.txt` and `RUL_FD001.txt`
 2. Attach true RUL per engine and propagate backward
 3. Rename columns for consistency
-4. Save to `fd001_test_prepared.parquet` with ALL cycles
+4. Save to `fd001_test_prepared.parquet` with all cycles
 
 3. `prepare_all_data.py`
 ```bash
@@ -45,8 +44,8 @@ Runs both scripts in sequence.
 
 ### Important: Dashboard vs Model Evaluation
 
-Dashboard data includes ALL cycles for full time-series visualization.
-For evaluation, always filter to the last cycle:
+Dashboard data includes all cycles for full time-series visualization.
+The Random Forest notebook evaluates one prediction per engine at its final observed cycle. Select those rows with:
 ```python
 test_last_cycles = test_data.groupby('unit_id').tail(1)
 ```
@@ -64,7 +63,7 @@ python prepare_all_data.py
 
 ---
 
-# Guia de Preparacion de Datos
+# Guía de preparación de Datos
 
 ## Descripción General
 
@@ -78,8 +77,8 @@ Este proyecto incluye scripts para preparar los datos del dataset NASA CMAPSS FD
 - `RUL_FD001.txt`: Valores reales de RUL para el conjunto de prueba
 
 ### Datos Procesados (data/processed/)
-- `fd001_prepared.parquet`: Datos de entrenamiento preparados (TODOS los ciclos)
-- `fd001_test_prepared.parquet`: Datos de prueba preparados (TODOS los ciclos)
+- `fd001_prepared.parquet`: Datos de entrenamiento preparados (todos los ciclos)
+- `fd001_test_prepared.parquet`: Datos de prueba preparados (todos los ciclos)
 
 ## Scripts de Preparación
 
@@ -93,7 +92,7 @@ Proceso:
 1. Carga train_FD001.txt
 2. Calcula RUL para cada ciclo: `RUL = max(time_cycles) - time_cycles`
 3. Renombra columnas: `s_1` → `sensor_1`, `op_1` → `op_setting_1`
-4. Guarda como fd001_prepared.parquet con **TODOS los ciclos**
+4. Guarda como fd001_prepared.parquet con **todos los ciclos**
 
 ### 2. prepare_test_data.py
 Prepara los datos de prueba:
@@ -105,7 +104,7 @@ Proceso:
 1. Carga test_FD001.txt y RUL_FD001.txt
 2. Asigna RUL real a cada ciclo usando el valor final conocido
 3. Renombra columnas para consistencia
-4. Guarda como fd001_test_prepared.parquet con **TODOS los ciclos**
+4. Guarda como fd001_test_prepared.parquet con **todos los ciclos**
 
 ### 3. prepare_all_data.py
 Ejecuta ambos scripts en secuencia:
@@ -113,26 +112,23 @@ Ejecuta ambos scripts en secuencia:
 python prepare_all_data.py
 ```
 
-## ⚠️ IMPORTANTE: Diferencia entre Dashboard y Evaluación de Modelos
+## Ciclos que usan el panel y los notebooks
 
 ### Para el Dashboard (app.py)
-Los archivos procesados incluyen **TODOS los ciclos** de cada motor para:
+Los archivos procesados incluyen **todos los ciclos** de cada motor para:
 - Visualizar la evolución temporal de sensores
 - Mostrar el historial completo de cada motor
 - Permitir análisis de tendencias
 - Mostrar diferentes estados de salud a lo largo del tiempo
 
 ### Para Evaluación de Modelos (notebooks)
-En los notebooks de entrenamiento, **debes filtrar al último ciclo** usando:
+El notebook de Random Forest evalúa una predicción por motor en su último ciclo observado. Para seleccionar esas filas:
 ```python
 # Para evaluación del modelo, usar solo el último ciclo de cada motor
 test_last_cycles = test_data.groupby('unit_id').tail(1)
 ```
 
-Esto es porque:
-- En un escenario real, solo predices el RUL una vez al final
-- Las métricas (MAE, RMSE, R²) se calculan sobre predicciones finales
-- Evita inflar artificialmente las métricas con múltiples predicciones del mismo motor
+El cálculo de MAE, RMSE y R² usa esas predicciones finales. El LSTM necesita una ventana de ciclos para cada predicción.
 
 ## Estructura de Datos
 
@@ -172,14 +168,14 @@ if 'time_cycles' in df.columns:
 - RUL mínimo: ~7 ciclos
 - RUL máximo: ~340 ciclos
 - Distribución de estados (último ciclo):
-  - 🔴 Críticos (RUL < 30): ~25%
-  - 🟡 Precaución (30-70): ~17%
-  - 🟢 Saludables (RUL ≥ 70): ~58%
+  - Críticos (RUL < 30): ~25%
+  - Precaución (30-70): ~17%
+  - Saludables (RUL ≥ 70): ~58%
 
 ## Solución de Problemas
 
 ### Problema: Dashboard muestra 100% motores críticos
-**Causa**: Archivo procesado contiene solo el último ciclo de cada motor (100 filas)
+Comprueba si el panel está leyendo entrenamiento o si el archivo procesado contiene solo 100 filas, una por motor. El panel necesita el historial de prueba.
 
 **Solución**: Ejecutar los scripts de preparación para regenerar los datos con todos los ciclos:
 ```bash
@@ -210,7 +206,7 @@ print(feature_cols)  # Debe mostrar 24 columnas
    import pandas as pd
    df = pd.read_parquet('data/processed/fd001_test_prepared.parquet')
    ```
-4. NO es necesario feature engineering adicional para usar el modelo LSTM entrenado
+4. No hace falta feature engineering adicional para usar el modelo LSTM entrenado
 5. El modelo espera exactamente 24 features: 3 op_settings + 21 sensores
 
 ## Referencias

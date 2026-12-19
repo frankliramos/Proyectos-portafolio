@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""
-Prepare All Data for Dashboard and Analysis
-
-This script runs the full preparation of training and test data.
-
-Author: Franklin Ramos
-Date: 2026-02-04
-"""
+"""Prepare the FD001 training and test Parquet files."""
 
 import sys
 from pathlib import Path

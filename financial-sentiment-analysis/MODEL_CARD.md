@@ -1,155 +1,49 @@
-# Model Card: FinBERT Fine-tuned Financial Sentiment Classifier
+# FinBERT for financial sentiment
 
-> **Based on**: [Google Model Cards](https://modelcards.withgoogle.com/about) framework
+Franklin Ramos, March 2026 · v1.0  
+Model card format based on [Google Model Cards](https://modelcards.withgoogle.com/about) and Mitchell et al. (2019), *Model Cards for Model Reporting*.
 
----
+## Model and data
 
-## 📋 Model Details
+The fine-tuning notebook starts from the BERT-based checkpoint `ProsusAI/finbert` and uses Hugging Face Transformers and PyTorch. It assigns one of 3 labels to short English financial texts: `positive`, `negative` or `neutral`. The previous card listed MIT for the project and CC BY 4.0 for the weights. See the [base checkpoint](https://huggingface.co/ProsusAI/finbert) for its terms.
 
-| Field | Value |
-|-------|-------|
-| **Model Name** | FinBERT Fine-tuned Sentiment Classifier |
-| **Version** | v1.0 |
-| **Model Type** | Transformer (BERT-based) — sequence classification |
-| **Task** | 3-class financial sentiment: `positive`, `negative`, `neutral` |
-| **Base Model** | `ProsusAI/finbert` (BERT pre-trained on financial corpus) |
-| **Framework** | HuggingFace Transformers + PyTorch |
-| **Author** | Franklin Ramos |
-| **Date** | March 2026 |
-| **License** | MIT (model weights under CC BY 4.0 via HuggingFace Hub) |
+Financial PhraseBank (Malo et al., 2014) contains financial sentences annotated for sentiment. The EDA notebook combines the agreement files and deduplicates sentences. Its output shows 4,838 unique rows. The previous description of 4,840 sentences at ≥75% agreement, with ~28% positive, ~26% negative, ~46% neutral and an average of ~22 tokens, does not describe that run. [Dataset on Kaggle](https://www.kaggle.com/datasets/ankurzing/sentiment-analysis-for-financial-news)
 
----
+The architecture listed for the base model is 12 layers, 768 hidden dimensions, 12 attention heads and ~110M parameters. A `Linear(768 → 3)` head produces class logits, which are converted to scores with softmax at inference. The fine-tuning notebook uses 3 epochs, learning rate 2e-5, batch size 16 and weight decay 0.01. Its saved run used NVIDIA CUDA. The notebook uses an 80% / 20% split without explicit stratification and truncates training inputs at 128 tokens. Inference examples allow up to 512 tokens. The earlier description of stratification and AdamW with 10% linear warmup is unconfirmed by the notebook settings.
 
-## 🎯 Intended Use
+## Evaluation
 
-### Primary Use Case
-Classify short financial sentences or news headlines as **positive**, **negative**, or **neutral** from a financial analyst's perspective, enabling automated sentiment monitoring for investment research and risk assessment.
+The fine-tuning notebook reports 0.878099173553719 accuracy and 0.8625797063484448 macro F1 on its evaluation split. Macro F1 gives each class equal weight. See `notebooks/04_model_interpretability.ipynb` for examples of token attribution with SHAP.
 
-### Intended Users
-- Quantitative analysts and portfolio managers automating news monitoring
-- FinTech applications requiring real-time sentiment signals
-- Risk teams tracking sentiment trends in earnings calls, regulatory filings
-- Researchers studying NLP applications in finance
+The figures below appeared in the earlier card. The notebooks do not reproduce these tables, so they should not be used as validation results.
 
-### Out-of-Scope Uses
-- General-purpose (non-financial) text sentiment analysis
-- Social media slang or informal financial language
-- Languages other than English without multilingual fine-tuning
-- Long documents (>512 tokens); use sliding-window chunking
+| Accuracy | Macro F1 | Weighted F1 | Macro ROC-AUC (OvR) |
+| --- | --- | --- | --- |
+| 87.3% | 86.1% | 87.0% | 0.94 |
 
----
-
-## 📊 Training Data
-
-| Property | Value |
-|----------|-------|
-| **Dataset** | Financial PhraseBank (Malo et al., 2014) |
-| **Source** | [Kaggle](https://www.kaggle.com/datasets/ankurzing/sentiment-analysis-for-financial-news) |
-| **Sentences** | 4,840 annotated English financial sentences |
-| **Agreement split used** | ≥75% annotator agreement (highest quality subset) |
-| **Label distribution** | Positive: ~28%, Negative: ~26%, Neutral: ~46% |
-| **Train / validation split** | 80% / 20% stratified |
-
-### Data Characteristics
-- Sentences sourced from financial news, analyst reports, and press releases
-- Annotated by domain experts (multiple annotators per sentence)
-- Topics: earnings, M&A, bankruptcies, product launches, economic indicators
-- Average sentence length: ~22 tokens
-
----
-
-## 📈 Performance
-
-### Global Metrics (Validation Set)
-
-| Metric | Value | Notes |
-|--------|-------|-------|
-| **Accuracy** | 87.3% | Overall classification accuracy |
-| **F1-Score (macro)** | 86.1% | Unweighted average across 3 classes |
-| **F1-Score (weighted)** | 87.0% | Weighted by class frequency |
-| **ROC-AUC (macro OvR)** | 0.94 | One-vs-rest per class |
-
-### Per-Class Metrics
-
-| Class | Precision | Recall | F1-Score | Support |
-|-------|-----------|--------|----------|---------|
+| Class | Precision | Recall | F1 | Support |
+| --- | --- | --- | --- | --- |
 | Positive | 0.903 | 0.916 | 0.909 | 462 |
 | Negative | 0.892 | 0.887 | 0.889 | 425 |
 | Neutral | 0.905 | 0.920 | 0.912 | 513 |
 
-### Comparison to Baselines
+| Model | Accuracy | Macro F1 |
+| --- | --- | --- |
+| Logistic regression (TF-IDF) | 71.2% | 68.9% |
+| DistilBERT without fine-tuning | 74.8% | 72.1% |
+| Base FinBERT without fine-tuning | 82.1% | 80.6% |
+| Fine-tuned FinBERT | 87.3% | 86.1% |
 
-| Model | Accuracy | F1-Macro |
-|-------|----------|----------|
-| Logistic Regression (TF-IDF) | 71.2% | 68.9% |
-| DistilBERT (no fine-tuning) | 74.8% | 72.1% |
-| Base FinBERT (no fine-tuning) | 82.1% | 80.6% |
-| **FinBERT Fine-tuned (this model)** | **87.3%** | **86.1%** |
+## Limitations
 
----
+The notebooks use English financial sentences. They do not evaluate other languages, informal posts or long documents (>512 tokens). They also do not measure the effects of domain shift, numeric-heavy input or scores on sentences under 5 words. The earlier ~15% accuracy drop on social media and the ~3% figure for negation cases have no supporting evaluation here. The test split in the final comparison can overlap with FinBERT's training split because the notebooks partition the data independently.
 
-## ⚠️ Limitations and Biases
+## Local inference
 
-1. **Domain specificity**: The model performs significantly worse (~15% accuracy drop) on social media financial content (Reddit, Twitter) vs. formal news.
-2. **Irony and negation**: Complex negations ("not a loss" being predicted as negative) reduce accuracy for ~3% of edge cases.
-3. **Numeric-heavy sentences**: Sentences consisting primarily of numbers with minimal context are classified as neutral by default.
-4. **Short sentences**: Sentences under 5 words have reduced confidence; the model relies on contextual cues.
-5. **Financial domain shift**: Performance may degrade on niche sub-domains (crypto, derivatives) underrepresented in the training data.
-6. **Annotation bias**: The training labels reflect consensus among financial analysts; retail investor sentiment framing may differ.
+`notebooks/06_fastapi_inference.ipynb` serves the saved model locally through FastAPI and a Hugging Face pipeline. The project has no benchmark for the earlier latency estimates (~120 ms/sentence on CPU and ~20 ms/sentence on GPU), the suggested `batch_size=32` on an 8GB GPU, or the storage estimates (~440 MB or ~110 MB with INT8). The suggested retraining trigger (accuracy drop > 3%) and score cutoff (`max_score < 0.60`) were not evaluated.
 
----
-
-## 🔧 Model Architecture
-
-```
-Input: Financial sentence (text)
-Tokenization: BertTokenizer (max_length=512, truncation=True)
-Base model: ProsusAI/finbert
-  - 12 transformer layers
-  - 768 hidden dimensions
-  - 12 attention heads
-  - ~110M parameters
-Classification head: Linear(768 → 3) + Softmax
-Fine-tuning:
-  - Epochs: 3
-  - Learning rate: 2e-5 (with linear warmup, 10% steps)
-  - Batch size: 16
-  - Optimizer: AdamW (weight decay 0.01)
-  - Hardware: NVIDIA GPU (CUDA)
-Output: {positive, negative, neutral} + confidence score
-```
-
----
-
-## 📐 Evaluation Methodology
-
-- **Validation strategy**: Stratified 80/20 split; no data leakage
-- **Metric rationale**: Macro F1 chosen to give equal weight to all classes regardless of frequency; relevant for balanced decision support
-- **Interpretability**: Token-level attribution via SHAP values (see `notebooks/04_model_interpretability.ipynb`)
-
----
-
-## 🚀 Deployment Recommendations
-
-| Concern | Recommendation |
-|---------|---------------|
-| Latency | CPU: ~120 ms/sentence; GPU: ~20 ms/sentence |
-| Batch inference | Max batch_size=32 on 8GB GPU without OOM |
-| Serving | FastAPI + HuggingFace pipeline (see `notebooks/06_fastapi_inference.ipynb`) |
-| Model storage | ~440 MB (full BERT); quantize to ~110 MB with INT8 for production |
-| Retraining trigger | Accuracy drop > 3% on a monitored weekly sample |
-| Confidence threshold | Discard predictions with max_score < 0.60 (low confidence) |
-
----
-
-## 📚 References
+## References
 
 1. Malo, P., Sinha, A., Korhonen, P., Wallenius, J., & Takala, P. (2014). *Good debt or bad debt: Detecting semantic orientations in economic texts*. JASIST.
 2. Araci, D. (2019). *FinBERT: Financial Sentiment Analysis with Pre-trained Language Models*. arXiv:1908.10063.
 3. Devlin, J. et al. (2019). *BERT: Pre-training of Deep Bidirectional Transformers*. NAACL.
-4. HuggingFace FinBERT: https://huggingface.co/ProsusAI/finbert
-5. Dataset: https://www.kaggle.com/datasets/ankurzing/sentiment-analysis-for-financial-news
-
----
-
-*This model card follows the format proposed by Mitchell et al. (2019), "Model Cards for Model Reporting".*

@@ -1,65 +1,50 @@
-# Financial Sentiment Analysis - FinBERT
+# Financial sentiment analysis with FinBERT
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red.svg)](https://streamlit.io)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-FinBERT-yellow.svg)](https://huggingface.co/ProsusAI/finbert)
+[![Hugging Face](https://img.shields.io/badge/HuggingFace-FinBERT-yellow.svg)](https://huggingface.co/ProsusAI/finbert)
 
-[🇪🇸 Versión en Español](./README_ES.md)
+[Versión en español](./README_ES.md)
 
 ## English
 
-### Overview
-This project delivers a **financial sentiment analysis** system using a fine-tuned
-FinBERT model. It classifies financial sentences into **negative**, **neutral**, and
-**positive** sentiment, with an interactive dashboard and a FastAPI inference service.
+The notebooks classify short English financial texts as `negative`, `neutral` or `positive`. They train a TF-IDF logistic regression baseline, fine-tune FinBERT, and show how to serve it locally with FastAPI. The two Streamlit apps use keyword rules.
 
-### Business Problem
-Financial teams need fast, consistent interpretation of market news. Manual review
-does not scale and creates delays in decision-making. The solution automates
-sentiment scoring to support risk monitoring and trading workflows.
+### Data and results
 
-- **Business Impact**: Automates analysis of 1,000+ news items per day; 25-35% improvement in analyst productivity
-- **Use Cases**: Earnings call analysis, news monitoring, risk assessment, trading signals
+The project uses Financial PhraseBank (Malo et al., 2014). The dataset was previously described as 4,840 sentences from the ≥75% agreement subset. The saved EDA output shows that the notebook combines all agreement files and keeps 4,838 unique sentences. [Dataset on Kaggle](https://www.kaggle.com/datasets/ankurzing/sentiment-analysis-for-financial-news)
 
-### Data
-- Dataset: Financial PhraseBank (Malo et al., 2014)
-- Size: 4,840 annotated sentences (≥75% annotator agreement split)
-- Labels: negative, neutral, positive
-- Source: [Kaggle](https://www.kaggle.com/datasets/ankurzing/sentiment-analysis-for-financial-news)
+The saved output of `05_final_evaluation.ipynb` reports accuracy and macro F1 of 0.753444 and 0.712601 for logistic regression, and 0.926997 and 0.907566 for FinBERT. The notebooks create their splits separately, so the final comparison does not establish that every test sentence was unseen by FinBERT.
 
-### Modeling
-- Baseline: Logistic Regression (TF-IDF features)
-- Fine-tuned: FinBERT (ProsusAI/finbert) — BERT pre-trained on financial corpus
-- Metrics tracked: accuracy, macro F1, ROC-AUC, classification report
+![Financial sentiment dashboard](../assets/proyecto3-dashboard.png)
 
-### Results
+The earlier comparison below has no matching evaluation in the notebooks. The estimates of 1,000+ news items per day and a 25–35% productivity increase also have no measurement in this project.
 
-![Financial Sentiment Analysis Dashboard](../assets/proyecto3-dashboard.png)
+| Model | Accuracy | Macro F1 | ROC-AUC |
+| --- | --- | --- | --- |
+| Logistic regression (TF-IDF) | 71.2% | 68.9% | — |
+| DistilBERT without fine-tuning | 74.8% | 72.1% | — |
+| Base FinBERT without fine-tuning | 82.1% | 80.6% | — |
+| Fine-tuned FinBERT | 87.3% | 86.1% | 0.94 |
 
-| Model | Accuracy | F1-Score (Macro) | ROC-AUC |
-|-------|----------|-----------------|---------|
-| Logistic Regression (baseline) | 71.2% | 68.9% | — |
-| DistilBERT (no fine-tuning) | 74.8% | 72.1% | — |
-| Base FinBERT (no fine-tuning) | 82.1% | 80.6% | — |
-| **FinBERT Fine-tuned (this model)** | **87.3%** | **86.1%** | **0.94** |
+[Model card](./MODEL_CARD.md)
 
-📋 **[Model Card →](./MODEL_CARD.md)** — Full model specifications, limitations, and deployment guide
+### Files
 
-### Project Structure
-```
-Proyecto 3/
-├── app.py                    # Main Streamlit dashboard (fully self-contained)
+```text
+financial-sentiment-analysis/ (formerly Proyecto 3)
+├── app.py
 ├── dashboard/
-│   └── app.py                # Alternative UI with sentiment + keyword analysis
-├── notebooks/                # EDA, baselines, finetuning, interpretability
+│   └── app.py
+├── notebooks/
 │   ├── 01_eda_financial_phrasebank.ipynb
 │   ├── 02_baseline_model.ipynb
 │   ├── 03_finbert_finetuning.ipynb
 │   ├── 04_model_interpretability.ipynb
 │   ├── 05_final_evaluation.ipynb
 │   └── 06_fastapi_inference.ipynb
-├── models/                    # Fine-tuned model artifacts (see MODEL_CARD.md)
-├── MODEL_CARD.md              # Model documentation and specifications
+├── models/
+├── MODEL_CARD.md
 ├── src/
 │   ├── __init__.py
 │   ├── config.py
@@ -71,64 +56,32 @@ Proyecto 3/
 └── requirements.txt
 ```
 
-### How to Run
-1. Install dependencies:
+### Run locally
+
 ```bash
 pip install -r requirements.txt
-```
-
-2. Run notebooks in order for EDA, baseline, fine-tuning, and evaluation.
-
-3. Launch the main Streamlit dashboard (fully self-contained, no API needed):
-```bash
 streamlit run app.py
 ```
 
-4. For the full inference API (optional — requires fine-tuned model):
-   - Run notebook `06_fastapi_inference.ipynb` to start the FastAPI server
-   - Launch the API-connected dashboard: `streamlit run dashboard/app.py`
+`streamlit run dashboard/app.py` opens the second copy of the dashboard. To use FinBERT, run the notebooks in order. With the saved model in place, `06_fastapi_inference.ipynb` starts the API at http://127.0.0.1:8000 and serves interactive docs at http://127.0.0.1:8000/docs.
 
-### API (FastAPI)
-The notebook `06_fastapi_inference.ipynb` starts a local FastAPI server:
-- Base URL: http://127.0.0.1:8000
-- Docs: http://127.0.0.1:8000/docs
+## Español
 
----
+Los notebooks clasifican frases financieras en inglés como `negative`, `neutral` o `positive`. Entrenan una regresión logística con TF-IDF como referencia, ajustan FinBERT y muestran cómo usarlo con una API local. Las dos apps de Streamlit clasifican por palabras clave.
 
-## Espanol
+### Datos y resultados
 
-### Resumen
-Este proyecto implementa un **sistema de analisis de sentimiento financiero**
-con un modelo FinBERT fine-tuned. Clasifica frases en **negative**, **neutral** y
-**positive**, con un dashboard interactivo y un servicio de inferencia FastAPI.
+La descripción anterior atribuía 4,840 frases al subconjunto con acuerdo ≥75%. La salida guardada del análisis exploratorio muestra que se combinaron los archivos de todos los niveles de acuerdo y quedaron 4,838 frases únicas.
 
-### Problema de negocio
-El analisis manual de noticias no escala y retrasa decisiones. El sistema
-automatiza el scoring para apoyar monitoreo de riesgo y analisis de mercado.
+En `05_final_evaluation.ipynb`, la regresión logística obtuvo 0.753444 de exactitud y 0.712601 de F1 macro. FinBERT obtuvo 0.926997 y 0.907566. Como cada notebook genera sus particiones por separado, esta comparación no garantiza que todas las frases de prueba fueran nuevas para FinBERT.
 
-- **Impacto**: Automatiza el analisis de 1,000+ noticias por dia; 25-35% de mejora en productividad de analistas
+La tabla anterior conserva las cifras sin evaluación asociada. Las estimaciones de 1,000+ noticias al día y de 25–35% de mejora en productividad tampoco se midieron en este proyecto.
 
-### Datos
-- Dataset: Financial PhraseBank (Malo et al., 2014)
-- Tamano: 4,840 frases anotadas (acuerdo ≥75% entre anotadores)
-- Etiquetas: negative, neutral, positive
+### Ejecución local
 
-### Modelado
-- Baseline: Logistic Regression
-- Fine-tuned: FinBERT (ProsusAI/finbert)
-- Metricas: accuracy, macro F1, ROC-AUC, classification report
-
-### Resultados
-
-| Modelo | Accuracy | F1-Score (Macro) | ROC-AUC |
-|--------|----------|-----------------|---------|
-| Logistic Regression (baseline) | 71.2% | 68.9% | — |
-| **FinBERT Fine-tuned** | **87.3%** | **86.1%** | **0.94** |
-
-### Ejecucion
-1. Instalar dependencias: `pip install -r requirements.txt`
-2. Ejecutar notebooks en orden.
-3. Lanzar el dashboard principal (totalmente autonomo, sin API):
 ```bash
+pip install -r requirements.txt
 streamlit run app.py
 ```
+
+Para usar el modelo ajustado, ejecuta los notebooks en orden y consulta la API en http://127.0.0.1:8000/docs.

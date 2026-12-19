@@ -1,0 +1,176 @@
+{
+  "model_file": "xgboost_churn_v2_ef6c50150e73407eaff092c502d31c46.json",
+  "target": "Churn Value",
+  "input_columns": [
+    "Gender",
+    "Senior Citizen",
+    "Partner",
+    "Dependents",
+    "Tenure Months",
+    "Phone Service",
+    "Multiple Lines",
+    "Internet Service",
+    "Online Security",
+    "Online Backup",
+    "Device Protection",
+    "Tech Support",
+    "Streaming TV",
+    "Streaming Movies",
+    "Contract",
+    "Paperless Billing",
+    "Payment Method",
+    "Monthly Charges",
+    "Total Charges"
+  ],
+  "feature_columns": [
+    "Gender_Female",
+    "Gender_Male",
+    "Senior Citizen_No",
+    "Senior Citizen_Yes",
+    "Partner_No",
+    "Partner_Yes",
+    "Dependents_No",
+    "Dependents_Yes",
+    "Phone Service_No",
+    "Phone Service_Yes",
+    "Multiple Lines_No",
+    "Multiple Lines_No phone service",
+    "Multiple Lines_Yes",
+    "Internet Service_DSL",
+    "Internet Service_Fiber optic",
+    "Internet Service_No",
+    "Online Security_No",
+    "Online Security_No internet service",
+    "Online Security_Yes",
+    "Online Backup_No",
+    "Online Backup_No internet service",
+    "Online Backup_Yes",
+    "Device Protection_No",
+    "Device Protection_No internet service",
+    "Device Protection_Yes",
+    "Tech Support_No",
+    "Tech Support_No internet service",
+    "Tech Support_Yes",
+    "Streaming TV_No",
+    "Streaming TV_No internet service",
+    "Streaming TV_Yes",
+    "Streaming Movies_No",
+    "Streaming Movies_No internet service",
+    "Streaming Movies_Yes",
+    "Contract_Month-to-month",
+    "Contract_One year",
+    "Contract_Two year",
+    "Paperless Billing_No",
+    "Paperless Billing_Yes",
+    "Payment Method_Bank transfer (automatic)",
+    "Payment Method_Credit card (automatic)",
+    "Payment Method_Electronic check",
+    "Payment Method_Mailed check",
+    "Tenure Months",
+    "Monthly Charges",
+    "Total Charges"
+  ],
+  "category_mapping": {
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "Senior Citizen": [
+      "No",
+      "Yes"
+    ],
+    "Partner": [
+      "No",
+      "Yes"
+    ],
+    "Dependents": [
+      "No",
+      "Yes"
+    ],
+    "Phone Service": [
+      "No",
+      "Yes"
+    ],
+    "Multiple Lines": [
+      "No",
+      "No phone service",
+      "Yes"
+    ],
+    "Internet Service": [
+      "DSL",
+      "Fiber optic",
+      "No"
+    ],
+    "Online Security": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Online Backup": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Device Protection": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Tech Support": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Streaming TV": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Streaming Movies": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Contract": [
+      "Month-to-month",
+      "One year",
+      "Two year"
+    ],
+    "Paperless Billing": [
+      "No",
+      "Yes"
+    ],
+    "Payment Method": [
+      "Bank transfer (automatic)",
+      "Credit card (automatic)",
+      "Electronic check",
+      "Mailed check"
+    ]
+  },
+  "unknown_category": "ignore",
+  "decision_threshold": 0.7368137240409851,
+  "best_iteration": 92,
+  "random_state": 42,
+  "test_size": 0.2,
+  "validation_share_of_development": 0.25,
+  "library_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "openpyxl": "3.1.5",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.1.3"
+  },
+  "sha256": {
+    "dataset": "1bcbc0ccc9b352175216979102628e579cfbde2c3ff57b005de168a433122640",
+    "model": "376d717d0e50e218bff30914076d79ddd83b48e401e963dad52523b733325e5c",
+    "source_files": {
+      "src/__init__.py": "7a8f78e20312daaae675fab7a6c440c42ea83c4d43109f879bd8ec6dc94963e9",
+      "src/business_metrics.py": "40ca7f54eea02024a228a9c38fb191594cee31a482e5b3f3a7be600fad0d7289",
+      "src/config.py": "0da857849dfa52875c491ef64f2795dbad27114ebfd9d45222fda5f210d3e3cd",
+      "src/data_loader.py": "d6ae410796a0afb5b028565eabd600edec41d1f6ff0356035a24b3ec3cd6febe",
+      "src/modeling.py": "04c5bbf6b959af5188219334ff1545d5a28eec1189dd551573b6c087f6ab9138",
+      "src/pipeline.py": "c3058ef3786fe2709c462d3c7dfd07e122f63b0070e7fbc1add880de1b63d9fb",
+      "src/preprocessing.py": "8dc051b0156a56cb46e0b429a09a7aa8aaf1bbcb9d6b271437f5b3d5655aef4a"
+    }
+  }
+}

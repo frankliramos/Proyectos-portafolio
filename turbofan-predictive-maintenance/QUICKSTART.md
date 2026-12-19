@@ -1,6 +1,6 @@
-# 🚀 Quick Start Guide
+# Quick Start Guide
 
-Get the Turbofan RUL Prediction dashboard running in minutes!
+Run the FD001 dashboard locally, in Docker, or on a hosting service.
 
 ## Prerequisites
 
@@ -8,16 +8,12 @@ Get the Turbofan RUL Prediction dashboard running in minutes!
 - Git installed
 - 2GB free disk space
 
-## Option 1: Local Installation (Recommended for Development)
-
-### 1. Clone the Repository
+## Option 1: Local Installation
 
 ```bash
 git clone https://github.com/frankliramos/Proyectos-portafolio.git
 cd Proyectos-portafolio/turbofan-predictive-maintenance
 ```
-
-### 2. Create Virtual Environment
 
 **On macOS/Linux:**
 ```bash
@@ -31,27 +27,21 @@ python -m venv venv
 venv\Scripts\activate
 ```
 
-### 3. Install Dependencies
-
 ```bash
 pip install -r requirements.txt
 ```
-
-### 4. Run the Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-The dashboard will open automatically in your browser at `http://localhost:8501`
-
-## Option 2: Docker (Recommended for Production)
+## Option 2: Docker
 
 ### Prerequisites
 - Docker installed
 - Docker Compose installed (optional but recommended)
 
-### Using Docker Compose (Easiest)
+### Using Docker Compose
 
 ```bash
 # Clone and navigate to project
@@ -68,8 +58,6 @@ docker-compose logs -f
 docker-compose down
 ```
 
-Access at: `http://localhost:8501`
-
 ### Using Docker Directly
 
 ```bash
@@ -85,7 +73,7 @@ docker run -p 8501:8501 \
 
 ## Option 3: Cloud Deployment
 
-### Deploy to Streamlit Cloud (Free)
+### Deploy to Streamlit Cloud
 
 1. Fork this repository
 2. Go to [share.streamlit.io](https://share.streamlit.io)
@@ -94,7 +82,9 @@ docker run -p 8501:8501 \
 5. Select your fork and choose `turbofan-predictive-maintenance/app.py`
 6. Deploy!
 
-### Deploy to Heroku
+### Heroku
+
+These commands are kept for reference. This repository does not document a verified Heroku deployment.
 
 ```bash
 # Install Heroku CLI
@@ -110,21 +100,14 @@ heroku create your-app-name
 git push heroku main
 ```
 
-## Verification
+## Check the dashboard
 
-After starting the dashboard, you should see:
-
-1. ✈️ **Title**: "Turbofan Engine Health Monitor"
-2. **4 KPI Cards**: Motor ID, Current Cycles, Predicted RUL, Asset State
-3. **Distribution Chart**: RUL distribution for all engines
-4. **Sensor Evolution**: Interactive sensor plots
-5. **Data Tables**: Raw data and predictions summary
+Open `http://localhost:8501`. “Turbofan Engine Health Monitor” shows 4 summary cards, the fleet RUL distribution, sensor plots, and data tables.
 
 ## Troubleshooting
 
 ### Issue: "Module not found" error
 
-**Solution:**
 ```bash
 # Reinstall dependencies
 pip install --upgrade -r requirements.txt
@@ -132,7 +115,6 @@ pip install --upgrade -r requirements.txt
 
 ### Issue: "Model file not found"
 
-**Solution:**
 Ensure you're in the correct directory:
 ```bash
 cd turbofan-predictive-maintenance
@@ -141,76 +123,31 @@ ls models/  # Should show lstm_model_v1.pth, scaler_v1.pkl, etc.
 
 ### Issue: "Port 8501 already in use"
 
-**Solution:**
 ```bash
 # Use a different port
 streamlit run app.py --server.port 8502
 ```
 
-### Issue: Dashboard loads slowly
+The first load computes the estimates. Use “Recalcular RUL” to clear the cached predictions.
 
-**Solution:**
-- First load computes predictions for all engines (cached after)
-- Click "🔄 Recalcular RUL" only when necessary
-- Reduce cycle range for faster visualization
+## References
 
-## Next Steps
+Previous estimates were ~30 seconds on first load, < 5 seconds with cached predictions, ~500MB RAM, and ~300MB disk space. No benchmark accompanies those figures.
 
-1. **Explore the Dashboard**: Try different engines and thresholds
-2. **Read the Documentation**: Check [README.md](README.md) for details
-3. **Review the Model**: See [MODEL_CARD.md](MODEL_CARD.md) for architecture
-4. **Explore Notebooks**: Check `notebooks/` for analysis
-5. **Customize**: Modify thresholds and sensors in the sidebar
+- Start the panel with `streamlit run app.py` and explore a motor from the sidebar.
+- See [README.md](README.md), [full README](README.md), [MODEL_CARD.md](MODEL_CARD.md), and `notebooks/`.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) or report an issue through [GitHub Issues](https://github.com/frankliramos/Proyectos-portafolio/issues).
 
-## Features to Try
+## Español
 
-- 🎯 **Select Different Engines**: Use sidebar dropdown
-- 📊 **Adjust Thresholds**: Change critical/warning levels
-- 📈 **Compare Sensors**: Select multiple sensors to plot
-- 📥 **Export Data**: Enable export and download CSV
-- 🔄 **Recalculate**: Refresh predictions for all engines
-- 🔍 **Filter States**: Show only critical or warning engines
-
-## Performance Tips
-
-- **First Load**: ~30 seconds to compute all predictions (cached)
-- **Subsequent Loads**: < 5 seconds (uses cache)
-- **Memory Usage**: ~500MB RAM
-- **Disk Space**: ~300MB total
-
-## Getting Help
-
-- 📖 **Documentation**: [README.md](README.md)
-- 🐛 **Report Issues**: [GitHub Issues](https://github.com/frankliramos/Proyectos-portafolio/issues)
-- 💬 **Questions**: Check [CONTRIBUTING.md](CONTRIBUTING.md)
-
-## Sample Workflow
-
-1. **Start Dashboard**: `streamlit run app.py`
-2. **Select Engine**: Use sidebar to pick a motor ID
-3. **Review Health**: Check RUL prediction and state (🟢🟡🔴)
-4. **Analyze Trends**: Plot multiple sensors over time
-5. **Export Results**: Download predictions for offline analysis
-6. **Adjust Thresholds**: Customize for your use case
-
----
-
-**Ready to go!** 🎉 The dashboard should now be running and you can start exploring predictive maintenance insights.
-
-Need more details? See the [full README](README.md) for comprehensive documentation.
-
----
-
-## Espanol
-
-Guia rapida para levantar el dashboard de prediccion de RUL en minutos.
+Puedes abrir el panel localmente o en Docker.
 
 ### Requisitos
 - Python 3.12+
 - Git
 - 2GB de espacio libre
 
-### Opcion 1: Instalacion local (recomendada para desarrollo)
+### Opción 1: Instalación local
 
 1. Clonar repositorio:
 ```bash
@@ -234,26 +171,24 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### Opcion 2: Docker (recomendada para produccion)
+### Opción 2: Docker
 
 ```bash
 docker-compose up -d
 docker-compose logs -f
 ```
 
-### Verificacion rapida
+### Comprobación
 - Titulo: "Turbofan Engine Health Monitor"
 - 4 KPI cards visibles
-- Grafico de distribucion RUL
-- Graficos de sensores
+- Gráfico de distribucion RUL
+- Gráficos de sensores
 - Tabla de datos
 
-### Solucion de problemas
+### Solución de problemas
 - Error de modulos: `pip install --upgrade -r requirements.txt`
 - Archivos de modelo faltantes: revisar carpeta `models/`
 - Puerto ocupado: `streamlit run app.py --server.port 8502`
 
 ### Siguientes pasos
-1. Leer [README.md](README.md)
-2. Revisar [MODEL_CARD.md](MODEL_CARD.md)
-3. Abrir notebooks en `notebooks/`
+Consulta [README.md](README.md), [MODEL_CARD.md](MODEL_CARD.md) y `notebooks/`.

@@ -1,12 +1,5 @@
 # app.py
-"""
-Streamlit Dashboard for Predictive Maintenance
-
-Interactive dashboard for monitoring turbofan engine health
-and predicting Remaining Useful Life (RUL).
-
-Author: Franklin Ramos
-"""
+"""Streamlit dashboard for NASA CMAPSS FD001."""
 
 import streamlit as st
 import pandas as pd
@@ -21,7 +14,7 @@ from datetime import datetime
 
 
 def _find_project_root(start_path: Path) -> Path:
-    """Resolve project root by searching upward for required folders."""
+    """Find the parent directory with project assets."""
     current = start_path.resolve()
     for candidate in [current, *current.parents]:
         if (candidate / "src").exists() and (candidate / "models").exists():
@@ -37,17 +30,13 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.inference import RULInference
 
-# ---------------------------
 # Logging configuration
-# ---------------------------
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
 
-# ---------------------------
 # Page config and styling
-# ---------------------------
 st.set_page_config(
     page_title="Predictive Maintenance Dashboard",
     layout="wide",
@@ -56,14 +45,12 @@ st.set_page_config(
 )
 sns.set_style("darkgrid")
 
-# ---------------------------
 # Load inference engine
-# ---------------------------
 
 
 @st.cache_resource
 def load_inference_engine() -> Optional[RULInference]:
-    """Load the inference engine with error handling."""
+    """Load the saved LSTM artifacts once."""
     try:
         logger.info("Cargando motor de inferencia...")
         engine = RULInference(PROJECT_ROOT)
@@ -71,28 +58,26 @@ def load_inference_engine() -> Optional[RULInference]:
         return engine
     except FileNotFoundError as e:
         logger.error(f"Archivos del modelo no encontrados: {e}")
-        st.error(f"❌ Error: No se encontraron los archivos del modelo. {e}")
+        st.error(f"Faltan archivos del modelo. {e}")
         st.stop()
     except Exception as e:
         logger.error(f"Error al cargar motor de inferencia: {e}")
-        st.error(f"❌ Error inesperado al cargar el modelo: {e}")
+        st.error(f"Error inesperado al cargar el modelo: {e}")
         st.stop()
 
 
 infer_engine = load_inference_engine()
 
 
-# ---------------------------
 # Load and prepare data
-# ---------------------------
 @st.cache_data
 def load_data() -> Optional[pd.DataFrame]:
-    """Load and validate processed data."""
+    """Read the prepared FD001 test data."""
     try:
         data_path = PROJECT_ROOT / "data" / "processed" / "fd001_test_prepared.parquet"
         if not data_path.exists():
             logger.error(f"Archivo de datos no encontrado: {data_path}")
-            st.error(f"❌ Error: Archivo de datos no encontrado en {data_path}")
+            st.error(f"No se encontró el archivo {data_path}")
             return None
 
         logger.info(f"Cargando datos desde {data_path}")
@@ -112,7 +97,7 @@ def load_data() -> Optional[pd.DataFrame]:
 
     except Exception as e:
         logger.error(f"Error al cargar datos: {e}")
-        st.error(f"❌ Error al cargar datos: {e}")
+        st.error(f"Error al cargar datos: {e}")
         return None
 
 
@@ -125,45 +110,36 @@ if df is None:
 if "id" not in df.columns or "cycle" not in df.columns:
     logger.error("DataFrame no contiene columnas requeridas 'id' y 'cycle'")
     st.error(
-        "❌ El DataFrame cargado no contiene las columnas 'id' y 'cycle'. Revisa el archivo procesado."
+        "El DataFrame cargado no contiene las columnas 'id' y 'cycle'. Revisa el archivo procesado."
     )
     st.stop()
 
 engine_ids = np.sort(df["id"].unique())
 logger.info(f"Dataset listo: {len(engine_ids)} motores únicos")
 
-# ---------------------------
-# SIDEBAR: global options
-# ---------------------------
-st.sidebar.header("⚙️ Configuración")
+# Sidebar controls
+st.sidebar.header("Configuración")
 
 # Model information
-with st.sidebar.expander("ℹ️ Información del Modelo", expanded=False):
+with st.sidebar.expander("Modelo", expanded=False):
     st.markdown(
         """
-    **Modelo:** LSTM v1.0  
-    **Arquitectura:** 2 capas, 64 unidades ocultas  
-    **Dataset:** NASA CMAPSS FD001  
-    **Métricas:**
-    - MAE: 14.2 ciclos
-    - RMSE: 19.7 ciclos
-    - R²: 0.78
-    
-    **Última actualización:** Febrero 2026
+    LSTM v1.0 · NASA CMAPSS FD001  
+    2 capas, 64 unidades ocultas. Actualización en febrero de 2026.
     """
     )
 
 st.sidebar.markdown("---")
-st.sidebar.subheader("🔧 Selección de Motor")
+st.sidebar.subheader("Motor")
 selected_id = st.sidebar.selectbox(
-    "ID del Motor", engine_ids, help="Seleccione el motor a monitorear"
+    "ID del motor", engine_ids, help="Elige un motor"
 )
 
 # Thresholds for health state classification (customizable)
 st.sidebar.markdown("---")
-st.sidebar.subheader("🎯 Umbrales de Estado")
+st.sidebar.subheader("Umbrales de RUL")
 critical_thr = st.sidebar.slider(
-    "🔴 Crítico (RUL <)",
+    "Crítico (RUL <)",
     min_value=0,
     max_value=200,
     value=30,
@@ -171,7 +147,7 @@ critical_thr = st.sidebar.slider(
     help="Motores con RUL menor a este valor se marcan como críticos",
 )
 warning_thr = st.sidebar.slider(
-    "🟡 Precaución (RUL <)",
+    "Precaución (RUL <)",
     min_value=0,
     max_value=300,
     value=70,
@@ -181,7 +157,7 @@ warning_thr = st.sidebar.slider(
 
 # Cycle visualization
 st.sidebar.markdown("---")
-st.sidebar.subheader("📊 Rango de Visualización")
+st.sidebar.subheader("Rango de ciclos")
 show_full_cycles = st.sidebar.checkbox("Mostrar todos los ciclos", value=True)
 min_cycle, max_cycle = int(df["cycle"].min()), int(df["cycle"].max())
 if show_full_cycles:
@@ -203,16 +179,14 @@ default_sensors = [
 # Recompute all predictions (cached)
 st.sidebar.markdown("---")
 recompute_all = st.sidebar.button(
-    "🔄 Recalcular RUL", help="Recalcular predicciones para todos los motores"
+    "Recalcular RUL", help="Recalcular predicciones para todos los motores"
 )
 
 
-# ---------------------------
 # Helper: compute predictions for all engines (cached)
-# ---------------------------
 @st.cache_data
 def compute_all_predictions(ids: np.ndarray) -> Dict[int, Optional[float]]:
-    """Compute RUL predictions for all engines with error handling."""
+    """Cache one RUL estimate per engine."""
     results = {}
     progress_bar = st.progress(0)
     status_text = st.empty()
@@ -242,17 +216,15 @@ if recompute_all:
     compute_all_predictions.clear()
     logger.info("Cache de predicciones limpiado")
 
-with st.spinner("⏳ Calculando RUL predicho para todos los motores..."):
+with st.spinner("Calculando RUL predicho para todos los motores..."):
     all_preds = compute_all_predictions(engine_ids)
 
-# ---------------------------
 # Selected engine data
-# ---------------------------
 engine_data = df[df["id"] == selected_id].sort_values("cycle").reset_index(drop=True)
 
 # Validate that data exists
 if engine_data.empty:
-    st.error(f"❌ No se encontraron datos para el motor {selected_id}")
+    st.error(f"No se encontraron datos para el motor {selected_id}")
     st.stop()
 
 # Apply selected cycle range
@@ -262,7 +234,7 @@ engine_data_filtered = engine_data[
 
 if engine_data_filtered.empty:
     st.warning(
-        f"⚠️ No hay datos para el motor {selected_id} en el rango de ciclos seleccionado."
+        f"No hay datos para el motor {selected_id} en el rango de ciclos seleccionado."
     )
     st.stop()
 
@@ -287,9 +259,7 @@ if "RUL" in engine_data.columns:
     logger.debug(f"RUL real disponible para motor {selected_id}: {real_rul:.1f}")
 
 
-# ---------------------------
 # Helper: health state based on adjustable thresholds
-# ---------------------------
 def estado_rul(rul: float, crit_thr: int, warn_thr: int) -> str:
     if np.isnan(rul):
         return "⚪ Sin datos"
@@ -302,11 +272,9 @@ def estado_rul(rul: float, crit_thr: int, warn_thr: int) -> str:
 
 state_label = estado_rul(prediction_val, critical_thr, warning_thr)
 
-# ---------------------------
-# MAIN: KPIs
-# ---------------------------
-st.title("✈️ Turbofan Engine Health Monitor")
-st.markdown("**Predicción de Vida Útil Remanente (RUL) — LSTM Neural Network**")
+# Selected engine summary
+st.title("Turbofan Engine Health Monitor")
+st.markdown("**Vida útil remanente (RUL) estimada con LSTM**")
 st.markdown(
     f"*Motor seleccionado: ID {selected_id}* | *Última actualización: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*"
 )
@@ -315,35 +283,33 @@ st.markdown("---")
 col1, col2, col3, col4 = st.columns([1, 1, 1, 1])
 
 with col1:
-    st.metric("🔧 Motor ID", selected_id)
+    st.metric("Motor ID", selected_id)
 
 with col2:
-    st.metric("⏱️ Ciclos Actuales", current_cycle)
+    st.metric("⏱️ Ciclo actual", current_cycle)
 
 with col3:
     if np.isnan(prediction_val):
-        st.metric("🎯 RUL Predicho", "N/A")
+        st.metric("RUL Predicho", "N/A")
     else:
         delta = None
         if real_rul is not None:
             delta = f"{(prediction_val - real_rul):.1f}"
-        st.metric("🎯 RUL Predicho", f"{prediction_val:.1f} ciclos", delta=delta)
+        st.metric("RUL Predicho", f"{prediction_val:.1f} ciclos", delta=delta)
 
     if real_rul is not None:
         st.caption(f"RUL Real: {real_rul:.1f} ciclos")
 
 with col4:
-    st.metric("📊 Estado del Activo", state_label)
+    st.metric("Estado", state_label)
 
-# ---------------------------
 # RUL distribution for all engines
-# ---------------------------
 st.markdown("---")
-st.subheader("📈 Distribución de RUL Predicho - Flota Completa")
+st.subheader("Distribución de RUL de la flota")
 
 all_pred_series = pd.Series(all_preds).dropna()
 if all_pred_series.empty:
-    st.warning("⚠️ No hay predicciones disponibles para mostrar.")
+    st.warning("No hay predicciones disponibles para mostrar.")
 else:
     col_left, col_right = st.columns([2, 1])
 
@@ -386,32 +352,30 @@ else:
         )
         n_healthy = int((all_pred_series >= warning_thr).sum())
 
-        st.metric("🔧 Total Motores", n_total)
-        st.metric("⚪ Sin Predicción", n_nan)
+        st.metric("Total de motores", n_total)
+        st.metric("Sin predicción", n_nan)
         st.metric(
-            "🔴 Críticos",
+            "Críticos",
             n_critical,
             delta=f"{(n_critical/n_total*100):.1f}%",
             delta_color="inverse",
         )
         st.metric(
-            "🟡 Precaución",
+            "Precaución",
             n_warning,
             delta=f"{(n_warning/n_total*100):.1f}%",
             delta_color="off",
         )
         st.metric(
-            "🟢 Saludables",
+            "Saludables",
             n_healthy,
             delta=f"{(n_healthy/n_total*100):.1f}%",
             delta_color="normal",
         )
 
-# ---------------------------
 # Plot sensors (full window or subrange)
-# ---------------------------
 st.markdown("---")
-st.subheader(f"📊 Evolución de Sensores - Motor {selected_id}")
+st.subheader(f"Sensores del motor {selected_id}")
 
 sensors_to_plot = st.multiselect(
     "Seleccione sensores para monitorear",
@@ -444,17 +408,15 @@ if sensors_to_plot:
     st.pyplot(fig)
 
     # Sensor statistics
-    with st.expander("📊 Estadísticas de Sensores Seleccionados"):
+    with st.expander("Estadísticas de los sensores"):
         sensor_stats = engine_data_filtered[sensors_to_plot].describe().T
         st.dataframe(sensor_stats, use_container_width=True)
 else:
-    st.info("ℹ️ Seleccione al menos un sensor para visualizar")
+    st.info("Selecciona al menos un sensor.")
 
-# ---------------------------
 # Data table (all rows if requested)
-# ---------------------------
 st.markdown("---")
-st.subheader("🔍 Datos del Motor - Vista Detallada")
+st.subheader("Datos del motor")
 
 col_a, col_b = st.columns([2, 1])
 with col_a:
@@ -464,7 +426,7 @@ with col_a:
         index=0,
     )
 with col_b:
-    export_data = st.checkbox("Habilitar exportación de datos", value=False)
+    export_data = st.checkbox("Exportar datos del motor", value=False)
 
 if show_rows == "Últimas 10":
     display_df = engine_data_filtered.tail(10).reset_index(drop=True)
@@ -479,17 +441,15 @@ if export_data:
     # Option to download data
     csv = display_df.to_csv(index=False).encode("utf-8")
     st.download_button(
-        label="📥 Descargar datos como CSV",
+        label="Descargar datos como CSV",
         data=csv,
         file_name=f'motor_{selected_id}_data_{datetime.now().strftime("%Y%m%d")}.csv',
         mime="text/csv",
     )
 
-# ---------------------------
 # Engine summary table (predictions)
-# ---------------------------
 st.markdown("---")
-st.subheader("📋 Resumen RUL Predicho - Todos los Motores")
+st.subheader("RUL estimado por motor")
 
 pred_df = pd.DataFrame(
     {
@@ -518,7 +478,7 @@ with filter_col1:
 filtered_pred_df = pred_df[pred_df["Estado"].isin(filter_state)]
 
 with filter_col2:
-    st.info(f"📊 Mostrando {len(filtered_pred_df)} de {len(pred_df)} motores")
+    st.info(f"Mostrando {len(filtered_pred_df)} de {len(pred_df)} motores")
 
 # Show full table with pagination
 st.dataframe(
@@ -530,121 +490,54 @@ export_predictions = st.checkbox("Exportar predicciones completas", value=False)
 if export_predictions:
     csv_preds = filtered_pred_df.to_csv(index=False).encode("utf-8")
     st.download_button(
-        label="📥 Descargar predicciones como CSV",
+        label="Descargar predicciones como CSV",
         data=csv_preds,
         file_name=f'rul_predictions_{datetime.now().strftime("%Y%m%d")}.csv',
         mime="text/csv",
     )
 
-# ---------------------------
-# Recommendations and professional notes
-# ---------------------------
+# Dashboard help
 st.markdown("---")
-st.header("💡 Recomendaciones Profesionales")
+st.header("Cómo leer el panel")
 
 tab1, tab2, tab3 = st.tabs(
-    ["📊 Interpretación", "🔧 Mejores Prácticas", "⚠️ Limitaciones"]
+    ["Interpretación", "Comparación", "Limitaciones"]
 )
 
 with tab1:
     st.markdown(
         """
-    ### Interpretación de Resultados
-    
-    **Predicciones RUL:**
-    - El RUL mostrado representa los ciclos operacionales estimados antes de falla
-    - Basado en modelo LSTM entrenado con datos históricos de degradación
-    - **Error esperado:** ±14.2 ciclos (MAE), ±19.7 ciclos (RMSE)
-    
-    **Estados de Salud:**
-    - 🟢 **Saludable (RUL > 70)**: Operación normal, sin acciones requeridas
-    - 🟡 **Precaución (30 ≤ RUL ≤ 70)**: Planificar mantenimiento preventivo
-    - 🔴 **Crítico (RUL < 30)**: Acción inmediata requerida, alto riesgo de falla
-    
-    **Consideraciones:**
-    - Las predicciones son más precisas cuando RUL < 50 ciclos
-    - Valores altos de RUL pueden estar subestimados (efecto de clipping en 125 ciclos)
+    El RUL estima cuántos ciclos quedan hasta la falla simulada.
+    Los estados se calculan con los umbrales de la barra lateral.
     """
     )
 
 with tab2:
     st.markdown(
         """
-    ### Mejores Prácticas Operacionales
-    
-    **1. Monitoreo Continuo:**
-    - Revisar dashboard diariamente para motores en estado crítico
-    - Establecer alertas automáticas para cambios de estado
-    - Documentar historial de predicciones para análisis de tendencias
-    
-    **2. Planificación de Mantenimiento:**
-    - Para motores críticos: Inspección inmediata + plan de reemplazo
-    - Para motores en precaución: Programar mantenimiento en ventana disponible
-    - Considerar impacto operacional y disponibilidad de repuestos
-    
-    **3. Validación de Predicciones:**
-    - Comparar predicciones con inspecciones físicas cuando sea posible
-    - Registrar falsos positivos/negativos para mejorar modelo
-    - Recalibrar umbrales según contexto operacional específico
-    
-    **4. Integración con Sistemas:**
-    - Integrar con CMMS (Computerized Maintenance Management System)
-    - Automatizar generación de órdenes de trabajo
-    - Crear reportes periódicos para gerencia
+    Selecciona un motor para ver sus sensores y comparar la predicción
+    con el RUL de referencia en su último ciclo.
     """
     )
 
 with tab3:
     st.markdown(
         """
-    ### Limitaciones del Modelo
-    
-    ⚠️ **Importante - Este modelo es para fines educativos y NO debe usarse para:**
-    - Decisiones de seguridad de vuelo en tiempo real
-    - Certificación regulatoria (FAA, EASA)
-    - Operaciones críticas sin validación adicional
-    
-    **Limitaciones Técnicas:**
-    
-    1. **Secuencia Mínima**: Requiere 30 ciclos históricos consecutivos
-       - Motores nuevos pueden no tener predicciones
-       - Considerar modelo alternativo para datos limitados
-    
-    2. **Condiciones Operacionales**: 
-       - Entrenado solo con datos a nivel del mar (FD001)
-       - Puede no generalizar a otras condiciones (altitud, clima)
-    
-    3. **Calidad de Sensores**:
-       - Asume sensores funcionales sin deriva
-       - No detecta automáticamente sensores defectuosos
-       - Validar calidad de datos antes de confiar en predicciones
-    
-    4. **Incertidumbre**:
-       - Predicciones puntuales sin intervalos de confianza
-       - No cuantifica incertidumbre del modelo
-       - Versión futura incluirá estimación de incertidumbre
-    
-    5. **Degradación Rápida**:
-       - Ventana de 30 ciclos puede suavizar eventos súbitos
-       - Complementar con detección de anomalías
-    
-    **Recomendaciones para Producción:**
-    - Validación exhaustiva con datos reales de campo
-    - Sistema de monitoreo de drift del modelo
-    - Re-entrenamiento periódico con datos actualizados
-    - Validación por expertos en mantenimiento
-    - Sistema redundante de predicción
+    El modelo usa los últimos 30 ciclos y fue entrenado con FD001,
+    que simula una sola condición operativa. Devuelve una estimación
+    puntual y requiere todas las variables esperadas.
+
+    El notebook reutiliza datos de entrenamiento al evaluar el LSTM.
+    El panel está pensado para explorar datos simulados.
     """
     )
 
-# ---------------------------
 # Footer: version and quick help
-# ---------------------------
 st.markdown("---")
 st.caption(
-    f"**Dashboard v1.0** | Proyecto de Portafolio — Predictive Maintenance (NASA CMAPSS FD001) | "
+    f"Dashboard v1.0 · NASA CMAPSS FD001 | "
     f"© 2026 Franklin Ramos | [Ver Documentación](README.md) | [Model Card](MODEL_CARD.md)"
 )
 st.caption(
-    "⚠️ **Disclaimer**: Este proyecto es para fines educativos y de portafolio únicamente."
+    "Demostración con datos simulados."
 )

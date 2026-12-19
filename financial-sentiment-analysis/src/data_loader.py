@@ -1,6 +1,4 @@
-"""
-Data loading utilities for customer churn dataset
-"""
+"""Data loading utilities for customer churn dataset."""
 
 import pandas as pd
 from pathlib import Path
@@ -8,15 +6,7 @@ from .config import RAW_DATA_DIR, PROCESSED_DATA_DIR
 
 
 def load_raw_data(filename='bank_churn.csv'):
-    """
-    Load raw customer churn data
-    
-    Args:
-        filename: Name of the raw data file
-        
-    Returns:
-        pandas.DataFrame: Raw customer data
-    """
+    """Read the raw customer CSV."""
     filepath = RAW_DATA_DIR / filename
     if not filepath.exists():
         raise FileNotFoundError(
@@ -29,15 +19,7 @@ def load_raw_data(filename='bank_churn.csv'):
 
 
 def load_processed_data(filename='churn_prepared.parquet'):
-    """
-    Load preprocessed customer data
-    
-    Args:
-        filename: Name of the processed data file
-        
-    Returns:
-        pandas.DataFrame: Preprocessed customer data
-    """
+    """Read the prepared customer Parquet file."""
     filepath = PROCESSED_DATA_DIR / filename
     if not filepath.exists():
         raise FileNotFoundError(
@@ -50,13 +32,7 @@ def load_processed_data(filename='churn_prepared.parquet'):
 
 
 def save_processed_data(df, filename='churn_prepared.parquet'):
-    """
-    Save processed data to parquet format
-    
-    Args:
-        df: DataFrame to save
-        filename: Output filename
-    """
+    """Save the prepared customer data as Parquet."""
     PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
     filepath = PROCESSED_DATA_DIR / filename
     df.to_parquet(filepath, index=False)

@@ -1,140 +1,44 @@
-# Model Card: XGBoost Sales Forecasting Model
+# Model card for the XGBoost retail sales forecaster
 
-> **Based on**: [Google Model Cards](https://modelcards.withgoogle.com/about) framework
+Franklin Ramos · v1.0 · March 2026 · MIT  
+Model card format from Mitchell et al. (2019). [Google Model Cards](https://modelcards.withgoogle.com/about)
 
----
+## Data and intended use
 
-## 📋 Model Details
+The model estimates daily unit sales by store and product family over 15 days. The processed Corporación Favorita data covers January 2013 to August 2017, with 2,947,428 rows, 54 stores and 33 product families.
 
-| Field | Value |
-|-------|-------|
-| **Model Name** | XGBoost Retail Sales Forecaster |
-| **Version** | v1.0 |
-| **Model Type** | Gradient Boosting (XGBoost) |
-| **Task** | Time-series regression (15-day sales forecast) |
-| **Framework** | XGBoost 2.x with GPU acceleration |
-| **Author** | Franklin Ramos |
-| **Date** | March 2026 |
-| **License** | MIT |
+The processed table has 27 columns. The modeling notebook selects a subset that includes past sales and transactions, calendar variables, oil price, store type and cluster, product family, and promotions.
 
----
+| Input group | Columns |
+|-------------|---------|
+| Sales lags | `sales_lag_16`, `sales_lag_21`, `sales_lag_30` |
+| Sales rolling means | `sales_roll_mean_7`, `sales_roll_mean_14`, `sales_roll_mean_30` |
+| Transaction lags | `trans_lag_16`, `trans_lag_21` |
+| Transaction rolling means | `trans_roll_mean_7`, `trans_roll_mean_14`, `trans_roll_mean_28` |
+| Calendar and oil | `month`, `day_of_week`, `is_weekend`, `is_holiday`, `dcoilwtico` |
+| Store and product | `store_nbr`, `type`, `cluster`, `family`, `onpromotion` |
 
-## 🎯 Intended Use
+The table also includes `year`, `city` and `state`, which are outside the model's input list.
 
-### Primary Use Case
-Forecast daily retail sales (unit volume) for the next 15 days, per store and product family, to support inventory planning and procurement decisions.
+## Training and validation
 
-### Intended Users
-- Inventory managers at multi-store retail chains
-- Procurement and supply-chain teams
-- Business intelligence analysts
+The documented environment uses XGBoost 2.x. The notebook configures it with `tree_method='hist'` and `device='cuda'`. It fits `log1p(sales)` using the default regression objective (`reg:squarederror`) and sets a learning rate of 0.03 rather than the 0.3 previously listed. For dashboard predictions, the notebook clips negative log-scale predictions to 0 and applies `expm1`.
 
-### Out-of-Scope Uses
-- Forecasting beyond a 15-day horizon (accuracy degrades significantly)
-- Predicting individual customer purchase behavior
-- Price optimization (the model does not predict revenue, only unit volume)
-- Markets outside of Ecuador without recalibration
+| Evaluation | Metric | Value |
+|------------|--------|-------|
+| Last 15 days | RMSLE | 0.40 |
+| Last 15 days | WAPE | 16.9% |
+| 30-day run | Validation RMSE on the log scale | 0.5925 |
 
----
+The log for the 30-day run includes boosting round 1,277. The 15-day experiment uses a single chronological holdout.
 
-## 📊 Training Data
+## Limitations
 
-| Property | Value |
-|----------|-------|
-| **Dataset** | Corporación Favorita (Kaggle Store Sales competition) |
-| **Time period** | January 2013 – August 2017 |
-| **Records** | 2,947,428 training rows |
-| **Stores** | 54 |
-| **Product families** | 33 |
-| **Target variable** | `sales` (daily unit sales) |
-| **Train / validation split** | Temporal: last 15 days of training data as validation |
+The holdout covers known stores and families in Ecuador. The model estimates units, and the dashboard displays saved predictions without testing inventory decisions or horizons beyond 15 days. The preprocessing shifts historical rolling windows by 16 observations, but fills missing transaction features with store averages before the temporal split.
 
-### Feature Engineering (27 features)
+The notebook does not substantiate the earlier ~83% accuracy interpretation, the lag-7 baseline of ~31% WAPE and ~45% improvement, or the segment estimates of ~11% for Grocery & Cleaning, ~15% for Beverages & Produce, ~28% for Automotive & Books, and ~22% for holidays. It also does not measure a promotional bias of ~+10%, deterioration after 3 months, latency below 50 ms, or serving capacity for 54×33 combinations. A retraining threshold above 5% WAPE drift and a 7-day monitoring window were proposals with no evaluation here.
 
-| Feature group | Features |
-|--------------|---------|
-| Lag (sales) | `sales_lag_16`, `sales_lag_21`, `sales_lag_30` |
-| Rolling mean (sales) | `sales_roll_mean_7`, `sales_roll_mean_14`, `sales_roll_mean_30` |
-| Lag (transactions) | `trans_lag_16`, `trans_lag_21` |
-| Rolling mean (transactions) | `trans_roll_mean_7`, `trans_roll_mean_14`, `trans_roll_mean_28` |
-| Temporal | `month`, `day_of_week`, `year`, `is_weekend` |
-| External | `dcoilwtico` (oil price), `is_holiday` |
-| Store metadata | `store_nbr`, `city`, `state`, `type`, `cluster` |
-| Product | `family`, `onpromotion` |
-
----
-
-## 📈 Performance
-
-### Global Metrics (Validation Set — last 15 days)
-
-| Metric | Value | Interpretation |
-|--------|-------|----------------|
-| **RMSLE** | 0.40 | Primary competition metric; lower is better |
-| **WAPE** | 16.9% | Weighted Absolute Percentage Error; ~83% accuracy |
-| **RMSE (log-scale)** | 0.5925 | Training-set metric on log-transformed target |
-
-### Segmented Performance
-
-| Segment | WAPE | Notes |
-|---------|------|-------|
-| Grocery & Cleaning | ~11% | Most stable demand patterns |
-| Beverages & Produce | ~15% | Moderate weekly seasonality |
-| Automotive & Books | ~28% | High volatility; low-volume families |
-| Holiday periods | ~22% | Promotional spikes harder to capture |
-
----
-
-## ⚠️ Limitations and Biases
-
-1. **Promotional underestimation**: The model uses `onpromotion` as a feature but tends to underestimate sales during promotional events (conservative bias ~+10% actual vs. predicted).
-2. **Economic shocks**: Oil-price shocks not captured in recent lag features may cause significant forecast errors for correlated product families.
-3. **New stores**: The model was trained on existing stores; predictions for new store locations require recalibration.
-4. **Zero-sales days**: Families with intermittent demand (e.g., AUTOMOTIVE) can produce negative predictions (clipped to 0) and elevated WAPE.
-5. **Temporal drift**: Model accuracy degrades if retrained data is stale by more than 3 months without retraining.
-
----
-
-## 🔧 Model Architecture
-
-```
-Input: 27 engineered features (tabular)
-Model: XGBoost (tree-based gradient boosting)
-  - Objective: reg:squarederror (on log1p-transformed target)
-  - Boosting rounds: 1,277 (with early stopping on validation RMSE)
-  - Learning rate: default (0.3, tuned implicitly by early stopping)
-  - GPU device: cuda (tree_method='hist')
-Output: Predicted log1p(sales) → expm1 → clipped to [0, ∞)
-```
-
----
-
-## 📐 Evaluation Methodology
-
-- **Validation strategy**: Walk-forward (temporal split); no data leakage
-- **Baseline comparison**: Naive lag-7 predictor (WAPE ~31%) — model is ~45% better
-- **Metric rationale**: RMSLE penalizes large relative errors equally for small and large values, suitable for sales data spanning several orders of magnitude
-
----
-
-## 🚀 Deployment Recommendations
-
-| Concern | Recommendation |
-|---------|---------------|
-| Latency | Batch inference (nightly); single inference < 50 ms |
-| Retraining | Monthly or when WAPE drift > 5% on rolling window |
-| Monitoring | Track WAPE on a 7-day rolling window per store/family |
-| Serving | FastAPI REST endpoint or scheduled batch pipeline |
-| Scaling | Single GPU instance sufficient for all 54×33 combinations |
-
----
-
-## 📚 References
+## References
 
 - Chen, T., & Guestrin, C. (2016). *XGBoost: A Scalable Tree Boosting System*. KDD.
-- Kaggle Store Sales competition: https://www.kaggle.com/c/store-sales-time-series-forecasting
-- Corporación Favorita dataset: Kaggle public competition data
-
----
-
-*This model card follows the format proposed by Mitchell et al. (2019), "Model Cards for Model Reporting".*
+- [Kaggle Store Sales competition and Corporación Favorita dataset](https://www.kaggle.com/c/store-sales-time-series-forecasting)

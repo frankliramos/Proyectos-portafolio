@@ -1,6 +1,6 @@
-# 🚀 Deployment Guide - Turbofan Predictive Maintenance Dashboard
+# Deployment Guide - Turbofan Predictive Maintenance Dashboard
 
-[🇪🇸 Versión en Español](#guía-de-despliegue-español)
+[Versión en Español](#guía-de-despliegue-español)
 
 ---
 
@@ -8,7 +8,7 @@
 
 ### Overview
 
-This guide provides step-by-step instructions for deploying and running the Turbofan Predictive Maintenance Dashboard. The dashboard is a Streamlit application that provides real-time monitoring of aircraft engine health with RUL (Remaining Useful Life) predictions.
+Run the Streamlit dashboard locally or in Docker to explore RUL estimates for the simulated FD001 test engines.
 
 ### Prerequisites
 
@@ -17,7 +17,9 @@ This guide provides step-by-step instructions for deploying and running the Turb
 - **Storage**: ~500MB for project + dependencies
 - **Operating System**: Linux, macOS, or Windows
 
-### Quick Start (5 minutes)
+### Local setup
+
+The earlier 5 minute estimate is unverified.
 
 #### 1. Clone the Repository
 
@@ -128,9 +130,9 @@ docker-compose up
 
 Access at `http://localhost:8501`
 
-### Production Deployment
+### Hosting considerations
 
-For production environments, consider:
+These hosting options are examples. The repository includes a Docker setup for the dashboard.
 
 1. **Hosting Options**:
    - Streamlit Cloud (easiest, free tier available)
@@ -180,8 +182,8 @@ For production environments, consider:
 
 ### Performance Tips
 
-1. **First Load**: Initial startup takes ~10-15 seconds as models load
-2. **Caching**: Streamlit caches predictions - subsequent views are instant
+1. **First Load**: The earlier ~10-15 seconds estimate has no recorded benchmark
+2. **Caching**: Streamlit caches predictions - later views can reuse cached results
 3. **Refresh**: Use the "Recalculate RUL" button in sidebar to force refresh
 
 ### Support & Issues
@@ -198,7 +200,7 @@ For questions or issues:
 
 ### Resumen
 
-Esta guía proporciona instrucciones paso a paso para desplegar y ejecutar el Dashboard de Mantenimiento Predictivo de Turbofan. El dashboard es una aplicación Streamlit que proporciona monitoreo en tiempo real de la salud de motores de aeronaves con predicciones de RUL (Vida Útil Remanente).
+Ejecuta el panel de Streamlit en local o en Docker para consultar las estimaciones de RUL de los motores simulados de FD001.
 
 ### Requisitos Previos
 
@@ -207,7 +209,9 @@ Esta guía proporciona instrucciones paso a paso para desplegar y ejecutar el Da
 - **Almacenamiento**: ~500MB para proyecto + dependencias
 - **Sistema Operativo**: Linux, macOS o Windows
 
-### Inicio Rápido (5 minutos)
+### Ejecución local
+
+La estimación anterior de 5 minutos no está comprobada.
 
 #### 1. Clonar el Repositorio
 
@@ -261,7 +265,7 @@ Una vez en ejecución, puedes:
 4. **Ajustar Umbrales**: Personaliza umbrales de RUL crítico/precaución
 5. **Exportar Datos**: Descarga predicciones y datos de sensores como CSV
 
-### Opciones de Configuración
+### Opciónes de Configuración
 
 #### Ajustar Umbrales de Salud
 
@@ -333,8 +337,8 @@ Acceso en `http://localhost:8501`
 
 ### Consejos de Rendimiento
 
-1. **Primera Carga**: El inicio inicial toma ~10-15 segundos mientras se cargan los modelos
-2. **Caché**: Streamlit cachea predicciones - vistas subsecuentes son instantáneas
+1. **Primera Carga**: La estimación previa de ~10-15 segundos no tiene una medición registrada
+2. **Caché**: Streamlit cachea predicciones - las siguientes consultas pueden usar la caché
 3. **Refrescar**: Usa el botón "Recalcular RUL" en la barra lateral para forzar actualización
 
 ### Soporte y Problemas

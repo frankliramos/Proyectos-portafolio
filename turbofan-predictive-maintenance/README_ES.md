@@ -1,37 +1,20 @@
-# 🔧 Mantenimiento Predictivo: Predicción de RUL de Motores Turbofan
+# Mantenimiento Predictivo: Predicción de RUL de Motores Turbofan
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.0+-red.svg)](https://streamlit.io)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-orange.svg)](https://pytorch.org)
 
-[🇬🇧 English Version](./README.md)
+[English Version](./README.md)
 
-## 📋 Descripción del Proyecto
+## Qué hace el proyecto
 
-Este proyecto implementa una **solución de mantenimiento predictivo** para motores turbofan de aeronaves utilizando técnicas de deep learning. El objetivo es predecir la **Vida Útil Remanente (RUL)** de los motores basándose en datos de sensores, permitiendo mantenimiento proactivo y previniendo fallas catastróficas.
+Una red LSTM estima la vida útil remanente (RUL) a partir de ventanas de 30 ciclos de NASA CMAPSS FD001, que registra 21 sensores por ciclo. El panel permite explorar las predicciones y el historial de cada motor simulado.
 
-### 🎯 Problema de Negocio
-
-Las fallas en motores de aeronaves pueden resultar en:
-- Riesgos de seguridad para pasajeros y tripulación
-- Mantenimiento no programado costoso
-- Interrupciones operacionales y retrasos de vuelos
-- Pérdida de ingresos debido a tiempo de inactividad de aeronaves
-
-**Solución**: Predecir cuándo fallará un motor antes de que suceda, permitiendo optimizar la programación del mantenimiento.
-
-### 🔬 Enfoque Técnico
-
-- **Modelo**: Red neuronal LSTM (Long Short-Term Memory)
-- **Entrada**: Secuencias de 30 pasos temporales de 21 lecturas de sensores
-- **Salida**: Vida Útil Remanente (RUL) en ciclos
-- **Dataset**: NASA CMAPSS (Commercial Modular Aero-Propulsion System Simulation) FD001
-
-## 📊 Dataset
+## Dataset
 
 ### NASA CMAPSS FD001 Dataset
 
-El dataset simula degradación de motores turbofan bajo varias condiciones operacionales:
+FD001 simula la degradación de motores turbofan bajo una sola condición operativa.
 
 - **Conjunto de Entrenamiento**: 100 motores con trayectorias completas hasta falla
 - **Conjunto de Prueba**: 100 motores con trayectorias parciales (datos censurados)
@@ -47,7 +30,7 @@ El dataset simula degradación de motores turbofan bajo varias condiciones opera
 
 **Fuente de Datos**: [NASA Prognostics Data Repository](https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/)
 
-## 🏗️ Estructura del Proyecto
+## Estructura del Proyecto
 
 ```
 turbofan-predictive-maintenance/
@@ -82,7 +65,7 @@ turbofan-predictive-maintenance/
     └── inference.py                # Motor de inferencia para predicciones
 ```
 
-## 🚀 Primeros Pasos
+## Primeros Pasos
 
 ### Prerequisitos
 
@@ -120,11 +103,11 @@ streamlit run app.py
 
 El dashboard se abrirá en tu navegador en `http://localhost:8501`.
 
-## 📱 Dashboard Interactivo
+## Dashboard Interactivo
 
-### 🌐 Visualización del Dashboard
+### Visualización del Dashboard
 
-El proyecto incluye un **dashboard interactivo de Streamlit** para monitoreo de salud de motores en tiempo real y predicciones de RUL.
+El panel de Streamlit calcula el RUL a partir del conjunto de prueba preparado de FD001.
 
 **Acceso Rápido**:
 ```bash
@@ -140,43 +123,17 @@ El dashboard se abre automáticamente en `http://localhost:8501` y proporciona:
 
 ![Dashboard de Mantenimiento Predictivo](../../assets/proyecto1-dashboard.png)
 
-### Características del Dashboard
+### Qué se puede consultar
 
-### 1. **Monitoreo de Salud del Motor**
-- Predicciones de RUL en tiempo real para motores individuales
-- Clasificación del estado de salud (🟢 Saludable | 🟡 Precaución | 🔴 Crítico)
-- Conteo de ciclos actual y ciclos remanentes predichos
+La barra lateral permite elegir el motor, los sensores, el rango de ciclos y los umbrales. El panel muestra el RUL estimado por motor, su distribución en la flota y tablas que se pueden exportar a CSV.
 
-### 2. **Análisis de Flota Completa**
-- Distribución de predicciones de RUL en todos los motores
-- Estadísticas resumidas (conteos críticos, precaución, saludables)
-- Umbrales de salud ajustables
-
-### 3. **Monitoreo de Sensores**
-- Visualización interactiva de datos de sensores
-- Comparación de múltiples sensores
-- Selección de rango de ciclos personalizable
-
-### 4. **Exploración de Datos**
-- Visor de tabla de datos sin procesar
-- Tabla resumen de predicciones por motor
-- Resultados exportables
-
-### Opciones de Configuración
-
-**Controles de Barra Lateral**:
-- Selección de motor
-- Ajuste de umbrales de salud (niveles Crítico/Precaución)
-- Filtrado de rango de ciclos
-- Selección de sensores para visualización
-
-## 🧠 Arquitectura del Modelo
+## Arquitectura del Modelo
 
 ### Red Neuronal LSTM
 
 ```python
 Arquitectura:
-- Capa de Entrada: 21 características × 30 pasos temporales
+- Capa de Entrada: 30 pasos temporales; la lista guardada define la entrada (FD001 registra 21 sensores por ciclo)
 - Capa LSTM 1: 64 unidades ocultas + dropout (0.2)
 - Capa LSTM 2: 64 unidades ocultas + dropout (0.2)
 - Capa Densa de Salida: 1 unidad (predicción RUL)
@@ -184,13 +141,9 @@ Arquitectura:
 - Optimizador: Adam
 ```
 
-**¿Por qué LSTM?**
-- Captura dependencias temporales en patrones de degradación de sensores
-- Maneja secuencias de longitud variable
-- Mejor que ML tradicional para predicción de series temporales
-- Aprende tendencias de degradación a largo plazo
-
 ### Métricas de Rendimiento
+
+Las cifras de la tabla son referencias sin validar. El notebook de LSTM reutiliza los datos de entrenamiento para evaluar y los resultados guardados de Random Forest usan otro protocolo. Consulta `MODEL_CARD.md`.
 
 | Métrica | Baseline (RF) | Modelo LSTM |
 |---------|---------------|-------------|
@@ -200,7 +153,7 @@ Arquitectura:
 
 *Nota: Ver `MODEL_CARD.md` para análisis detallado de rendimiento.*
 
-## 🔧 Entrenamiento del Modelo
+## Entrenamiento del Modelo
 
 ### Preprocesamiento de Datos
 
@@ -226,10 +179,10 @@ Ejecutar los notebooks en orden:
 3. **Entrenamiento LSTM**: `notebooks/03_model_lstm_fd001.ipynb`
    - Preparación de secuencias
    - Definición de arquitectura del modelo
-   - Entrenamiento con early stopping
+   - Entrenamiento de 30 épocas en el notebook
    - Evaluación del modelo
 
-## 📈 Ejemplos de Uso
+## Ejemplos de Uso
 
 ### API de Python
 
@@ -267,7 +220,7 @@ predictions_df = pd.DataFrame.from_dict(results, orient='index', columns=['RUL']
 predictions_df.to_csv('fleet_predictions.csv')
 ```
 
-## 🔍 Hallazgos Clave
+## Hallazgos Clave
 
 ### Análisis de Sensores
 
@@ -281,30 +234,13 @@ predictions_df.to_csv('fleet_predictions.csv')
 **Sensores de Baja Varianza** (excluidos del modelo):
 - `s_1`, `s_5`, `s_6`, `s_10`, `s_16`, `s_18`, `s_19`: Valores constantes o casi constantes
 
-### Patrones de Degradación
+El análisis previo agrupaba los ciclos por RUL (> 125, 50 < RUL < 125 y < 50). Estos cortes sirven para revisar los gráficos.
 
-- **Vida Temprana** (RUL > 125 ciclos): Los sensores muestran comportamiento estable
-- **Vida Media** (50 < RUL < 125): Comienza degradación gradual
-- **Fin de Vida** (RUL < 50): Degradación rápida, valores de sensores divergen significativamente
+## Limitaciones
 
-## 🎯 Impacto de Negocio
+FD001 simula una sola condición operativa. El proyecto no mide cambios en seguridad, vida del motor ni mantenimiento no programado. La reducción del 30-40% citada antes queda como una hipótesis sin comprobar.
 
-### Propuesta de Valor
-
-1. **Ahorro de Costos**: Reducir mantenimiento no programado en 30-40%
-2. **Seguridad**: Prevenir fallas en vuelo mediante detección temprana
-3. **Optimización**: Programar mantenimiento durante tiempo de inactividad planificado
-4. **Utilización de Activos**: Extender vida del motor mediante timing de reemplazo óptimo
-
-### Estrategia de Despliegue
-
-**Enfoque Recomendado**:
-- Desplegar como microservicio API (FastAPI/Flask)
-- Dashboard de monitoreo en tiempo real para equipos de mantenimiento
-- Alertas automatizadas cuando motores entren en estado crítico
-- Integración con sistemas de gestión de mantenimiento existentes
-
-## 🛠️ Mejoras Futuras
+## Mejoras Futuras
 
 ### Corto Plazo
 - [ ] Agregar intervalos de confianza a predicciones (Monte Carlo Dropout)
@@ -319,7 +255,7 @@ predictions_df.to_csv('fleet_predictions.csv')
 - [ ] Integración de datos de streaming en tiempo real
 - [ ] App móvil para técnicos de campo
 
-## 📚 Referencias
+## Referencias
 
 1. **Dataset**: Saxena, A., & Goebel, K. (2008). "Turbofan Engine Degradation Simulation Data Set", NASA Ames Prognostics Data Repository.
 
@@ -327,19 +263,17 @@ predictions_df.to_csv('fleet_predictions.csv')
 
 3. **CMAPSS**: Ramasso, E., & Saxena, A. (2014). "Performance Benchmarking and Analysis of Prognostic Methods for CMAPSS Datasets". International Journal of Prognostics and Health Management.
 
-## 👤 Autor
+## Autor
 
 **Franklin Ramos**
 - Portafolio: [GitHub Portfolio](https://github.com/frankliramos/Proyectos-portafolio)
 
-## 📄 Licencia
+## Licencia
 
 Este proyecto es parte de un portafolio de ciencia de datos. Ver archivo `LICENSE` para detalles.
 
-## 🙏 Agradecimientos
+## Agradecimientos
 
 - NASA Ames Research Center por proporcionar el dataset CMAPSS
 
 ---
-
-**Nota**: Este es un proyecto de portafolio con fines educativos y de demostración. Para despliegue en producción, se requerirían validación, testing y medidas de seguridad adicionales.

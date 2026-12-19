@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""
-Test Data Preparation and Dashboard Compatibility
-
-This script verifies that processed data is correct and compatible
-with the dashboard and inference model.
-
-Author: Franklin Ramos
-Date: 2026-02-04
-"""
+"""Check the FD001 data files and their dashboard and model inputs."""
 
 import sys
 from pathlib import Path

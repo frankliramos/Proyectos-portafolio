@@ -1,37 +1,20 @@
-# 🔧 Predictive Maintenance: Turbofan Engine RUL Prediction
+# Predictive Maintenance: Turbofan Engine RUL Prediction
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.0+-red.svg)](https://streamlit.io)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-orange.svg)](https://pytorch.org)
 
-[🇪🇸 Versión en Español](./README_ES.md)
+[Versión en Español](./README_ES.md)
 
-## 📋 Project Overview
+## What the project does
 
-This project implements a **predictive maintenance solution** for turbofan aircraft engines using deep learning techniques. The goal is to predict the **Remaining Useful Life (RUL)** of engines based on sensor data, enabling proactive maintenance and preventing catastrophic failures.
+An LSTM estimates remaining useful life (RUL) from 30-cycle windows of NASA CMAPSS FD001, which records 21 sensors per cycle. The dashboard shows estimates alongside each simulated engine's sensor history.
 
-### 🎯 Business Problem
-
-Aircraft engine failures can result in:
-- Safety risks for passengers and crew
-- Costly unscheduled maintenance
-- Operational disruptions and flight delays
-- Revenue loss due to aircraft downtime
-
-**Solution**: Predict when an engine will fail before it happens, allowing for optimized maintenance scheduling.
-
-### 🔬 Technical Approach
-
-- **Model**: LSTM (Long Short-Term Memory) neural network
-- **Input**: 30 time-step sequences of 21 sensor readings
-- **Output**: Remaining Useful Life (RUL) in cycles
-- **Dataset**: NASA CMAPSS (Commercial Modular Aero-Propulsion System Simulation) FD001
-
-## 📊 Dataset
+## Dataset
 
 ### NASA CMAPSS FD001 Dataset
 
-The dataset simulates turbofan engine degradation under various operational conditions:
+FD001 simulates turbofan degradation under one operating condition.
 
 - **Training Set**: 100 engines with complete run-to-failure trajectories
 - **Test Set**: 100 engines with partial trajectories (censored data)
@@ -47,7 +30,7 @@ The dataset simulates turbofan engine degradation under various operational cond
 
 **Data Source**: [NASA Prognostics Data Repository](https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/)
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 turbofan-predictive-maintenance/
@@ -81,7 +64,7 @@ turbofan-predictive-maintenance/
     └── inference.py                # Inference engine for predictions
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -119,11 +102,11 @@ streamlit run app.py
 
 The dashboard will open in your browser at `http://localhost:8501`.
 
-## 📱 Interactive Dashboard
+## Interactive Dashboard
 
-### 🌐 Viewing the Dashboard
+### Viewing the Dashboard
 
-The project includes an interactive **Streamlit dashboard** for real-time engine health monitoring and RUL predictions.
+The Streamlit dashboard runs predictions on the prepared FD001 test trajectories.
 
 **Quick Access**:
 ```bash
@@ -137,7 +120,7 @@ The dashboard opens automatically at `http://localhost:8501` and provides:
 - Sensor data visualization
 - Interactive filtering and exploration
 
-### ☁️ Deploy on Streamlit Community Cloud
+### Deploy on Streamlit Community Cloud
 
 You can publish this dashboard at [share.streamlit.io/deploy](https://share.streamlit.io/deploy).
 
@@ -145,51 +128,25 @@ Use these settings:
 
 - **Repository**: `frankliramos/Proyectos-portafolio`
 - **Branch**: `main`
-- **Main file path**: `Proyecto 1/turbofan-predictive-maintenance/dasboard/app.py`
+- Main file path in this tree: `turbofan-predictive-maintenance/app.py` (previously listed as `Proyecto 1/turbofan-predictive-maintenance/dasboard/app.py`).
 
 Notes:
 - The app reads model/data files from the project root (`models/` and `data/`).
-- Dependencies are installed from `Proyecto 1/turbofan-predictive-maintenance/requirements.txt`.
+- The dependency file in this tree is `turbofan-predictive-maintenance/requirements.txt` (previously listed under `Proyecto 1/turbofan-predictive-maintenance/requirements.txt`).
 
 ![Predictive Maintenance Dashboard](../../assets/proyecto1-dashboard.png)
 
-### Dashboard Features
+### What the dashboard shows
 
-### 1. **Engine Health Monitoring**
-- Real-time RUL predictions for individual engines
-- Health status classification (🟢 Healthy | 🟡 Warning | 🔴 Critical)
-- Current cycle count and predicted remaining cycles
+Use the sidebar to select an engine, choose sensors and a cycle range, or adjust the thresholds. The dashboard shows RUL by engine, the distribution across the fleet, and tables that can be exported to CSV.
 
-### 2. **Fleet-Wide Analysis**
-- Distribution of RUL predictions across all engines
-- Summary statistics (critical, warning, healthy counts)
-- Adjustable health thresholds
-
-### 3. **Sensor Monitoring**
-- Interactive sensor data visualization
-- Multiple sensor comparison
-- Customizable cycle range selection
-
-### 4. **Data Exploration**
-- Raw data table viewer
-- Per-engine prediction summary table
-- Exportable results
-
-### Configuration Options
-
-**Sidebar Controls**:
-- Engine selection
-- Health threshold adjustment (Critical/Warning levels)
-- Cycle range filtering
-- Sensor selection for visualization
-
-## 🧠 Model Architecture
+## Model Architecture
 
 ### LSTM Neural Network
 
 ```python
 Architecture:
-- Input Layer: 21 features × 30 timesteps
+- Input Layer: 30 timesteps; input width comes from the saved feature list (FD001 records 21 sensors per cycle)
 - LSTM Layer 1: 64 hidden units + dropout (0.2)
 - LSTM Layer 2: 64 hidden units + dropout (0.2)
 - Dense Output Layer: 1 unit (RUL prediction)
@@ -197,13 +154,9 @@ Architecture:
 - Optimizer: Adam
 ```
 
-**Why LSTM?**
-- Captures temporal dependencies in sensor degradation patterns
-- Handles variable-length sequences
-- Better than traditional ML for time-series prediction
-- Learns long-term degradation trends
-
 ### Performance Metrics
+
+The table preserves earlier figures for reference. The LSTM notebook evaluates on reused training data, and the saved Random Forest results use a different protocol. See `MODEL_CARD.md`.
 
 | Metric | Baseline (RF) | LSTM Model |
 |--------|---------------|------------|
@@ -211,9 +164,7 @@ Architecture:
 | **RMSE** | ~24.3 cycles | ~19.7 cycles |
 | **R²** | 0.68 | 0.78 |
 
-*Note: See `MODEL_CARD.md` for detailed performance analysis.*
-
-## 🔧 Model Training
+## Model Training
 
 ### Data Preprocessing
 
@@ -239,10 +190,10 @@ Run the notebooks in order:
 3. **LSTM Training**: `notebooks/03_model_lstm_fd001.ipynb`
    - Sequence preparation
    - Model architecture definition
-   - Training with early stopping
+   - Training for 30 epochs in the notebook
    - Model evaluation
 
-## 📈 Usage Examples
+## Usage Examples
 
 ### Python API
 
@@ -280,7 +231,7 @@ predictions_df = pd.DataFrame.from_dict(results, orient='index', columns=['RUL']
 predictions_df.to_csv('fleet_predictions.csv')
 ```
 
-## 🔍 Key Insights
+## Key Insights
 
 ### Sensor Analysis
 
@@ -294,30 +245,13 @@ predictions_df.to_csv('fleet_predictions.csv')
 **Low-Variance Sensors** (excluded from model):
 - `s_1`, `s_5`, `s_6`, `s_10`, `s_16`, `s_18`, `s_19`: Constant or near-constant values
 
-### Degradation Patterns
+The earlier analysis grouped cycles by RUL (> 125, 50 < RUL < 125, and < 50). These bands are useful for reading the plots.
 
-- **Early Life** (RUL > 125 cycles): Sensors show stable behavior
-- **Mid Life** (50 < RUL < 125): Gradual degradation begins
-- **End of Life** (RUL < 50): Rapid degradation, sensor values diverge significantly
+## Limitations
 
-## 🎯 Business Impact
+FD001 represents one simulated operating condition. The project does not measure changes in safety outcomes, engine life, or unscheduled maintenance. The earlier 30-40% maintenance reduction figure remains an untested hypothesis.
 
-### Value Proposition
-
-1. **Cost Savings**: Reduce unscheduled maintenance by 30-40%
-2. **Safety**: Prevent in-flight failures through early detection
-3. **Optimization**: Schedule maintenance during planned downtime
-4. **Asset Utilization**: Extend engine life through optimal replacement timing
-
-### Deployment Strategy
-
-**Recommended Approach**:
-- Deploy as microservice API (FastAPI/Flask)
-- Real-time monitoring dashboard for maintenance teams
-- Automated alerts when engines enter critical state
-- Integration with existing maintenance management systems
-
-## 🛠️ Future Improvements
+## Future Improvements
 
 ### Short-Term
 - [ ] Add confidence intervals to predictions (Monte Carlo Dropout)
@@ -332,7 +266,7 @@ predictions_df.to_csv('fleet_predictions.csv')
 - [ ] Real-time streaming data integration
 - [ ] Mobile app for field technicians
 
-## 📚 References
+## References
 
 1. **Dataset**: Saxena, A., & Goebel, K. (2008). "Turbofan Engine Degradation Simulation Data Set", NASA Ames Prognostics Data Repository.
 
@@ -340,19 +274,17 @@ predictions_df.to_csv('fleet_predictions.csv')
 
 3. **CMAPSS**: Ramasso, E., & Saxena, A. (2014). "Performance Benchmarking and Analysis of Prognostic Methods for CMAPSS Datasets". International Journal of Prognostics and Health Management.
 
-## 👤 Author
+## Author
 
 **Franklin Ramos**
 - Portfolio: [GitHub Portfolio](https://github.com/frankliramos/Proyectos-portafolio)
 
-## 📄 License
+## License
 
 This project is part of a data science portfolio. See `LICENSE` file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - NASA Ames Research Center for providing the CMAPSS dataset
 
 ---
-
-**Note**: This is a portfolio project for educational and demonstration purposes. For production deployment, additional validation, testing, and safety measures would be required.

@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-Prepare Training Data for Analysis
-
-This script prepares training data (train_FD001.txt) in a way that is
-consistent with the test data for analysis and visualization.
-
-Process:
-1. Load train data (train_FD001.txt)
-2. Compute RUL for each record
-3. Rename s_N columns to sensor_N for consistency
-4. Save as fd001_prepared.parquet
-
-Author: Franklin Ramos
-Date: 2026-02-04
-"""
+"""Prepare the FD001 training trajectories."""
 
 import pandas as pd
 import numpy as np
@@ -34,19 +20,19 @@ def prepare_train_data():
     print("TRAINING DATA PREPARATION")
     print("=" * 70)
 
-    # 1. Cargar datos de train
+    # Cargar datos de train
     print("\n1. Loading training data (train_FD001.txt)...")
     df_train = load_fd001_train()
     print(
         f"   ✓ Loaded {len(df_train)} records from {df_train['unit_id'].nunique()} engines"
     )
 
-    # 2. Agregar RUL
+    # Agregar RUL
     print("\n2. Computing RUL...")
     df_train = add_rul_to_train(df_train)
     print(f"   ✓ RUL computed")
 
-    # 3. Renombrar columnas para consistencia
+    # Renombrar columnas para consistencia
     print("\n3. Renaming sensor columns...")
     sensor_rename = {f"s_{i}": f"sensor_{i}" for i in range(1, 22)}
     df_train = df_train.rename(columns=sensor_rename)
@@ -55,7 +41,7 @@ def prepare_train_data():
     df_train = df_train.rename(columns=op_rename)
     print(f"   ✓ Columns renamed")
 
-    # 4. Verificar estadísticas
+    # Verificar estadísticas
     print("\n4. RUL statistics for training data:")
     print(f"   - Total engines: {df_train['unit_id'].nunique()}")
     print(f"   - Total records: {len(df_train)}")
@@ -81,7 +67,7 @@ def prepare_train_data():
         f"   - 🟢 Healthy (RUL >= 70):    {healthy:3d} engines ({healthy/len(last_rul_per_engine)*100:5.1f}%)"
     )
 
-    # 5. Guardar
+    # Guardar
     output_path = PROCESSED_DATA_DIR / "fd001_prepared.parquet"
     print(f"\n5. Saving processed data...")
     print(f"   Path: {output_path}")
@@ -90,7 +76,7 @@ def prepare_train_data():
     print(f"   ✓ File saved: {output_path.name}")
     print(f"   Size: {len(df_train)} rows × {len(df_train.columns)} columns")
 
-    # 6. Verificar columnas
+    # Verificar columnas
     print(f"\n6. Columns in processed file:")
     print(f"   {df_train.columns.tolist()}")
 

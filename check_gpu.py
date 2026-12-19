@@ -9,7 +9,7 @@ def print_tech_stack():
     print(f"Python: {sys.version.split()[0]} en {sys.executable}")
     print("-" * 40)
     
-    # Verificación PyTorch + CUDA
+    # Comprueba si PyTorch detecta CUDA.
     cuda_available = torch.cuda.is_available()
     print(f"¿PyTorch detecta CUDA?: {'✅ SÍ' if cuda_available else '❌ NO'}")
     
@@ -20,16 +20,15 @@ def print_tech_stack():
         print(f"Arquitectura CUDA (Capability): {capability[0]}.{capability[1]}")
         print(f"Versión CUDA en PyTorch: {torch.version.cuda}")
         
-        # Prueba de tensor en GPU
+        # Mueve un tensor a la GPU.
         x = torch.randn(1).to("cuda")
         print("Prueba de Tensor en GPU: ✅ Exitosa")
     
     print("-" * 40)
     
-    # Verificación XGBoost
     print(f"XGBoost Versión: {xgb.__version__}")
     try:
-        # Intento de crear un DMatrix en GPU para validar soporte
+        # Prueba el entrenamiento con CUDA.
         import numpy as np
         data = np.random.rand(5, 5)
         label = np.random.randint(2, size=5)

@@ -1,12 +1,4 @@
-"""
-Data Loading Utilities for NASA CMAPSS FD001
-
-This module contains functions to load and prepare the NASA CMAPSS
-dataset (FD001 subset) for predictive maintenance tasks (RUL prediction).
-
-Author: Franklin Ramos
-Date: 2026-02-03
-"""
+"""Read NASA CMAPSS files and calculate RUL by engine."""
 
 from pathlib import Path
 import pandas as pd
@@ -21,15 +13,7 @@ from src.config import (
 
 
 def _load_fd001_raw(path: Path) -> pd.DataFrame:
-    """
-    Load an FD001 file (train or test) from a txt file.
-
-    Args:
-        path (Path): Path to the FD001 .txt file.
-
-    Returns:
-        pd.DataFrame: DataFrame with named columns.
-    """
+    """Load an FD001 file (train or test) from a txt file."""
     # Column definitions based on NASA CMAPSS specification
     col_names = [
         "unit_id",
@@ -54,32 +38,17 @@ def _load_fd001_raw(path: Path) -> pd.DataFrame:
 
 
 def load_fd001_train() -> pd.DataFrame:
-    """
-    Load the FD001 training set from RAW_DATA_DIR.
-
-    Returns:
-        pd.DataFrame: Training data without the RUL column.
-    """
+    """Load the FD001 training set from RAW_DATA_DIR."""
     return _load_fd001_raw(FD001_TRAIN_FILE)
 
 
 def load_fd001_test() -> pd.DataFrame:
-    """
-    Load the FD001 test set from RAW_DATA_DIR.
-
-    Returns:
-        pd.DataFrame: Test data without RUL (RUL comes in a separate file).
-    """
+    """Load the FD001 test set from RAW_DATA_DIR."""
     return _load_fd001_raw(FD001_TEST_FILE)
 
 
 def load_fd001_rul() -> pd.DataFrame:
-    """
-    Load the RUL (Remaining Useful Life) file for FD001 (test).
-
-    Returns:
-        pd.DataFrame: DataFrame with a single 'RUL' column.
-    """
+    """Load the RUL (Remaining Useful Life) file for FD001 (test)."""
     df_rul = pd.read_csv(
         FD001_RUL_FILE,
         sep=r"\s+",
@@ -91,18 +60,7 @@ def load_fd001_rul() -> pd.DataFrame:
 
 
 def add_rul_to_train(train_df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Compute and add the RUL column to the training DataFrame.
-
-    For each engine (unit_id), RUL is defined as:
-        RUL = max(time_cycles) - time_cycles
-
-    Args:
-        train_df (pd.DataFrame): FD001 training DataFrame.
-
-    Returns:
-        pd.DataFrame: DataFrame with an added 'RUL' column.
-    """
+    """Compute and add the RUL column to the training DataFrame."""
     df = train_df.copy()
 
     # Max cycle per engine
@@ -118,18 +76,7 @@ def add_rul_to_train(train_df: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_true_rul_to_test(test_df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Add the true RUL column to the test set using RUL_FD001.
-
-    NASA provides the remaining RUL for each engine at the last recorded
-    cycle. This value is propagated backward for each row of that engine.
-
-    Args:
-        test_df (pd.DataFrame): FD001 test DataFrame (without RUL).
-
-    Returns:
-        pd.DataFrame: Test DataFrame with the 'RUL' column added.
-    """
+    """Add the true RUL column to the test set using RUL_FD001."""
     df = test_df.copy()
     df_rul = load_fd001_rul().reset_index()
     df_rul.rename(columns={"index": "unit_id"}, inplace=True)
@@ -156,18 +103,7 @@ def add_true_rul_to_test(test_df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_fd001_prepared(save_processed=False):
-    """
-    Load and prepare both FD001 train and test datasets.
-
-    Returns the training DataFrame with computed RUL and the test DataFrame
-    with the true RUL values from the NASA-provided RUL file.
-
-    Args:
-        save_processed (bool): Reserved for future use. Defaults to False.
-
-    Returns:
-        tuple[pd.DataFrame, pd.DataFrame]: (train_df, test_df) with RUL columns.
-    """
+    """Load and prepare both FD001 train and test datasets."""
     train_df = add_rul_to_train(load_fd001_train())
     test_df = add_true_rul_to_test(load_fd001_test())
     return train_df, test_df

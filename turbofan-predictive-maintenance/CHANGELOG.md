@@ -2,11 +2,7 @@
 
 ## English
 
-All notable changes to the Turbofan RUL Prediction project are documented in this file.
-
----
-
-## Espanol
+## Español
 
 Este registro de cambios documenta las principales mejoras del proyecto
 de prediccion de RUL para motores turbofan. Sigue el formato de
@@ -14,10 +10,8 @@ Keep a Changelog y versionado semantico.
 
 ### Resumen por version
 
-- **[1.0.1]**: Correcciones criticas en el dashboard, nuevo set de test,
-  actualizacion de rutas y mejoras de documentacion.
-- **[1.0.0]**: Documentacion completa, mejoras de codigo, dashboard,
-  despliegue con Docker y herramientas de desarrollo.
+- **[1.0.1]**: El panel pasó al conjunto de prueba, con rutas y documentación actualizadas.
+- **[1.0.0]**: Guías, ajustes en el panel y archivos de Docker.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -25,20 +19,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.1] - 2026-02-04
 
 ### Fixed
-- **Critical Dashboard Issue**: Fixed issue where all motors showed as 100% critical
+- **Dashboard data source**: Fixed issue where all motors showed as 100% critical
   - Root cause: Dashboard was using training data where all motors eventually fail (RUL → 0)
   - Solution: Switched to test data representing motors at various health states
   - Added `prepare_test_data.py` script to preprocess test data
-  - Created `fd001_test_prepared.parquet` with realistic motor distribution
+  - Created `fd001_test_prepared.parquet` with test trajectories
   - Bug fix in `add_true_rul_to_test()`: Corrected RUL calculation formula
   - Updated `app.py` to load test data instead of training data
   - Updated `src/config.py` to include test data file path
 
 ### Changed
-- **Dashboard Data Source**: Now displays realistic operational scenario:
-  - 🔴 Critical (RUL < 30): ~25 motors (25%)
-  - 🟡 Warning (30-70): ~17 motors (17%)
-  - 🟢 Healthy (RUL >= 70): ~58 motors (58%)
+- At the final observed test cycle, the release notes recorded this distribution:
+  - Critical (RUL < 30): ~25 motors (25%)
+  - Warning (30-70): ~17 motors (17%)
+  - Healthy (RUL >= 70): ~58 motors (58%)
 - **Documentation**: Added `revisar.txt` with detailed analysis of the issue and solution
 
 ### Added
@@ -49,15 +43,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2026-02-03
 
 ### Added - Documentation
-- **README.md**: Comprehensive project documentation including:
+- **README.md**: Project documentation covering
   - Project overview and business problem statement
   - Dataset description (NASA CMAPSS FD001)
-  - Complete installation instructions
+  - Installation instructions
   - Usage examples and code snippets
   - Model architecture details
   - Performance metrics and benchmarks
   - Project structure explanation
-  - Business impact analysis
+  - Project scope
 - **MODEL_CARD.md**: Detailed model card with:
   - Model architecture and hyperparameters
   - Training data description
@@ -77,17 +71,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added - Source Code Improvements
 - **Enhanced `src/inference.py`**:
-  - Comprehensive docstrings with examples
-  - Robust error handling with specific exception types
+  - Docstrings with examples
+  - Handling for specific exceptions
   - Input validation for data quality
   - Logging throughout for debugging and monitoring
-  - `predict_batch()` method for efficient multi-engine predictions
+  - `predict_batch()` method for predictions by engine
   - Better handling of edge cases (NaN values, missing columns)
 - **Enhanced `src/models.py`**:
   - Detailed docstrings explaining architecture
   - Forward pass documentation
   - Usage examples
-  - Improved dropout configuration
+  - Dropout settings
 - **Enhanced `src/config.py`**:
   - Centralized all configuration parameters
   - Model hyperparameters (LSTM_HIDDEN_DIM, LEARNING_RATE, etc.)
@@ -105,11 +99,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Graceful handling of missing files
   - User-friendly error displays
 - **Logging**:
-  - Comprehensive logging throughout application
+  - Logging for app errors and predictions
   - Debug information for troubleshooting
   - Prediction tracking
 - **UI Enhancements**:
-  - Professional sidebar organization with sections
+  - Sidebar sections
   - Model metadata display (version, metrics, training date)
   - Enhanced KPI cards with 4-column layout
   - Progress indicators for batch predictions
@@ -123,7 +117,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Sensor statistics display
   - Delta indicators comparing predicted vs actual RUL
   - Expandable sections for cleaner UI
-- **Professional Recommendations**:
+- **On-screen guidance**:
   - Tabbed interface for better organization
   - Interpretation guidelines
   - Best practices for operations
@@ -142,7 +136,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Health checks
   - Restart policies
 - **.dockerignore**: Optimized Docker build context
-- **.gitignore**: Comprehensive ignore patterns for clean repository
+- **.gitignore**: Ignore patterns
 
 ### Added - Development Tools
 - **requirements.txt**: Complete dependency specification
@@ -208,5 +202,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [ ] Multi-language support
 
 ---
-
-**Note**: This changelog tracks major improvements made to transform the project into a professional data science portfolio piece.

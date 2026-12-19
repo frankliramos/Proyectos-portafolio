@@ -1,6 +1,4 @@
-"""
-Inference engine for churn prediction
-"""
+"""Inference engine for churn prediction."""
 
 import numpy as np
 import pandas as pd
@@ -11,31 +9,22 @@ import joblib
 
 
 class ChurnPredictor:
-    """
-    Inference engine for customer churn prediction
-    """
+    """Estimate customer churn from saved model files."""
     
     def __init__(self, project_root=None, model_name='ensemble_model.pkl'):
-        """
-        Initialize the inference engine
-        
-        Args:
-            project_root: Path to project root directory
-            model_name: Name of the model file to load
-        """
+        """Load artifacts from the project’s models directory."""
         if project_root is None:
             project_root = Path(__file__).parent.parent
         
         self.project_root = Path(project_root)
         self.models_dir = self.project_root / 'models'
         
-        # Load model and scaler
         self.model = self._load_model(model_name)
         self.scaler = self._load_scaler()
         self.feature_names = self._load_feature_names()
     
     def _load_model(self, model_name):
-        """Load trained model"""
+        """Load the trained model."""
         model_path = self.models_dir / model_name
         if not model_path.exists():
             raise FileNotFoundError(
@@ -45,77 +34,48 @@ class ChurnPredictor:
         return load_model(model_path)
     
     def _load_scaler(self):
-        """Load fitted scaler"""
+        """Load the scaler if present."""
         scaler_path = self.models_dir / 'scaler.pkl'
         if scaler_path.exists():
             return joblib.load(scaler_path)
         return None
     
     def _load_feature_names(self):
-        """Load feature names"""
+        """Load the training column names if present."""
         features_path = self.models_dir / 'feature_names.pkl'
         if features_path.exists():
             return joblib.load(features_path)
         return None
     
     def predict_proba(self, customer_data):
-        """
-        Predict churn probability for a single customer
-        
-        Args:
-            customer_data: Dictionary or DataFrame with customer features
-            
-        Returns:
-            float: Churn probability (0-1)
-        """
-        # Convert to DataFrame if dict
+        """Return the churn probability for the first row."""
         if isinstance(customer_data, dict):
             customer_data = pd.DataFrame([customer_data])
         
-        # Preprocess if needed
         if self.scaler is not None:
             customer_data = self._preprocess(customer_data)
         
-        # Ensure feature order matches training
+        # Use the training column order.
         if self.feature_names is not None:
             customer_data = customer_data[self.feature_names]
         
-        # Predict
         proba = self.model.predict_proba(customer_data)[0, 1]
         return proba
     
     def predict_batch(self, customers_df):
-        """
-        Predict churn probability for multiple customers
-        
-        Args:
-            customers_df: DataFrame with customer features
-            
-        Returns:
-            numpy.ndarray: Array of churn probabilities
-        """
-        # Preprocess if needed
+        """Return one churn probability per row."""
         if self.scaler is not None:
             customers_df = self._preprocess(customers_df)
         
-        # Ensure feature order
+        # Use the training column order.
         if self.feature_names is not None:
             customers_df = customers_df[self.feature_names]
         
-        # Predict
         probabilities = self.model.predict_proba(customers_df)[:, 1]
         return probabilities
     
     def classify_risk(self, probability):
-        """
-        Classify risk level based on churn probability
-        
-        Args:
-            probability: Churn probability (0-1)
-            
-        Returns:
-            str: Risk level ('High', 'Medium', or 'Low')
-        """
+        """Apply the configured risk thresholds."""
         if probability >= RISK_THRESHOLDS['high']:
             return 'High'
         elif probability >= RISK_THRESHOLDS['medium']:
@@ -124,12 +84,10 @@ class ChurnPredictor:
             return 'Low'
     
     def _preprocess(self, df):
-        """Preprocess customer data"""
-        # This is a simplified version
-        # In production, would match exact training preprocessing
+        """Scale numeric columns when a scaler is available."""
+        # Only numeric scaling is applied here.
         df = df.copy()
         
-        # Apply scaler to numeric features if available
         numeric_cols = df.select_dtypes(include=[np.number]).columns
         if self.scaler is not None and len(numeric_cols) > 0:
             df[numeric_cols] = self.scaler.transform(df[numeric_cols])
@@ -137,15 +95,7 @@ class ChurnPredictor:
         return df
     
     def get_retention_strategy(self, probability):
-        """
-        Get recommended retention strategy based on churn probability
-        
-        Args:
-            probability: Churn probability
-            
-        Returns:
-            dict: Retention strategy recommendations
-        """
+        """Look up the retention options for the risk level."""
         risk_level = self.classify_risk(probability)
         
         strategies = {

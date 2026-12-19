@@ -1,6 +1,4 @@
-"""
-Model training and evaluation functions
-"""
+"""Model training and evaluation functions."""
 
 import numpy as np
 import pandas as pd
@@ -15,17 +13,7 @@ import joblib
 
 
 def train_xgboost(X_train, y_train, params=None):
-    """
-    Train XGBoost classifier
-    
-    Args:
-        X_train: Training features
-        y_train: Training labels
-        params: Model parameters (uses default if None)
-        
-    Returns:
-        Trained XGBoost model
-    """
+    """Fit XGBoost with the supplied or default settings."""
     try:
         from xgboost import XGBClassifier
     except ImportError:
@@ -41,17 +29,7 @@ def train_xgboost(X_train, y_train, params=None):
 
 
 def train_random_forest(X_train, y_train, params=None):
-    """
-    Train Random Forest classifier
-    
-    Args:
-        X_train: Training features
-        y_train: Training labels
-        params: Model parameters (uses default if None)
-        
-    Returns:
-        Trained Random Forest model
-    """
+    """Fit a random forest with the supplied or default settings."""
     if params is None:
         params = MODEL_CONFIG['random_forest']
     
@@ -62,17 +40,7 @@ def train_random_forest(X_train, y_train, params=None):
 
 
 def train_logistic_regression(X_train, y_train, params=None):
-    """
-    Train Logistic Regression classifier
-    
-    Args:
-        X_train: Training features
-        y_train: Training labels
-        params: Model parameters (uses default if None)
-        
-    Returns:
-        Trained Logistic Regression model
-    """
+    """Fit logistic regression with the supplied or default settings."""
     if params is None:
         params = MODEL_CONFIG['logistic_regression']
     
@@ -83,32 +51,13 @@ def train_logistic_regression(X_train, y_train, params=None):
 
 
 def create_ensemble(models, voting='soft'):
-    """
-    Create ensemble model from multiple classifiers
-    
-    Args:
-        models: List of tuples (name, model)
-        voting: 'soft' or 'hard' voting
-        
-    Returns:
-        Voting classifier ensemble
-    """
+    """Build a voting classifier from named estimators."""
     ensemble = VotingClassifier(estimators=models, voting=voting)
     return ensemble
 
 
 def evaluate_model(model, X_test, y_test):
-    """
-    Evaluate model performance
-    
-    Args:
-        model: Trained model
-        X_test: Test features
-        y_test: Test labels
-        
-    Returns:
-        Dictionary of metrics
-    """
+    """Calculate classification metrics for the test set."""
     y_pred = model.predict(X_test)
     y_pred_proba = model.predict_proba(X_test)[:, 1]
     
@@ -124,26 +73,12 @@ def evaluate_model(model, X_test, y_test):
 
 
 def save_model(model, filepath):
-    """
-    Save trained model to disk
-    
-    Args:
-        model: Trained model
-        filepath: Path to save the model
-    """
+    """Write the fitted model to disk."""
     joblib.dump(model, filepath)
     print(f"Model saved to: {filepath}")
 
 
 def load_model(filepath):
-    """
-    Load trained model from disk
-    
-    Args:
-        filepath: Path to the saved model
-        
-    Returns:
-        Loaded model
-    """
+    """Read a fitted model from disk."""
     model = joblib.load(filepath)
     return model

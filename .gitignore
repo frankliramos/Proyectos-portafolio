@@ -39,3 +39,8 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Artefactos que la app de churn necesita para arrancar
+!customer-churn-prediction/models/metadata.json
+!customer-churn-prediction/models/xgboost_churn_v2_*.json
+!customer-churn-prediction/models/xgboost_churn_v2_*.joblib

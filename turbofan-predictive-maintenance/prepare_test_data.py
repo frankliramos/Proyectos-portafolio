@@ -1,21 +1,5 @@
 #!/usr/bin/env python3
-"""
-Prepare Test Data for Dashboard
-
-This script prepares test data (test_FD001.txt) for use in the dashboard.
-Test data represents engines in different health states (not all failed),
-which is more realistic for a production monitoring dashboard.
-
-Process:
-1. Load test data (test_FD001.txt)
-2. Load true RUL values (RUL_FD001.txt)
-3. Add RUL to test data
-4. Rename s_N columns to sensor_N for consistency
-5. Save as fd001_test_prepared.parquet
-
-Author: Franklin Ramos
-Date: 2026-02-04
-"""
+"""Prepare the FD001 test trajectories with reference RUL."""
 
 import pandas as pd
 import numpy as np
@@ -36,19 +20,19 @@ def prepare_test_data():
     print("TEST DATA PREPARATION FOR DASHBOARD")
     print("=" * 70)
 
-    # 1. Cargar datos de test
+    # Cargar datos de test
     print("\n1. Loading test data (test_FD001.txt)...")
     df_test = load_fd001_test()
     print(
         f"   ✓ Loaded {len(df_test)} records from {df_test['unit_id'].nunique()} engines"
     )
 
-    # 2. Agregar RUL real a los datos de test
+    # Agregar RUL real a los datos de test
     print("\n2. Adding true RUL (RUL_FD001.txt)...")
     df_test = add_true_rul_to_test(df_test)
     print(f"   ✓ RUL added")
 
-    # 3. Renombrar columnas s_N a sensor_N para consistencia con datos de entrenamiento
+    # Renombrar columnas s_N a sensor_N para consistencia con datos de entrenamiento
     print("\n3. Renaming sensor columns...")
     sensor_rename = {f"s_{i}": f"sensor_{i}" for i in range(1, 27)}
     df_test = df_test.rename(columns=sensor_rename)
@@ -58,7 +42,7 @@ def prepare_test_data():
     df_test = df_test.rename(columns=op_rename)
     print(f"   ✓ Columns renamed")
 
-    # 4. Verificar estadísticas de RUL
+    # Verificar estadísticas de RUL
     print("\n4. RUL statistics for test data:")
     print(f"   - Total engines: {df_test['unit_id'].nunique()}")
     print(f"   - RUL min: {df_test['RUL'].min():.1f} cycles")
@@ -83,7 +67,7 @@ def prepare_test_data():
         f"   - 🟢 Healthy (RUL >= 70):    {healthy:3d} engines ({healthy/len(last_rul_per_engine)*100:5.1f}%)"
     )
 
-    # 5. Guardar datos procesados
+    # Guardar datos procesados
     output_path = PROCESSED_DATA_DIR / "fd001_test_prepared.parquet"
     print(f"\n5. Saving processed data...")
     print(f"   Path: {output_path}")
@@ -92,7 +76,7 @@ def prepare_test_data():
     print(f"   ✓ File saved: {output_path.name}")
     print(f"   Size: {len(df_test)} rows × {len(df_test.columns)} columns")
 
-    # 6. Verificar columnas
+    # Verificar columnas
     print(f"\n6. Columns in processed file:")
     print(f"   {df_test.columns.tolist()}")
 

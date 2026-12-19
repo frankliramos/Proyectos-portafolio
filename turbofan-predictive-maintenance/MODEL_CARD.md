@@ -14,8 +14,9 @@
 ### Architecture
 
 ```
-Input: (batch_size, sequence_length=30, num_features=21)
-├── LSTM Layer 1: input_dim=21 → hidden_dim=64
+Input: (batch_size, sequence_length=30, num_features)
+FD001 records 21 sensors; inference reads num_features from feature_cols_v1.pkl.
+├── LSTM Layer 1: input_dim=num_features → hidden_dim=64
 │   ├── Dropout: p=0.2
 ├── LSTM Layer 2: hidden_dim=64 → hidden_dim=64
 │   ├── Dropout: p=0.2
@@ -29,35 +30,15 @@ Output: RUL prediction (scalar value)
 - Number of LSTM Layers: 2
 - Dropout Rate: 0.2
 - Learning Rate: 0.001
-- Batch Size: 256
+- Batch size: 256 in src/config.py; 64 in the notebook
 - Optimizer: Adam
 - Loss Function: Mean Squared Error (MSE)
 
-### Model Authors
-- **Developed by**: Franklin Ramos
-- **Organization**: Personal Portfolio Project
-- **Contact**: [Add your contact information]
+Franklin Ramos developed the model for his portfolio.
 
-## Intended Use
+## Intended use
 
-### Primary Use Cases
-1. **Predictive Maintenance**: Forecast when aircraft turbofan engines will fail
-2. **Maintenance Optimization**: Schedule maintenance before catastrophic failure
-3. **Fleet Management**: Monitor health of multiple engines simultaneously
-4. **Risk Assessment**: Identify high-risk engines requiring immediate attention
-
-### Intended Users
-- Maintenance engineers and technicians
-- Fleet managers and operations teams
-- Reliability engineers
-- Data scientists in aerospace/manufacturing
-
-### Out-of-Scope Uses
-⚠️ **NOT suitable for**:
-- Real-time flight safety decisions (model not certified for flight operations)
-- Non-turbofan engines or different engine types without retraining
-- Predictions with less than 30 cycles of historical data
-- Engines outside the operational conditions of the training data
+The dashboard demonstrates how RUL estimates can be explored on simulated FD001 trajectories. It requires 30 cycles and is intended for portfolio and educational use.
 
 ## Training Data
 
@@ -65,13 +46,13 @@ Output: RUL prediction (scalar value)
 
 **Source**: NASA Ames Prognostics Data Repository
 
-**Description**: Commercial Modular Aero-Propulsion System Simulation (CMAPSS) dataset simulating turbofan engine degradation under sea-level conditions.
+**Description**: Commercial Modular Aero-Propulsion System Simulation (CMAPSS) dataset simulating turbofan engine degradation under one operating condition.
 
 **Training Set**:
 - Number of engines: 100
 - Total time steps: ~20,631 cycles
 - Run-to-failure trajectories: Complete (all engines)
-- Operating conditions: Single operational condition (sea level)
+- Operating conditions: Single operational condition
 
 **Features**:
 - **Temporal Features**: Time cycles
@@ -92,7 +73,7 @@ Output: RUL prediction (scalar value)
 
 1. **Feature Selection**:
    - Removed constant-variance sensors: s_1, s_5, s_6, s_10, s_16, s_18, s_19
-   - Retained: 21 sensors → 14 sensors (+ 3 operational settings)
+   - The earlier feature list described 21 sensors reduced to 14 (+ 3 operating settings). The notebook builds its list from available columns and inference uses the saved list.
 
 2. **Normalization**:
    - Method: StandardScaler (z-score normalization)
@@ -110,10 +91,12 @@ Output: RUL prediction (scalar value)
 
 ### Data Splits
 - **Training**: 100 engines (complete trajectories)
-- **Validation**: 20% of training engines (during training)
+- **Validation**: 20% of training engines in the earlier description; the LSTM notebook does not implement that split
 - **Test**: 100 engines (partial trajectories with known final RUL)
 
 ## Evaluation
+
+The LSTM notebook sets `test_processed = train_processed.copy()` and reports an RMSE of 1.17 on reused trajectories. Evaluation on the separate FD001 test set is pending. The following tables preserve earlier figures for reference. The repository does not establish those figures as held-out metrics, timings, or sample counts for the LSTM. The recorded Random Forest results are in `results/metrics_rf_baseline.csv` and `results/metrics_rf_optimized.csv`.
 
 ### Metrics
 
@@ -132,11 +115,6 @@ Output: RUL prediction (scalar value)
 | **30-70 cycles** (Warning) | 11.5 | 16.3 | ~2,500 |
 | **70+ cycles** (Healthy) | 18.7 | 24.1 | ~3,800 |
 
-**Key Observations**:
-- ✅ Best performance in critical region (RUL < 30 cycles)
-- ⚠️ Higher errors for healthy engines (less degradation signal)
-- ✅ Generalizes well to test set (minimal overfitting)
-
 ### Comparison with Baseline Models
 
 | Model | MAE | RMSE | R² | Training Time |
@@ -145,99 +123,17 @@ Output: RUL prediction (scalar value)
 | **Random Forest** | 18.5 | 24.3 | 0.68 | ~5 min |
 | **LSTM (this model)** | 14.2 | 19.7 | 0.78 | ~30 min |
 
-**Improvement over baseline**: ~23% reduction in MAE compared to Random Forest.
+The earlier comparison listed a ~23% reduction in MAE. A common evaluation protocol is needed to verify it.
 
 ## Limitations
 
-### Known Issues
+- Inference requires at least 30 cycles, the expected columns, and usable values. The code checks for missing columns and NaNs; it does not detect drift or faulty sensors.
+- The configuration caps the training target at 125 cycles. FD001 represents one simulated operating condition. Performance in FD002, FD003, FD004 or on real engines remains unmeasured.
+- The model gives point estimates. The stored model was listed as ~228 KB and can run with PyTorch on CPU or GPU.
 
-1. **Sequence Length Dependency**:
-   - Requires minimum 30 cycles of data
-   - Cannot predict for new engines with < 30 cycles
-   - **Mitigation**: Use simpler model (e.g., Random Forest) for early predictions
+## Model version
 
-2. **RUL Clipping Effect**:
-   - Model trained with RUL clipped at 125 cycles
-   - May underestimate RUL for very healthy engines (RUL > 125)
-   - **Impact**: Conservative predictions (safety-focused)
-
-3. **Single Operating Condition**:
-   - Trained only on FD001 (sea level conditions)
-   - May not generalize to:
-     - High-altitude operations
-     - Variable operational conditions (FD002, FD003, FD004)
-   - **Mitigation**: Retrain on multi-condition datasets
-
-4. **Sensor Failure Handling**:
-   - Model assumes all sensors are functional
-   - No handling for missing or corrupted sensor data
-   - **Risk**: Unreliable predictions if sensors malfunction
-
-5. **Uncertainty Quantification**:
-   - Point predictions only (no confidence intervals)
-   - Cannot express prediction uncertainty
-   - **Future Work**: Implement MC Dropout or ensemble methods
-
-6. **Computational Requirements**:
-   - Inference requires PyTorch and GPU (optional)
-   - Model size: ~228 KB (manageable)
-   - **Deployment**: Edge deployment feasible with model quantization
-
-### Edge Cases
-
-| Scenario | Expected Behavior | Limitation |
-|----------|------------------|------------|
-| **Missing sensors** | Model fails | No graceful degradation |
-| **Out-of-range values** | Unpredictable | No input validation |
-| **Rapid degradation** | May lag behind | 30-cycle window smooths signals |
-| **Sensor drift** | Predictions degrade | No drift detection |
-
-## Ethical Considerations
-
-### Safety-Critical Application
-
-⚠️ **Critical Warning**: This model is for **educational/portfolio purposes only** and is **NOT certified** for:
-- Flight safety decisions
-- Regulatory compliance (FAA, EASA)
-- Mission-critical operations
-
-**Production Deployment Requires**:
-1. Extensive validation on real-world data
-2. Certification by aviation authorities
-3. Redundant prediction systems
-4. Human-in-the-loop validation
-5. Continuous monitoring and retraining
-
-### Bias Considerations
-
-**Potential Biases**:
-1. **Operational Bias**: Trained only on simulated sea-level conditions
-2. **Temporal Bias**: Simulation data may not capture all real-world degradation modes
-3. **Sensor Bias**: Assumes perfect sensor measurements (no noise/drift)
-
-**Fairness**: Not applicable (no human subjects or protected groups involved)
-
-## Maintenance and Monitoring
-
-### Model Versioning
-- **Current Version**: v1.0
-- **Previous Versions**: None (initial release)
-- **Version Tracking**: File naming convention (`lstm_model_v1.pth`)
-
-### Monitoring Recommendations
-
-**Track in Production**:
-1. **Prediction Distribution**: Monitor for distribution shift
-2. **Residual Analysis**: Compare predictions vs actual RUL (when available)
-3. **Sensor Health**: Validate sensor readings are within expected ranges
-4. **Inference Latency**: Track prediction time (<100ms target)
-5. **Model Drift**: Retrain if MAE increases by >20%
-
-### Retraining Triggers
-- New engine data available (quarterly recommended)
-- Performance degradation detected (MAE > 17 cycles)
-- New engine types or operational conditions
-- Sensor configuration changes
+The current version is v1.0, stored as `lstm_model_v1.pth`. The earlier monitoring notes listed <100ms latency, a >20% increase in MAE, and MAE > 17 cycles as example thresholds. They are unvalidated and the project contains no monitoring workflow.
 
 ## Usage Guidelines
 
@@ -267,18 +163,11 @@ print(f"Predicted RUL: {predicted_rul:.1f} cycles")
 - Sensor values should be within training distribution
 - Time steps should be consecutive
 
-### Output Interpretation
+### Output interpretation
 
-**Prediction Range**: 0 to ~150 cycles (typically 0-125 due to clipping)
+The dashboard labels estimates below 30 cycles as critical and estimates from 30 to below 70 as warnings by default. Values from 70 cycles up are labeled healthy. The thresholds are adjustable.
 
-**Health Status Guidelines**:
-- 🟢 **Healthy**: RUL > 70 cycles (normal operations)
-- 🟡 **Warning**: 30 ≤ RUL ≤ 70 cycles (plan maintenance)
-- 🔴 **Critical**: RUL < 30 cycles (immediate action required)
-
-**Error Margins**:
-- Expected error: ±14.2 cycles (MAE)
-- 95% confidence: ±38.6 cycles (2 × RMSE)
+The earlier notes cited a range of 0 to ~150 cycles (typically 0–125), ±14.2 cycles from MAE, and ±38.6 cycles (2 × RMSE) as 95% confidence. The model supplies no confidence interval, and the repository does not verify that range or coverage.
 
 ## Model Files
 
@@ -303,7 +192,7 @@ print(f"Predicted RUL: {predicted_rul:.1f} cycles")
 
 ---
 
-## Espanol (Resumen)
+## Español (Resumen)
 
 ### Detalles del modelo
 - **Nombre**: LSTM RUL Predictor v1
@@ -321,14 +210,14 @@ print(f"Predicted RUL: {predicted_rul:.1f} cycles")
 - RUL calculado como `max_cycle - current_cycle`
 - RUL clippeado a 125 ciclos para estabilidad
 
-### Metricas clave (referencia)
+### Métricas anteriores sin validar
 - MAE ~14.2 ciclos
 - RMSE ~19.7 ciclos
 - R2 ~0.78
 
 ### Limitaciones
 - Requiere minimo 30 ciclos de historial.
-- Entrenado solo con condiciones FD001 (nivel del mar).
+- Entrenado solo con condiciones FD001.
 - No maneja sensores faltantes ni deriva.
 
 ### Recomendaciones
@@ -339,7 +228,7 @@ print(f"Predicted RUL: {predicted_rul:.1f} cycles")
 - Initial release
 - LSTM architecture with 2 layers, 64 hidden units
 - Trained on NASA CMAPSS FD001 dataset
-- Test MAE: 14.2 cycles, RMSE: 19.7 cycles
+- Cifras citadas en la ficha original: MAE de 14.2 ciclos y RMSE de 19.7 ciclos, pendientes de validación independiente.
 
 ---
 

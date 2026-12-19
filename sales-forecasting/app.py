@@ -3,38 +3,30 @@ import pandas as pd
 import plotly.graph_objects as go
 from pathlib import Path
 
-# =========================
-# GENERAL CONFIGURATION
-# =========================
 st.set_page_config(
-    page_title="Sales Forecasting System",
+    page_title="Sales Forecasting",
     page_icon="📈",
     layout="wide",
 )
 
-# Theme and custom styles
 st.markdown(
     """
     <style>
-        /* Fondo general */
         .stApp {
-            background-color: #0f172a; /* azul/gris oscuro */
+            background-color: #0f172a;
             color: #e5e7eb;
         }
 
-        /* Sidebar */
         section[data-testid="stSidebar"] {
             background-color: #020617;
             border-right: 1px solid #1f2937;
         }
 
-        /* Títulos */
         h1, h2, h3, h4 {
             font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             color: #e5e7eb;
         }
 
-        /* Tarjetas de métricas */
         .metric-card {
             background: #020617;
             padding: 18px 20px;
@@ -60,7 +52,6 @@ st.markdown(
             margin-top: 2px;
         }
 
-        /* Caja de factores / tabla */
         .panel-card {
             background: #020617;
             padding: 18px 20px;
@@ -68,13 +59,11 @@ st.markdown(
             border: 1px solid #1f2937;
         }
 
-        /* DataFrame */
         .stDataFrame {
             border-radius: 10px;
             overflow: hidden;
         }
 
-        /* Ocultar footer y menú de Streamlit */
         #MainMenu {visibility: hidden;}
         footer {visibility: hidden;}
     </style>
@@ -84,7 +73,7 @@ st.markdown(
 
 
 def _generate_demo_data():
-    """Generate synthetic forecast data for demonstration purposes."""
+    """Generate sample sales and predictions."""
     import numpy as np
 
     np.random.seed(42)
@@ -127,8 +116,8 @@ def load_data():
     else:
         df = _generate_demo_data()
         st.info(
-            "📊 Mostrando datos de demostración. "
-            "Para ver predicciones reales, carga data_forecast.csv en este directorio."
+            "Se muestran datos de demostración. "
+            "Para ver la validación, guarda data_forecast.csv junto al panel."
         )
     df["date"] = pd.to_datetime(df["date"])
     return df
@@ -136,10 +125,7 @@ def load_data():
 
 df = load_data()
 
-# =========================
-# SIDEBAR
-# =========================
-st.sidebar.markdown("### ⚙️ Configuración")
+st.sidebar.markdown("### Filtros")
 store_ids = sorted(df["store_nbr"].unique())
 family_ids = sorted(df["family"].unique())
 
@@ -155,9 +141,6 @@ st.sidebar.markdown("- Horizonte: 15 días")
 st.sidebar.markdown("- Métrica global RMSLE: **0.40**")
 st.sidebar.markdown("- Métrica global WAPE: **16.9%**")
 
-# =========================
-# MAIN FILTER
-# =========================
 df_sel = df[(df["store_nbr"] == store_sel) & (df["family"] == family_sel)].sort_values(
     "date"
 )
@@ -173,23 +156,16 @@ wape_local = (
 ) * 100
 bias_local = ((total_pred - total_real) / (total_real + 1e-9)) * 100
 
-# Date range
 start_date = df_sel["date"].min().date()
 end_date = df_sel["date"].max().date()
 
-# =========================
-# HEADER
-# =========================
-st.markdown("## 🚀 Sales Forecasting System")
+st.markdown("## Sales Forecasting")
 st.markdown(
     f"**Tienda:** `{store_sel}` &nbsp;&nbsp;|&nbsp;&nbsp; "
     f"**Categoría:** `{family_sel}` &nbsp;&nbsp;|&nbsp;&nbsp; "
-    f"**Período validación:** `{start_date}` → `{end_date}`"
+    f"**Período de validación:** `{start_date}` → `{end_date}`"
 )
 
-# =========================
-# METRICS (CARDS)
-# =========================
 m1, m2, m3, m4 = st.columns(4)
 
 with m1:
@@ -220,9 +196,9 @@ with m3:
     st.markdown(
         f"""
         <div class="metric-card">
-            <div class="metric-title">Precisión local (WAPE)</div>
+            <div class="metric-title">Error local (WAPE)</div>
             <div class="metric-value">{wape_local:.1f}%</div>
-            <div class="metric-sub">Error absoluto sobre volumen de esta serie</div>
+            <div class="metric-sub">Error absoluto total sobre ventas reales</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -232,7 +208,7 @@ with m4:
     st.markdown(
         f"""
         <div class="metric-card">
-            <div class="metric-title">Sesgo (Bias)</div>
+            <div class="metric-title">Sesgo</div>
             <div class="metric-value">{bias_local:+.1f}%</div>
             <div class="metric-sub">Predicción vs. ventas reales</div>
         </div>
@@ -242,10 +218,7 @@ with m4:
 
 st.markdown("")
 
-# =========================
-# MAIN CHART
-# =========================
-st.markdown("### 📈 Pronóstico vs. Realidad")
+st.markdown("### Ventas reales y pronosticadas")
 
 fig = go.Figure()
 
@@ -299,25 +272,22 @@ fig.update_layout(
 
 st.plotly_chart(fig, use_container_width=True)
 
-# =========================
-# LOWER SECTION
-# =========================
 st.markdown("")
 c1, c2 = st.columns([1.2, 1.0])
 
 with c1:
-    st.markdown("#### 🔍 Factores que influyen en la serie")
+    st.markdown("#### Variables del modelo")
     st.markdown(
         """
         <div class="panel-card">
         <ul>
-            <li><b>Precio del petróleo:</b> correlacionado con el poder adquisitivo y la demanda agregada.</li>
-            <li><b>Transacciones por tienda:</b> flujo de clientes, capturado mediante lags y medias móviles.</li>
-            <li><b>Histórico de ventas:</b> lags y rolling windows (7–30 días) que capturan estacionalidad y tendencia.</li>
-            <li><b>Feriados y fines de semana:</b> cambios de patrón en días no laborales.</li>
+            <li><b>Precio del petróleo:</b> cotización diaria del WTI.</li>
+            <li><b>Transacciones por tienda:</b> rezagos y medias móviles.</li>
+            <li><b>Histórico de ventas:</b> rezagos y medias móviles de 7 a 30 días.</li>
+            <li><b>Feriados y fines de semana:</b> indicadores de calendario.</li>
         </ul>
         <p style="color:#9ca3af; font-size:0.9rem;">
-        El modelo está entrenado en escala logarítmica para estabilizar la varianza y optimizar la métrica RMSLE.
+        El modelo se entrenó con el logaritmo de las ventas más uno.
         </p>
         </div>
         """,
@@ -325,7 +295,7 @@ with c1:
     )
 
 with c2:
-    st.markdown("#### 📋 Detalle de inventario sugerido (15 días)")
+    st.markdown("#### Unidades previstas por día (15 días)")
     df_table = df_sel[["date", "prediction"]].copy()
     df_table.columns = ["Fecha", "Stock sugerido (unidades)"]
     df_table["Stock sugerido (unidades)"] = df_table["Stock sugerido (unidades)"].round(
