@@ -16,6 +16,7 @@ Franklin Ramos
 | [Sales forecasting](./sales-forecasting) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/) | Uses XGBoost to forecast sales 15 days ahead by store and product family in Ecuador. The data covers 2.9M+ records, 54 stores and 33 product families. Reported validation results are RMSLE 0.40 and WAPE 16.9%. |
 | [Financial sentiment analysis](./financial-sentiment-analysis) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/) | Classifies financial text as positive, neutral or negative. The FinBERT model card reports 87.3% accuracy, 86.1% macro F1 and 0.94 ROC-AUC for the project based on 4,840 annotated Financial PhraseBank sentences. |
 | [Telecom customer churn prediction](./customer-churn-prediction) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/) | Uses XGBoost to estimate churn risk in the Telco Customer Churn dataset. The project evaluates how the decision threshold affects which customers are selected for a retention offer. |
+| [AWS sales analytics](./aws-sales-analytics) | — | Ranks sales channels by monthly revenue using synthetic orders. Tested locally with SQLite only. The Athena run is pending. |
 
 ## Limitations
 

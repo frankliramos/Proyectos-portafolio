@@ -16,6 +16,7 @@ Franklin Ramos
 | [Pronóstico de ventas](./sales-forecasting) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/) | Usa XGBoost para pronosticar ventas a 15 días por tienda y familia de producto en Ecuador. Los datos reúnen 2.9M+ registros, 54 tiendas y 33 familias. En validación se reportan RMSLE 0.40 y WAPE 16.9%. |
 | [Análisis de sentimiento financiero](./financial-sentiment-analysis) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/) | Clasifica textos financieros como positivos, neutros o negativos. La ficha de FinBERT reporta 87.3% de exactitud, F1 macro de 86.1% y ROC-AUC de 0.94 para el proyecto basado en 4,840 frases anotadas de Financial PhraseBank. |
 | [Predicción de abandono en telecomunicaciones](./customer-churn-prediction) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/) | Usa XGBoost para estimar el riesgo de abandono en el conjunto Telco Customer Churn. El proyecto evalúa cómo el umbral de decisión afecta a qué clientes se les ofrecería una acción de retención. |
+| [Análisis de ventas con AWS y SQL](./aws-sales-analytics) | — | Clasifica los canales por ingresos mensuales con pedidos sintéticos. La consulta solo se probó en local con SQLite. La ejecución en Athena está pendiente. |
 
 ## Limitaciones
 
