@@ -26,9 +26,25 @@ python -m pytest -q
 
 [SetFit/amazon_reviews_multi_es](https://huggingface.co/datasets/SetFit/amazon_reviews_multi_es), partición de validación (5.000 reseñas). El repositorio no incluye los datos; se descargan al ejecutar `cargar`. Su uso está sujeto a las condiciones de Amazon.
 
+## Calidad de los resultados
+
+Se probaron 20 consultas sobre las 5.000 reseñas y se midió la precisión en los 5 primeros resultados (P@5): qué parte de ellos trata de lo que se preguntó.
+
+| Método | P@5 | Consultas sin resultados |
+|---|---|---|
+| Solo palabras (texto completo) | 0,37 | 5 de 20 |
+| Solo significado (vectores) | 0,73 | 0 |
+| Combinada (RRF) | 0,80 | 0 |
+
+La búsqueda por palabras falla sobre todo porque exige todos los términos. Combinarla con la de significado mejora el resultado aun así, porque sube las reseñas que coinciden en ambas.
+
+Las consultas y las reseñas marcadas como relevantes están en [`evaluacion/`](evaluacion/). Para repetir el cálculo: `python evaluar.py`.
+
+La medición tiene límites: son pocas consultas, las marcó una sola persona y solo se revisaron los resultados que alguno de los tres métodos devolvió. Una consulta no tiene ninguna reseña relevante entre ellos y cuenta como cero en los tres.
+
 ## Estado y límites
 
 - Cargar las 5.000 reseñas tomó unos 70 segundos en un equipo local; la tabla con índices ocupa 43 MB.
 - La búsqueda por palabras exige que aparezcan todos los términos, así que en consultas largas suele pesar solo la búsqueda por significado.
-- Falta medir la calidad de los resultados con un conjunto de consultas evaluadas.
+- La búsqueda capta el tema de la consulta, pero no siempre si la opinión es positiva o negativa; el filtro por estrellas ayuda.
 - La versión en AWS y las colecciones de documentos y licitaciones aún no están hechas.
