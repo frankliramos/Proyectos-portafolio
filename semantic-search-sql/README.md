@@ -40,7 +40,7 @@ La búsqueda por palabras falla sobre todo porque exige todos los términos. Com
 
 Las consultas y las reseñas marcadas como relevantes están en [`evaluacion/`](evaluacion/). Para repetir el cálculo: `python evaluar.py`.
 
-La medición tiene límites: son pocas consultas, las marcó una sola persona y solo se revisaron los resultados que alguno de los tres métodos devolvió. Una consulta no tiene ninguna reseña relevante entre ellos y cuenta como cero en los tres.
+La medición tiene límites: son pocas consultas, las marcas no tienen una segunda revisión y solo se revisaron los resultados que alguno de los tres métodos devolvió. Una consulta no tiene ninguna reseña relevante entre ellos y cuenta como cero en los tres.
 
 ## Estado y límites
 
