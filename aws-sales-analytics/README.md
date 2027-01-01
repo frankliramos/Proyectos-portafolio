@@ -2,9 +2,9 @@
 
 ¿Qué canal generó más ingresos cada mes? La consulta cruza los pedidos con un catálogo de canales, cuenta las ventas completadas, suma sus importes en pesos chilenos y asigna una posición mensual. Los pedidos cancelados se excluyen y los canales empatados comparten posición.
 
-**Validación** · La consulta de ventas solo se probó en local con SQLite. La ejecución en Amazon Athena está pendiente.
+**Validación** · La consulta se ejecutó en Amazon Athena el 1 de enero de 2027 y devolvió las cuatro filas esperadas. También se prueba en local con SQLite.
 
-**Flujo previsto en AWS** · Amazon S3 almacenará los CSV, AWS Glue Data Catalog registrará el esquema y Amazon Athena ejecutará la consulta SQL sobre los archivos.
+**Flujo en AWS** · Amazon S3 almacena los CSV, AWS Glue Data Catalog registra el esquema y Amazon Athena ejecuta la consulta SQL sobre los archivos.
 
 ## Datos
 
@@ -13,15 +13,15 @@
 | [orders.csv](data/orders/orders.csv) | 10 pedidos sintéticos con fecha ISO (AAAA-MM-DD), canal, estado e importe entero en CLP |
 | [channels.csv](data/channels/channels.csv) | Catálogo de 3 canales con identificadores únicos |
 
-## Preparar la ejecución en Athena
+## Ejecutar en Athena
 
-El script [athena.sh](athena.sh) usa Bash y AWS CLI v2. Desde esta carpeta puedes revisar los comandos sin cuenta ni credenciales. Sustituye el nombre de ejemplo por el de tu bucket cuando tengas uno.
+El script [athena.sh](athena.sh) usa Bash y AWS CLI v2. Desde esta carpeta puedes revisar los comandos sin cuenta ni credenciales. Sustituye el nombre de ejemplo por el de tu bucket.
 
 ```bash
-bash athena.sh --dry-run ejemplo-ventas us-east-1
+bash athena.sh --dry-run ejemplo-ventas us-east-2
 ```
 
-El modo `--dry-run` solo imprime los comandos. `QUERY_EXECUTION_ID` representa el identificador que Athena devolvería por cada consulta. El script todavía no se ha ejecutado en AWS.
+El modo `--dry-run` solo imprime los comandos. `QUERY_EXECUTION_ID` representa el identificador que Athena devolvería por cada consulta.
 
 ### Presupuesto y costo estimado
 
@@ -29,7 +29,7 @@ Antes de ejecutar, abre **Billing and Cost Management → Budgets**. Crea un pre
 
 Una ejecución con estos CSV debería costar menos de 0,01 USD en `us-east-1`. Con la tarifa de referencia de 5 USD por TB, el mínimo facturable de 10 MB por consulta equivale a unos 0,00005 USD para el SELECT. Las sentencias DDL no tienen cargo en Athena. S3 cobra por solicitudes y almacenamiento. La estimación supone que el catálogo se mantiene dentro del primer millón de objetos y accesos gratuitos de Glue. [Athena](https://aws.amazon.com/athena/pricing/) · [S3](https://aws.amazon.com/s3/pricing/) · [Glue](https://aws.amazon.com/glue/pricing/)
 
-### Ejecución futura
+### Pasos
 
 1. Configura AWS CLI v2 con un perfil de laboratorio que pueda operar en S3, Athena y Glue Data Catalog. Usa un bucket privado existente en la misma región que Athena. El grupo de trabajo `primary` debe aceptar la ubicación de resultados indicada por el script. [Configuración del grupo de trabajo](https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html)
 2. Ejecuta `bash athena.sh BUCKET REGION` con tus valores. Guarda el ID de 19 dígitos que aparece al inicio, incluso si algún paso falla.
@@ -46,7 +46,19 @@ bash athena.sh cleanup BUCKET REGION ID
 
 La limpieza elimina las tablas externas, la base y los objetos bajo el prefijo exclusivo de esa ejecución. Conserva el bucket. Si el bucket tiene versionado, S3 puede conservar versiones anteriores.
 
-## Resultado esperado
+## Resultado
+
+| Ejecución en Athena | Valor |
+|---|---|
+| Fecha y región | 2027-01-01, `us-east-2` |
+| ID de la consulta | `d92f4d94-a842-4314-80dd-ac148af8fa22` |
+| Motor | Athena engine version 3 |
+| Estado | `SUCCEEDED` |
+| Datos leídos | 468 bytes, los dos CSV completos |
+| Tiempo total | 905 ms |
+
+Los recursos de AWS se eliminaron después de guardar estos datos.
+
 
 | Mes | Canal | Pedidos completados | Ingresos (CLP) | Posición |
 |---|---|---:|---:|---:|
@@ -55,10 +67,10 @@ La limpieza elimina las tablas externas, la base y los objetos bajo el prefijo e
 | 2026-02 | Online | 2 | 40.000 | 1 |
 | 2026-02 | Tienda | 2 | 40.000 | 1 |
 
-En la prueba local, Online lideró en enero y empató con Tienda en febrero. La consulta excluyó los pedidos cancelados. Marketplace quedó fuera del ranking porque todos sus pedidos estaban cancelados.
+Online lideró en enero y empató con Tienda en febrero. La consulta excluyó los pedidos cancelados. Marketplace quedó fuera del ranking porque todos sus pedidos estaban cancelados.
 
 Desde esta carpeta, `python3 -m unittest -v` ejecuta la consulta de análisis contra los mismos CSV mediante SQLite y verifica las cuatro filas.
 
 ## English summary
 
-Monthly sales analysis with synthetic order and channel data. The planned AWS workflow uses Amazon S3 for the CSV files, AWS Glue Data Catalog for the schemas and Amazon Athena for the SQL query. The query joins both tables, filters completed orders and ranks channels by monthly revenue, preserving ties. The query has only been tested locally with SQLite. The Athena run is pending. Run `python3 -m unittest -v` to check the four expected rows.
+Monthly sales analysis with synthetic order and channel data. The AWS workflow uses Amazon S3 for the CSV files, AWS Glue Data Catalog for the schemas and Amazon Athena for the SQL query. The query joins both tables, filters completed orders and ranks channels by monthly revenue, preserving ties. The query ran on Amazon Athena on 1 January 2027 and returned the four expected rows. It is also tested locally with SQLite. Run `python3 -m unittest -v` to check the four expected rows.

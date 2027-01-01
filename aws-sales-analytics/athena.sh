@@ -73,8 +73,9 @@ else
         cli s3 cp "data/$table/$table.csv" "${uri}data/$table/$table.csv"
     done
     ddl=$(<sql/01_catalog.sql)
-    ddl=${ddl//REEMPLAZA-BUCKET/$bucket}
+    # El prefijo va primero: el nombre del bucket también puede contener "portfolio-sales".
     ddl=${ddl//portfolio-sales/$prefix}
+    ddl=${ddl//REEMPLAZA-BUCKET/$bucket}
     ddl=${ddl//portfolio_sales/$db}
     while IFS= read -r -d ';' statement; do query "$statement" ddl; done <<< "$ddl"
     query "$(<sql/02_monthly_sales.sql)" select

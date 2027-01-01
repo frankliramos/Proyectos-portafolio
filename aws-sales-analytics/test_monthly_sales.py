@@ -1,5 +1,6 @@
 import csv
 import sqlite3
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -44,6 +45,17 @@ class MonthlySalesTest(unittest.TestCase):
                 ("2026-02", "Tienda", 2, 40000, 1),
             ],
         )
+
+    def test_bucket_name_may_contain_the_prefix(self):
+        result = subprocess.run(
+            ["bash", "athena.sh", "--dry-run", "portfolio-sales-demo", "us-east-2"],
+            cwd=PROJECT, capture_output=True, text=True, check=True,
+        )
+        for table in ("orders", "channels"):
+            self.assertRegex(
+                result.stdout,
+                rf"LOCATION \\'s3://portfolio-sales-demo/portfolio-sales/\d{{19}}/data/{table}/",
+            )
 
 
 if __name__ == "__main__":
