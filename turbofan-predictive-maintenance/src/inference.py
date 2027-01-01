@@ -2,7 +2,6 @@
 """Load the saved LSTM and estimate RUL from engine data."""
 
 import torch
-import numpy as np
 import joblib
 import logging
 from pathlib import Path

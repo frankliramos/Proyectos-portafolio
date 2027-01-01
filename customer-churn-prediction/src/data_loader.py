@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 from src.config import RAW_DATA_PATH
 
 
