@@ -1,7 +1,6 @@
 """Data loading utilities for customer churn dataset."""
 
 import pandas as pd
-from pathlib import Path
 from .config import RAW_DATA_DIR, PROCESSED_DATA_DIR
 
 
@@ -13,7 +12,7 @@ def load_raw_data(filename='bank_churn.csv'):
             f"Data file not found: {filepath}\n"
             "Please ensure the raw data is available in data/raw/"
         )
-    
+
     df = pd.read_csv(filepath)
     return df
 
@@ -26,7 +25,7 @@ def load_processed_data(filename='churn_prepared.parquet'):
             f"Processed data not found: {filepath}\n"
             "Please run data preparation script first."
         )
-    
+
     df = pd.read_parquet(filepath)
     return df
 

@@ -2,10 +2,8 @@
 
 from pathlib import Path
 import pandas as pd
-import numpy as np
 
 from src.config import (
-    RAW_DATA_DIR,
     FD001_TRAIN_FILE,
     FD001_TEST_FILE,
     FD001_RUL_FILE,

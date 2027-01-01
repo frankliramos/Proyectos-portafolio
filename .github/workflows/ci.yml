@@ -42,7 +42,7 @@ jobs:
             "financial-sentiment-analysis/src" \
             "customer-churn-prediction/src" \
             --max-line-length=120 \
-            --ignore=E203,W503 || true
+            --ignore=E203,W503
 
   test-proyecto1:
     name: Test Proyecto 1 - Predictive Maintenance
@@ -67,6 +67,47 @@ jobs:
         run: |
           cd "turbofan-predictive-maintenance"
           python -m pytest test_data_preparation.py test_eda_simple.py -v
+
+  test-churn:
+    name: Test Customer Churn
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          cd "customer-churn-prediction"
+          pip install -r requirements.txt pytest
+
+      - name: Run tests
+        run: |
+          cd "customer-churn-prediction"
+          python -m pytest tests -v
+
+  test-aws-sales-analytics:
+    name: Test AWS Sales Analytics
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run tests
+        run: python -m unittest discover -s aws-sales-analytics -v
 
   validate-dashboards:
     name: Validate Dashboard Syntax
