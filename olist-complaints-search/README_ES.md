@@ -20,7 +20,7 @@ Para cada tema se toman las 300 reseñas más cercanas a una frase en español y
 | Llegó roto | 2,02 | 9,3 % |
 | Satisfecho | 4,90 | 0,3 % |
 
-- **Las quejas por mala atención suelen acompañar a un problema de entrega:** 68 % corresponde a pedidos atrasados o sin entrega, casi cinco veces la proporción general.
+- **Mala atención:** de las 300 reseñas más cercanas por significado a este tema, el 68,3 % corresponde a pedidos atrasados o sin entrega, frente al 13,8 % del total de reseñas. El dato describe esas 300 reseñas, no todas las quejas por atención.
 - **Algunos reclamos contradicen el registro:** 38 % de las reseñas del tema «No llegó» corresponde a pedidos registrados como entregados a tiempo. Ese grupo también incluye entregas parciales y reseñas de otros temas, así que habría que revisarlas.
 - **Los daños no se explican por el atraso:** los pedidos de ese tema se atrasaron algo menos que el conjunto.
 

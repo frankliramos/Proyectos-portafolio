@@ -86,7 +86,7 @@ function panel(ui) {
     $$("[data-h]").forEach(b => b.onclick = () => { ta.value = S.headlines[b.dataset.h][0]; draw(); if (innerWidth <= 1060) ui.reveal($(".type")); });
     $$("[data-w]").forEach(b => b.onclick = () => { ta.value = (ta.value.trimEnd() + " " + b.dataset.w).trim(); draw(); });
     draw();
-  
+
     const batch = $("#lines"), results = $(".results");
     batch.value = memory.batch;
     batch.oninput = () => { memory.batch = batch.value; };

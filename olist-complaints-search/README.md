@@ -20,7 +20,7 @@ For each topic, the 300 reviews closest to a Spanish phrase are selected and the
 | Arrived broken | 2.02 | 9.3% |
 | Satisfied | 4.90 | 0.3% |
 
-- **Poor-service complaints usually come with a delivery problem:** 68% belong to late or undelivered orders, almost five times the overall share.
+- **Poor service:** of the 300 reviews closest in meaning to this topic, 68.3% belong to late or undelivered orders, compared with 13.8% of all reviews. This describes those 300 reviews, not every complaint about service.
 - **Some complaints contradict the records:** 38% of the "Not received" reviews belong to orders recorded as delivered on time. That group also includes partial deliveries and reviews about other topics, so it would need a manual check.
 - **Delays do not explain damage:** orders in that topic were late slightly less often than the whole set.
 

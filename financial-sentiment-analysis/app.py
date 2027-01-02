@@ -23,7 +23,7 @@ NEGATIVE_WORDS = {
 }
 
 
-# Sample headlines.
+# Sample headlines, made up for the demo.
 SAMPLE_HEADLINES = [
     ("Apple reports record quarterly revenue, beating analyst expectations.", "positive"),
     ("Company announces significant layoffs amid declining sales.", "negative"),

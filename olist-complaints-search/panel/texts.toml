@@ -29,7 +29,7 @@ recallFilters = { es = "Recall@50 con filtros", en = "Recall@50 with filters" }
 latency = { es = "Mediana", en = "Median latency" }
 latencyFilters = { es = "Mediana con filtros", en = "Median latency with filters" }
 precision = { es = "Precisión por modelo y tema", en = "Precision by model and topic" }
-precisionNote = { es = "P@50 mide la proporción de resultados con palabras del tema entre los primeros 50.", en = "P@50 measures the share of the top 50 results containing topic keywords." }
+precisionNote = { es = "P@50 mide la proporción de resultados con palabras del tema entre los primeros 50. La relevancia se aproxima con expresiones regulares en portugués: no cuenta los aciertos expresados con otras palabras, así que puede subestimar la precisión.", en = "P@50 measures the share of the top 50 results containing topic keywords. Relevance is approximated with Portuguese regular expressions: matches worded differently are not counted, so precision may be underestimated." }
 query = { es = "Idioma de la consulta", en = "Query language" }
 spanish = { es = "Español", en = "Spanish" }
 portuguese = { es = "Portugués", en = "Portuguese" }

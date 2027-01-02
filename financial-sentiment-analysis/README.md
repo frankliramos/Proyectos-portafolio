@@ -21,7 +21,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Use `streamlit run dashboard/app.py` for the second copy. The panel analyzes individual texts and batches of sample headlines.
+Use `streamlit run dashboard/app.py` for the second copy. The panel analyzes individual texts and batches of headlines. Its 10 sample headlines were made up for the demo.
 
 ![Financial sentiment dashboard](../assets/proyecto3-dashboard.png)
 

@@ -1,4 +1,4 @@
-title = { es = "En {n} titulares de ejemplo, contar palabras acierta {ok}.", en = "Counting keywords gets {ok} out of {n} sample headlines right." }
+title = { es = "En {n} titulares inventados, contar palabras acierta {ok}.", en = "Counting keywords gets {ok} out of {n} made-up headlines right." }
 missed = { es = "Los {n} que falla no contienen ninguna palabra de las listas.", en = "All {n} missed headlines lack keywords from either list." }
 method = { es = "Reglas de palabras clave, no FinBERT", en = "Keyword rules, not FinBERT" }
 input = { es = "Escribe un titular en inglés", en = "Enter a headline in English" }
@@ -11,7 +11,7 @@ neg = { es = "Negativas", en = "Negative" }
 none = { es = "Ninguna palabra de las listas", en = "No matching keywords" }
 empty = { es = "Sin texto todavía.", en = "No text yet." }
 examples = { es = "Titulares de ejemplo", en = "Sample headlines" }
-hint = { es = "Pulsa un titular para ponerlo en la balanza. El subrayado indica que la regla discrepa de la etiqueta.", en = "Select a headline to weigh it. Underlining marks a disagreement with the sample label." }
+hint = { es = "Los titulares y sus etiquetas se inventaron para esta demostración. Pulsa un titular para ponerlo en la balanza. El subrayado indica que la regla discrepa de la etiqueta.", en = "These headlines and their labels were made up for this demo. Select a headline to weigh it. Underlining marks a disagreement with the sample label." }
 headline = { es = "Titular", en = "Headline" }
 label = { es = "Etiqueta", en = "Label" }
 rule = { es = "Regla", en = "Rule" }
@@ -25,4 +25,4 @@ download = { es = "Descargar CSV", en = "Download CSV" }
 distribution = { es = "Distribución del sentimiento", en = "Sentiment distribution" }
 about = { es = "Sobre el proyecto", en = "About the project" }
 description = { es = "El panel compara los recuentos de palabras positivas y negativas. En caso de empate, el resultado es neutro. Los cuadernos del proyecto ajustan FinBERT con Financial PhraseBank y explican sus predicciones con SHAP.", en = "The dashboard compares positive and negative word counts. A tie gives a neutral result. The project notebooks fine-tune FinBERT on Financial PhraseBank and explain its predictions with SHAP." }
-footer = { es = "Sentimiento financiero · Titulares de ejemplo en inglés", en = "Financial sentiment · Sample headlines in English" }
+footer = { es = "Sentimiento financiero · Titulares en inglés inventados para la demostración", en = "Financial sentiment · English headlines made up for the demo" }

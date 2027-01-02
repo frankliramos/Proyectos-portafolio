@@ -21,7 +21,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Usa `streamlit run dashboard/app.py` para abrir la segunda copia. El panel analiza textos individuales y lotes de titulares de ejemplo.
+Usa `streamlit run dashboard/app.py` para abrir la segunda copia. El panel analiza textos individuales y lotes de titulares. Los 10 titulares de ejemplo se inventaron para la demostración.
 
 ![Panel de sentimiento financiero](../assets/proyecto3-dashboard.png)
 
