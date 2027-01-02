@@ -17,6 +17,7 @@ Franklin Ramos
 | [Análisis de sentimiento financiero](./financial-sentiment-analysis) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/) | Clasifica textos financieros como positivos, neutros o negativos. La ficha de FinBERT reporta 87.3% de exactitud, F1 macro de 86.1% y ROC-AUC de 0.94 para el proyecto basado en 4,840 frases anotadas de Financial PhraseBank. |
 | [Predicción de abandono en telecomunicaciones](./customer-churn-prediction) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/) | Usa XGBoost para estimar el riesgo de abandono en el conjunto Telco Customer Churn. El proyecto evalúa cómo el umbral de decisión afecta a qué clientes se les ofrecería una acción de retención. |
 | [Análisis de ventas con AWS y SQL](./aws-sales-analytics) | — | Clasifica los canales por ingresos mensuales con pedidos sintéticos. La consulta se ejecutó en Amazon Athena y se prueba en local con SQLite. |
+| [Reclamos de clientes: vectores y SQL en AWS](./olist-complaints-search) | — | Busca 40.950 reseñas por significado y las cruza con la entrega de cada pedido. El 68 % de las quejas por mala atención corresponde a pedidos atrasados o sin entrega, frente al 14 % general. Compara Aurora con pgvector y S3 Vectors. |
 
 ## Limitaciones
 

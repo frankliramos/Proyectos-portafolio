@@ -1,0 +1,11 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_PASSWORD: local   # base de desarrollo, solo accesible desde este equipo
+      POSTGRES_DB: olist
+    ports: ["127.0.0.1:5434:5432"]
+    shm_size: 512mb
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:

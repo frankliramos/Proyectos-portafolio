@@ -1,16 +1,18 @@
-# Búsqueda semántica con SQL y pgvector
+# Semantic search with SQL and pgvector
 
-Buscador de reseñas en español que combina búsqueda por significado (embeddings) y por palabras (texto completo de PostgreSQL) en una sola consulta SQL.
+[Versión en español](README_ES.md)
 
-## Cómo funciona
+Search engine for Spanish-language reviews that combines search by meaning (embeddings) and by words (PostgreSQL full text) in a single SQL query.
 
-1. Cada reseña se convierte en un vector de 768 dimensiones con `jina-embeddings-v2-base-es`, ejecutado localmente con Ollama.
-2. PostgreSQL guarda el texto, la nota en estrellas, el vector (pgvector, índice HNSW) y el índice de texto en español (GIN).
-3. La consulta [`sql/buscar.sql`](sql/buscar.sql) obtiene los 50 primeros de cada método y los combina con Reciprocal Rank Fusion, filtrando por estrellas.
+## How it works
 
-## Ejecutar
+1. Each review becomes a 768-dimension vector with `jina-embeddings-v2-base-es`, run locally with Ollama.
+2. PostgreSQL stores the text, the star rating, the vector (pgvector, HNSW index) and the Spanish text index (GIN).
+3. The [`sql/buscar.sql`](sql/buscar.sql) query takes the top 50 from each method and combines them with Reciprocal Rank Fusion, filtered by stars.
 
-Requisitos: Docker, Python 3.11 o superior y [Ollama](https://ollama.com).
+## Run
+
+Requirements: Docker, Python 3.11 or later and [Ollama](https://ollama.com).
 
 ```bash
 ollama pull jina/jina-embeddings-v2-base-es
@@ -22,29 +24,29 @@ python buscador.py buscar "llegó roto y nadie me responde" --max 2
 python -m pytest -q
 ```
 
-## Datos
+## Data
 
-[SetFit/amazon_reviews_multi_es](https://huggingface.co/datasets/SetFit/amazon_reviews_multi_es), partición de validación (5.000 reseñas). El repositorio no incluye los datos; se descargan al ejecutar `cargar`. Su uso está sujeto a las condiciones de Amazon.
+[SetFit/amazon_reviews_multi_es](https://huggingface.co/datasets/SetFit/amazon_reviews_multi_es), validation split (5,000 reviews). The repository does not include the data; `cargar` downloads it. Its use is subject to Amazon's conditions.
 
-## Calidad de los resultados
+## Quality of the results
 
-Se probaron 20 consultas sobre las 5.000 reseñas y se midió la precisión en los 5 primeros resultados (P@5): qué parte de ellos trata de lo que se preguntó.
+20 queries were tested on the 5,000 reviews, measuring precision in the first 5 results (P@5): the share of them that is about what was asked.
 
-| Método | P@5 | Consultas sin resultados |
+| Method | P@5 | Queries without results |
 |---|---|---|
-| Solo palabras (texto completo) | 0,37 | 5 de 20 |
-| Solo significado (vectores) | 0,73 | 0 |
-| Combinada (RRF) | 0,80 | 0 |
+| Words only (full text) | 0.37 | 5 of 20 |
+| Meaning only (vectors) | 0.73 | 0 |
+| Combined (RRF) | 0.80 | 0 |
 
-La búsqueda por palabras falla sobre todo porque exige todos los términos. Combinarla con la de significado mejora el resultado aun así, porque sube las reseñas que coinciden en ambas.
+Word search fails mainly because it requires every term. Combining it with search by meaning still improves the result, because it raises the reviews that match in both.
 
-Las consultas y las reseñas marcadas como relevantes están en [`evaluacion/`](evaluacion/). Para repetir el cálculo: `python evaluar.py`.
+The queries and the reviews marked as relevant are in [`evaluacion/`](evaluacion/). To repeat the calculation: `python evaluar.py`.
 
-La medición tiene límites: son pocas consultas, las marcas no tienen una segunda revisión y solo se revisaron los resultados que alguno de los tres métodos devolvió. Una consulta no tiene ninguna reseña relevante entre ellos y cuenta como cero en los tres.
+The measurement has limits: there are few queries, the marks had no second review, and only results returned by one of the three methods were checked. One query has no relevant review among them and counts as zero in all three.
 
-## Estado y límites
+## Status and limitations
 
-- Cargar las 5.000 reseñas tomó unos 70 segundos en un equipo local; la tabla con índices ocupa 43 MB.
-- La búsqueda por palabras exige que aparezcan todos los términos, así que en consultas largas suele pesar solo la búsqueda por significado.
-- La búsqueda capta el tema de la consulta, pero no siempre si la opinión es positiva o negativa; el filtro por estrellas ayuda.
-- La versión en AWS y las colecciones de documentos y licitaciones aún no están hechas.
+- Loading the 5,000 reviews took about 70 seconds on a local computer; the table and its indexes take 43 MB.
+- Word search requires every term to appear, so long queries usually depend on search by meaning alone.
+- The search captures the topic of the query, but not always whether the opinion is positive or negative; the star filter helps.
+- The AWS version and the document and tender collections have not been built yet.
