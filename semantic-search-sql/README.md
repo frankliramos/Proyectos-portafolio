@@ -46,7 +46,6 @@ The measurement has limits: there are few queries, the marks had no second revie
 
 ## Status and limitations
 
-- Loading the 5,000 reviews took about 70 seconds on a local computer; the table and its indexes take 43 MB.
 - Word search requires every term to appear, so long queries usually depend on search by meaning alone.
 - The search captures the topic of the query, but not always whether the opinion is positive or negative; the star filter helps.
 - The AWS version and the document and tender collections have not been built yet.
@@ -55,7 +54,7 @@ The measurement has limits: there are few queries, the marks had no second revie
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/?lang=en)
 
-To run it locally:
+Clone the full repository to include `portfolio_ui/`. Run these commands from the project folder.
 
 ```bash
 pip install -r requirements.txt
@@ -71,6 +70,7 @@ It compares the three methods query by query and lets you change the rank fusion
 ```
 semantic-search-sql/
 ├── app.py          Streamlit dashboard
+├── panel/
 ├── buscador.py     loads and searches reviews
 ├── evaluar.py      measures precision and exports the dashboard data
 ├── evaluacion/     queries, relevance marks and ranked positions

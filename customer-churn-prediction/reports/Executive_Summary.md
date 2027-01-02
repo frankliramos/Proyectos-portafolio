@@ -1,84 +1,79 @@
-# Predicción de churn en telecomunicaciones: resumen ejecutivo
+# Telecom customer churn prediction
 
-## Resumen
+[Versión en español](./Executive_Summary_ES.md)
 
-El modelo señala a los clientes con más riesgo de cancelar para que el equipo de retención pueda priorizar. Se evaluó en un conjunto de prueba estratificado del 20 %, después de excluir `Churn Score`, `CLTV`, `Churn Label` y `Churn Reason`, que filtran el objetivo.
+## Executive summary
 
-## El problema
+The model ranks customers by their risk of leaving to help the retention team prioritize outreach. Evaluation used a stratified 20% test set after excluding `Churn Score`, `CLTV`, `Churn Label` and `Churn Reason` to prevent target leakage.
 
-La tasa de churn del dataset es del 26,54 %. Cada cliente que se va supone ingresos mensuales perdidos y un costo de adquisición que hay que volver a pagar para reemplazarlo. Los clientes que se fueron representaban unos 139.130,85 USD al mes.
+## The problem
 
-## Qué se hizo
+The dataset has a churn rate of 26.54%. Each departure reduces recurring revenue and replacing a customer incurs acquisition costs. Customers who left accounted for about USD 139,130.85 in monthly charges.
 
-Un modelo XGBoost que:
+## Approach
 
-1. Calcula la probabilidad de churn de cada cliente.
-2. Los agrupa en riesgo bajo, medio y alto para priorizar acciones.
-3. Mide la importancia de las variables con gain y con SHAP.
-4. Estima el ahorro neto de una campaña bajo supuestos explícitos.
+The XGBoost model estimates each customer's probability of leaving. The pipeline groups customers into low, medium and high risk, measures feature importance using gain and SHAP, and estimates net campaign savings under explicit assumptions.
 
-## Ahorro: un escenario sin verificar
+## Unverified savings scenario
 
-El ahorro neto anualizado va de **−12.222,60 a +17.369,91 USD**, de modo que la campaña también podría dar pérdidas. Se supone que se retiene entre el 15 % y el 35 % de los clientes contactados y que cada oferta cuesta entre el 10 % y el 25 % del cargo mensual. El costo se aplica a todas las ofertas, incluidas las enviadas a falsos positivos, y la anualización supone 12 meses con el mismo resultado neto.
+Annualized net savings range from **−12,222.60 to +17,369.91 USD**, so the campaign could lose money. The scenario assumes that 15–35% of contacted customers stay and that each offer costs 10–25% of the monthly charge. Costs apply to every offer, including those sent to false positives. Annualization assumes the same net result for 12 months.
 
-Estos rangos salen de fuentes de baja calidad (GrowSurf, Paylode) y no están verificados. Se retiró una estimación anterior de 74.076 USD porque dependía de una retención del 40 % sin fuente.
+The ranges come from low-quality sources (GrowSurf, Paylode) and remain unverified.
 
-## Por qué se van los clientes
+## Reasons for leaving
 
-Motivos que declararon los clientes que se fueron. Es un análisis descriptivo del dataset, no una salida del modelo. Los tres más frecuentes:
+A count of `Churn Reason` in the IBM spreadsheet shows the three most frequent reasons among the 1,869 customers who left.
 
-1. Actitud del personal de soporte (10,3 %).
-2. Un competidor ofrece mayor velocidad de descarga (10,1 %).
-3. Un competidor ofrece más datos (8,7 %).
+1. Attitude of the support staff (10.3%).
+2. A competitor offered higher download speeds (10.1%).
+3. A competitor offered more data (8.7%).
 
-El precio no aparece entre los principales motivos; pesan más el servicio y la experiencia.
+## Model performance
 
-## Rendimiento del modelo
+- ROC-AUC **0.8566** (95% CI 0.8363–0.8765), PR-AUC **0.6711**, Brier score **0.1324**.
+- Precision@10% is **78.01%** among the 141 highest-risk customers.
+- At the chosen threshold (**0.7368**) recall is **21.66%** and precision **81.82%**: the model catches **81 of the 374** customers who left.
 
-- ROC-AUC **0,8566** (IC del 95 %: 0,8363–0,8765), PR-AUC **0,6711**, Brier **0,1324**.
-- Precision@10 % de **78,01 %** entre los 141 clientes de mayor riesgo.
-- Con el umbral elegido (**0,7368**) el recall es de **21,66 %** y la precisión de **81,82 %**: se detectan **81 de los 374** clientes que se fueron.
+Cross-validation (5 folds × 2 repeats, mean ± standard deviation):
 
-Validación cruzada (5 folds × 2 repeticiones, media ± desviación estándar):
-
-| Modelo | ROC-AUC | PR-AUC |
+| Model | ROC-AUC | PR-AUC |
 | --- | ---: | ---: |
-| XGBoost | 0,8622 ± 0,0108 | 0,6850 ± 0,0210 |
-| Regresión logística | 0,8582 ± 0,0099 | 0,6765 ± 0,0208 |
-| Clasificador dummy | 0,5000 ± 0,0000 | 0,2654 ± 0,0001 |
+| XGBoost | 0.8622 ± 0.0108 | 0.6850 ± 0.0210 |
+| Logistic regression | 0.8582 ± 0.0099 | 0.6765 ± 0.0208 |
+| Dummy classifier | 0.5000 ± 0.0000 | 0.2654 ± 0.0001 |
 
-XGBoost solo supera ligeramente a la regresión logística, y la diferencia es menor que la desviación estándar. La regresión logística es una alternativa más simple.
+XGBoost is only slightly better than logistic regression, and the gap is smaller than the standard deviation of either metric. On this dataset the simpler model would be a perfectly reasonable choice.
 
-## Segmentación por riesgo
+## Risk segments
 
-En el conjunto de prueba, 882 clientes quedaron en riesgo bajo, 402 en medio y 125 en alto.
+The test set contained 882 low-risk, 402 medium-risk and 125 high-risk customers.
 
-## Variables más importantes
+## Most important features
 
-- Mayor gain: `Contract_Month-to-month` (91,2156), `Online Security_No` (26,3041) e `Internet Service_Fiber optic` (20,4171).
-- Mayor media de SHAP absoluto en test: `Contract_Month-to-month` (0,6555), `Tenure Months` (0,3947) y `Dependents_No` (0,3643).
+- Highest gain for `Contract_Month-to-month` (91.2156), `Online Security_No` (26.3041) and `Internet Service_Fiber optic` (20.4171).
+- Highest mean absolute SHAP values on the test set for `Contract_Month-to-month` (0.6555), `Tenure Months` (0.3947) and `Dependents_No` (0.3643).
 
-Las cifras y los rankings completos están en [`results/metrics.json`](../results/metrics.json).
+See [metrics.json](../results/metrics.json) for the full rankings and results.
 
-## Ideas de retención por segmento
+## Retention ideas by segment
 
-Son propuestas de partida, no resultados del modelo.
+These are proposed actions.
 
-- **Riesgo alto:** llamada personalizada en las siguientes 48 horas, oferta de pasar a un contrato anual con descuento y soporte técnico prioritario.
-- **Riesgo medio:** correo con beneficios exclusivos y una encuesta corta de satisfacción para detectar fricciones.
-- **Riesgo bajo:** programa de fidelización y venta cruzada de servicios adicionales.
+- **High risk** — Call within 48 hours, offer a discounted annual contract and provide priority technical support.
+- **Medium risk** — Email exclusive benefits and a short satisfaction survey to identify problems.
+- **Low risk** — Offer a loyalty program and additional services.
 
-## Cómo reproducirlo
+## Reproduction
 
-Pipeline modular en Python (`src/`), con XGBoost y parada temprana sobre validación. Desde el directorio del proyecto:
+The Python pipeline in `src/` trains XGBoost with early stopping on validation. Run these commands from the project directory.
 
 ```bash
-python -m pip install -r requirements.txt   # fija xgboost==3.1.3
+python -m pip install -r requirements.txt   # pins xgboost==3.1.3
 python -m src.pipeline
 ```
 
-## Limitaciones
+## Limitations
 
-- El recall con el umbral elegido es bajo: la mayoría de los clientes que se van no quedan marcados.
-- Los supuestos del escenario de ahorro no están verificados.
-- Los datos son una sola foto de un solo dataset.
+- At the chosen threshold, most customers who leave go undetected.
+- The savings scenario relies on unverified assumptions.
+- The data covers a single snapshot of one dataset.

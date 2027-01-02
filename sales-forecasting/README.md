@@ -1,18 +1,14 @@
 # Retail sales forecasting
 
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.0+-red.svg)](https://streamlit.io)
 [![XGBoost](https://img.shields.io/badge/XGBoost-GPU-green.svg)](https://xgboost.readthedocs.io)
 
 [Versión en español](./README_ES.md)
 
-## Resumen en español
-
-XGBoost pronostica 15 días de ventas para tiendas de Ecuador. Los datos procesados reúnen 2.9M+ filas y 27 columnas. En la validación de 15 días se obtuvo RMSLE ~0.40 y WAPE ~16.9%. Más detalles en [README_ES.md](./README_ES.md).
-
 ## Data and model
 
-The Corporación Favorita dataset has 2,947,428 processed rows covering 54 stores (1-54) and 33 product families, including BEVERAGES, GROCERY, and PRODUCE. Each row records daily unit sales (`sales`) for a store (`store_nbr`) and family (`family`) on a given `date`. The model uses `onpromotion`, WTI oil prices (`dcoilwtico`), holidays, and past sales and `transactions`.
+The Corporación Favorita data spans January 2013 to August 2017 and contains 2,947,428 processed rows and 27 columns. Each row records unit sales (`sales`) by store (`store_nbr`), product family (`family`) and date (`date`). The model uses promotions, WTI oil prices, holidays and past sales and transactions.
 
 - `notebooks/01_eda_ventas.ipynb` explores seasonality, promotions, and events. The report is in `notebooks/01_eda_ventas.html`.
 - `src/feature_engineering.py` builds sales lags (`sales_lag_16`, `sales_lag_21`, `sales_lag_30`), transaction lags (`trans_lag_16`, `trans_lag_21`), and rolling means (`sales_roll_mean_7/14/30` and `trans_roll_mean_7/14/28`).
@@ -27,72 +23,34 @@ The Corporación Favorita dataset has 2,947,428 processed rows covering 54 store
 
 ## Run the dashboard
 
-From `sales-forecasting/`, with Python 3.8 or later:
+Clone the full repository to include `portfolio_ui/`. Run these commands from `sales-forecasting/` with Python 3.12.
 
 ```bash
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
-cd dashboard
 streamlit run app.py
 ```
 
-Open `http://localhost:8501`. The dashboard reads `dashboard/data_forecast.csv`, exported by the modeling notebook. If the CSV is missing, `app.py` displays synthetic data. Select a store and family to compare observed and predicted sales, see WAPE and bias for the selection, and inspect daily predictions.
+Open `http://localhost:8501`. The dashboard reads `dashboard/data_forecast.csv`, exported by the modeling notebook. With the CSV, you can compare actual and forecast sales by store and family, review WAPE and bias, and inspect daily forecasts.
+
+The public dashboard shows only the validation results, because the sales data is not published. With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
 
 ![Sales forecasting dashboard](../assets/proyecto2-dashboard.png)
 
-The original checkout commands used an earlier folder name. From `dashboard/`, the dependency command is `pip install -r ../requirements.txt`.
+## Prepare the data and reproduce validation
+
+Place `train.csv`, `oil.csv`, `stores.csv`, `holidays_events.csv` and `transactions.csv` from the Kaggle competition in `data/raw/`. Run this command from the project directory.
 
 ```bash
-git clone https://github.com/frankliramos/Proyectos-portafolio.git
-cd "Proyectos-portafolio/Proyecto 2"
+python src/feature_engineering.py
 ```
+
+The script creates `data/processed/train_features.parquet`. Run [notebook 02](./notebooks/02_modelado_ventas.ipynb) from `notebooks/` with CUDA to export the 26,730 validation rows for 54 stores and 33 product families to `dashboard/data_forecast.csv`. The notebook saves `models/xgboost_model.json` during the 30-day run, before fitting the 15-day model.
 
 ## Limitations
 
-The dashboard shows saved predictions, and the daily table lists forecast unit sales. The notebooks do not measure inventory outcomes. The previously quoted 84% and ~83% (100% - 16.9%) are not measured accuracy scores. The notebooks also do not establish a top 5 ranking led by `sales_lag_21` (3 weeks) and `sales_roll_mean_14` (2 weeks), a 15-25% holiday increase, an oil-price correlation of -0.3 to -0.4 for discretionary goods, or reductions of 15-20% in costs, 10-12% in lost sales, and 80% in planning time.
-
-The examples below sketch a proposed interface. The repository does not implement the `SalesPredictor` class used by `predict` and `forecast` here.
-
-### API sketch
-
-```python
-from src.predict import SalesPredictor
-from src.feature_engineering import create_date_features
-import pandas as pd
-
-predictor = SalesPredictor(model_path='models/xgboost_model.pkl')
-
-store_data = pd.DataFrame({
-    'store_nbr': [1] * 15,
-    'family': ['GROCERY'] * 15,
-    'date': pd.date_range('2024-01-01', periods=15)
-    # ... other features
-})
-
-predictions = predictor.predict(store_data)
-print(f"15-day forecast: {predictions}")
-```
-
-### Batch sketch
-
-```python
-stores = range(1, 55)
-families = ['GROCERY', 'BEVERAGES', 'PRODUCE', ...]
-
-results = []
-for store in stores:
-    for family in families:
-        forecast = predictor.forecast(store, family, horizon=15)
-        results.append({
-            'store': store,
-            'family': family,
-            'predictions': forecast
-        })
-
-forecast_df = pd.DataFrame(results)
-forecast_df.to_csv('inventory_plan.csv', index=False)
-```
+Validation covers a single 15-day period. WAPE measures total absolute error as a share of observed sales. The dashboard displays saved predictions. Inventory outcomes remain untested.
 
 ## References
 

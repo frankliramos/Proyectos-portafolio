@@ -1,215 +1,42 @@
-# Data Preparation Guide
+# Preparing FD001 data
 
-## English
+[Versión en español](./DATA_PREPARATION_GUIDE_ES.md)
 
-### Overview
-The scripts turn the NASA CMAPSS FD001 text files into two Parquet files.
+Run the scripts from the project directory after installing `requirements.txt`. They read NASA CMAPSS files in `data/raw/` and write Parquet files to `data/processed/`.
 
-### Raw Data Files (data/raw/)
-- `train_FD001.txt`: Training data (100 engines, ~20,631 cycles)
-- `test_FD001.txt`: Test data (100 engines, ~13,096 cycles)
-- `RUL_FD001.txt`: True RUL values for the test set
+## Source files and outputs
 
-### Processed Data (data/processed/)
-- `fd001_prepared.parquet`: Prepared training data (all cycles)
-- `fd001_test_prepared.parquet`: Prepared test data (all cycles)
+| Source | Script | Output |
+|---|---|---|
+| `train_FD001.txt` | `prepare_train_data.py` | `fd001_prepared.parquet` |
+| `test_FD001.txt` and `RUL_FD001.txt` | `prepare_test_data.py` | `fd001_test_prepared.parquet` |
 
-### Preparation Scripts
+Run either script separately or prepare both sets with the following command. Press Enter to continue.
 
-1. `prepare_train_data.py`
-```bash
-python prepare_train_data.py
-```
-Steps:
-1. Load `train_FD001.txt`
-2. Compute RUL per cycle
-3. Rename columns (`s_N` -> `sensor_N`, `op_N` -> `op_setting_N`)
-4. Save to `fd001_prepared.parquet` with all cycles
-
-2. `prepare_test_data.py`
-```bash
-python prepare_test_data.py
-```
-Steps:
-1. Load `test_FD001.txt` and `RUL_FD001.txt`
-2. Attach true RUL per engine and propagate backward
-3. Rename columns for consistency
-4. Save to `fd001_test_prepared.parquet` with all cycles
-
-3. `prepare_all_data.py`
-```bash
-python prepare_all_data.py
-```
-Runs both scripts in sequence.
-
-### Important: Dashboard vs Model Evaluation
-
-Dashboard data includes all cycles for full time-series visualization.
-The Random Forest notebook evaluates one prediction per engine at its final observed cycle. Select those rows with:
-```python
-test_last_cycles = test_data.groupby('unit_id').tail(1)
-```
-
-### Expected Stats (FD001)
-- Training: ~20,631 rows, 100 engines
-- Test: ~13,096 rows, 100 engines
-
-### Troubleshooting
-- If the dashboard shows all engines as critical, the data likely contains
-  only last cycles. Re-run:
 ```bash
 python prepare_all_data.py
 ```
 
----
+## Remaining useful life
 
-# Guía de preparación de Datos
+For training, subtract the current cycle from the engine's final cycle. For testing, add the cycles between the current and final observations to the reference RUL from `RUL_FD001.txt`.
 
-## Descripción General
+The reference RUL at the last observed cycle, from `data/raw/RUL_FD001.txt`, puts 25 of the 100 test engines below 30 cycles, 17 from 30 to 69 and 58 at 70 or more. These are reference values, not model estimates.
 
-Este proyecto incluye scripts para preparar los datos del dataset NASA CMAPSS FD001 tanto para entrenamiento de modelos como para visualización en el dashboard.
+The scripts keep `unit_id`, `time_cycles` and `RUL`. They rename `s_1` through `s_21` to `sensor_1` through `sensor_21` and `op_1` through `op_3` to `op_setting_1` through `op_setting_3`.
 
-## Archivos de Datos
+## Checks and troubleshooting
 
-### Datos Crudos (data/raw/)
-- `train_FD001.txt`: Datos de entrenamiento (100 motores, ~20,631 ciclos totales)
-- `test_FD001.txt`: Datos de prueba (100 motores, ~13,096 ciclos totales)
-- `RUL_FD001.txt`: Valores reales de RUL para el conjunto de prueba
+Training has 20,631 rows and testing has 13,096. Each set has 100 engines. The dashboard needs the complete test history to show sensor trends and estimate RUL from the last 30 cycles. If all engines appear critical, check that the app reads the test file. The training trajectories end at failure.
 
-### Datos Procesados (data/processed/)
-- `fd001_prepared.parquet`: Datos de entrenamiento preparados (todos los ciclos)
-- `fd001_test_prepared.parquet`: Datos de prueba preparados (todos los ciclos)
+If columns are missing, rerun `python prepare_test_data.py` and compare the columns with `models/feature_cols_v1.pkl`. The predictor requires valid readings for every feature.
 
-## Scripts de Preparación
+## Evaluation
 
-### 1. prepare_train_data.py
-Prepara los datos de entrenamiento:
-```bash
-python prepare_train_data.py
-```
+For the Random Forest evaluation, select the last observation per engine after sorting the test data. Keep the full file for the dashboard.
 
-Proceso:
-1. Carga train_FD001.txt
-2. Calcula RUL para cada ciclo: `RUL = max(time_cycles) - time_cycles`
-3. Renombra columnas: `s_1` → `sensor_1`, `op_1` → `op_setting_1`
-4. Guarda como fd001_prepared.parquet con **todos los ciclos**
-
-### 2. prepare_test_data.py
-Prepara los datos de prueba:
-```bash
-python prepare_test_data.py
-```
-
-Proceso:
-1. Carga test_FD001.txt y RUL_FD001.txt
-2. Asigna RUL real a cada ciclo usando el valor final conocido
-3. Renombra columnas para consistencia
-4. Guarda como fd001_test_prepared.parquet con **todos los ciclos**
-
-### 3. prepare_all_data.py
-Ejecuta ambos scripts en secuencia:
-```bash
-python prepare_all_data.py
-```
-
-## Ciclos que usan el panel y los notebooks
-
-### Para el Dashboard (app.py)
-Los archivos procesados incluyen **todos los ciclos** de cada motor para:
-- Visualizar la evolución temporal de sensores
-- Mostrar el historial completo de cada motor
-- Permitir análisis de tendencias
-- Mostrar diferentes estados de salud a lo largo del tiempo
-
-### Para Evaluación de Modelos (notebooks)
-El notebook de Random Forest evalúa una predicción por motor en su último ciclo observado. Para seleccionar esas filas:
 ```python
-# Para evaluación del modelo, usar solo el último ciclo de cada motor
-test_last_cycles = test_data.groupby('unit_id').tail(1)
+test_last_cycles = test_data.sort_values(["unit_id", "time_cycles"]).groupby("unit_id").tail(1)
 ```
 
-El cálculo de MAE, RMSE y R² usa esas predicciones finales. El LSTM necesita una ventana de ciclos para cada predicción.
-
-## Estructura de Datos
-
-### Columnas en Archivos Procesados
-```
-unit_id         : ID del motor (1-100)
-time_cycles     : Número de ciclo (tiempo)
-op_setting_1    : Configuración operacional 1
-op_setting_2    : Configuración operacional 2
-op_setting_3    : Configuración operacional 3
-sensor_1        : Lectura del sensor 1
-...
-sensor_21       : Lectura del sensor 21
-RUL             : Remaining Useful Life (ciclos restantes)
-```
-
-### Compatibilidad con Dashboard
-El dashboard (`app.py`) espera columnas `id` y `cycle`, pero tiene código para renombrarlas automáticamente:
-```python
-if 'unit_id' in df.columns:
-    df = df.rename(columns={'unit_id': 'id'})
-if 'time_cycles' in df.columns:
-    df = df.rename(columns={'time_cycles': 'cycle'})
-```
-
-## Estadísticas Esperadas
-
-### Datos de Entrenamiento
-- Total: ~20,631 registros
-- Motores: 100
-- RUL mínimo: 0 (al momento de falla)
-- RUL máximo: ~361 ciclos
-
-### Datos de Prueba
-- Total: ~13,096 registros
-- Motores: 100
-- RUL mínimo: ~7 ciclos
-- RUL máximo: ~340 ciclos
-- Distribución de estados (último ciclo):
-  - Críticos (RUL < 30): ~25%
-  - Precaución (30-70): ~17%
-  - Saludables (RUL ≥ 70): ~58%
-
-## Solución de Problemas
-
-### Problema: Dashboard muestra 100% motores críticos
-Comprueba si el panel está leyendo entrenamiento o si el archivo procesado contiene solo 100 filas, una por motor. El panel necesita el historial de prueba.
-
-**Solución**: Ejecutar los scripts de preparación para regenerar los datos con todos los ciclos:
-```bash
-python prepare_all_data.py
-```
-
-### Problema: Columnas faltantes en datos procesados
-**Causa**: Los datos no fueron procesados con los scripts actualizados
-
-**Solución**: Regenerar los archivos procesados
-
-### Problema: Predicciones del modelo fallan
-**Causa**: Falta algún sensor o configuración operacional
-
-**Verificación**:
-```python
-import joblib
-feature_cols = joblib.load('models/feature_cols_v1.pkl')
-print(feature_cols)  # Debe mostrar 24 columnas
-```
-
-## Notas Adicionales
-
-1. Los archivos `.parquet` son más eficientes que CSV para datos grandes
-2. La compresión `snappy` ofrece un buen balance entre velocidad y tamaño
-3. Los datos procesados se pueden leer fácilmente con pandas:
-   ```python
-   import pandas as pd
-   df = pd.read_parquet('data/processed/fd001_test_prepared.parquet')
-   ```
-4. No hace falta feature engineering adicional para usar el modelo LSTM entrenado
-5. El modelo espera exactamente 24 features: 3 op_settings + 21 sensores
-
-## Referencias
-
-- Dataset: [NASA CMAPSS Turbofan Engine Degradation Dataset](https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/)
-- Paper: Saxena et al. "Damage propagation modeling for aircraft engine run-to-failure simulation"
+The LSTM notebook reuses training trajectories. See the [model card](./MODEL_CARD.md) for the evaluation status.

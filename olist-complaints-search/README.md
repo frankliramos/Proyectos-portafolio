@@ -44,7 +44,7 @@ Locally:
 3. [`search.sql`](sql/search.sql) combines search by meaning and by words (Reciprocal Rank Fusion), with score, delivery and category filters.
 4. [`themes.sql`](sql/themes.sql) groups the reviews closest to each topic and summarizes their orders.
 
-On AWS, [`athena_review_facts.sql`](sql/athena_review_facts.sql) performs the same join. It produced the same 40,950 rows as PostgreSQL, with no differences in any column.
+On AWS, [`athena_review_facts.sql`](sql/athena_review_facts.sql) performs the same join.
 
 ## Run locally
 
@@ -62,20 +62,20 @@ python evaluate.py
 python -m pytest -q
 ```
 
-`load` downloads 43 MB from Kaggle. It took about three minutes with an RTX 5070 Ti.
+The `load` command downloads the Olist archive from Kaggle.
 
 ## Evaluation
 
-Share of the 50 closest reviews that contain words specific to the topic, according to a Portuguese regular expression:
+The `evaluate.py` script compares HNSW with exact search. For each topic it measures the share of the 50 closest reviews that match a Portuguese regular expression. The saved jina results are in [measurements.json](dashboard/measurements.json).
 
-| Topic | Spanish query | Portuguese query | All reviews |
-|---|---:|---:|---:|
-| Not received | 0.70 | 0.64 | 0.10 |
-| Arrived broken | 0.66 | 0.82 | 0.02 |
-| Wrong product | 0.76 | 0.82 | 0.03 |
-| Missing part | 1.00 | 1.00 | 0.05 |
+| Topic | Spanish query | Portuguese query |
+|---|---:|---:|
+| Not received | 0.70 | 0.64 |
+| Arrived broken | 0.66 | 0.82 |
+| Wrong product | 0.76 | 0.82 |
+| Missing part | 1.00 | 1.00 |
 
-The HNSW index returned 99.5% of the texts found by exact search, with a median of 1.7 ms compared with 134 ms. The table and its indexes take 323 MB.
+Across all 40,950 reviews, the same expressions match 10%, 2%, 3% and 5% of texts, respectively.
 
 ## Aurora and S3 Vectors
 
@@ -87,9 +87,8 @@ Both databases received the same 40,950 Titan V2 vectors (1,024 dimensions). The
 | Recall@50 with filters | 0.998 | 1.000 |
 | Median from my computer | 163 ms | 216 ms |
 | Median with filters | 164 ms | 219 ms |
-| Running cost | 0.12 USD per ACU-hour | Serverless, pay per use |
 
-Most of that time is network: an empty query to Aurora takes 149 ms for the round trip. Inside Aurora, the search takes about 2 ms.
+An empty query to Aurora took 149 ms round trip. The recorded median inside Aurora was 1.9 ms without filters and 2.1 ms with filters. The data takes 518 MB in PostgreSQL.
 
 - **Aurora** fits when the search needs joins, aggregations or full text, as in the topic analysis.
 - **S3 Vectors** fits when only nearest neighbors with simple filters are needed and queries are infrequent.
@@ -107,15 +106,11 @@ With the same measure as above and Spanish queries, the local model matched or b
 
 In Portuguese, Titan did better in two topics: "Not received" (0.70 compared with 0.64) and "Arrived broken" (0.98 compared with 0.82).
 
-### Cost
-
-The run cost less than 0.20 USD. This is an estimate based on `us-east-2` prices and measured usage: 817,563 Titan tokens, 0.2 GB in S3 Vectors and less than 1 Aurora ACU-hour.
-
 ### Problems found
 
 - **Line breaks:** the Athena CSV reader does not accept them inside a field. The tables are uploaded as compressed JSON.
-- **Unused index:** with 1,024 dimensions, PostgreSQL preferred to scan the whole table. With `random_page_cost = 1.1` it used the index, and the local search time dropped from 158 to 2 ms.
-- **Slow load:** one connection uploaded 0.3 MB/s to Aurora. With binary format and 8 connections, loading and indexing took 1 min 48 s.
+- **Unused index** — PostgreSQL preferred to scan the whole table. The comparison uses `random_page_cost = 1.1`.
+- **Slow load** — `compare.py` uses binary format and 8 connections to load the data into Aurora.
 
 ### Repeat on AWS
 
@@ -124,7 +119,7 @@ This needs a signed-in AWS CLI and **uses account credits**. Aurora is created s
 ```bash
 export OLIST_BUCKET=a-unique-name
 python aws.py tables
-python aws.py embed      # one hour with the quota of a new account
+python aws.py embed
 python aws.py vectors
 aws rds create-db-cluster --db-cluster-identifier olist-complaints \
     --engine aurora-postgresql --with-express-configuration --region us-east-2
@@ -141,8 +136,8 @@ aws rds delete-db-cluster --db-cluster-identifier olist-complaints --skip-final-
 ## Limitations
 
 - The regular expression is an approximation: it misses topics expressed in other words and can count sentences that only mention them.
-- Queries with two ideas fail. "Arrived broken and nobody answers" returns reviews about unanswered messages or missing parts, but not about breakage. Titan has the same problem: 2% of the 50 closest reviews mention breakage.
-- The reviews date from 2016 to 2018, and only 41% of them have text.
+- Queries with two ideas can miss one of them. For “Arrived broken and nobody answers”, 2% of the 50 closest reviews from Titan mentioned breakage.
+- The source reviews date from 2016 to 2018. About 41% have text.
 - When an order has several products, the category and seller of the most expensive one are used.
 
 ## Data
@@ -153,7 +148,7 @@ aws rds delete-db-cluster --db-cluster-identifier olist-complaints --skip-final-
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/?lang=en)
 
-To run it locally:
+Clone the full repository to include `portfolio_ui/`. Run these commands from the project folder.
 
 ```bash
 pip install -r requirements.txt
@@ -169,6 +164,7 @@ It shows the findings, lets you filter the reviews of each topic and presents th
 ```
 olist-complaints-search/
 ├── app.py           Streamlit dashboard
+├── panel/
 ├── complaints.py    loads, searches and summarizes reviews locally
 ├── evaluate.py      measures search quality
 ├── aws.py           S3, Athena, Bedrock and S3 Vectors

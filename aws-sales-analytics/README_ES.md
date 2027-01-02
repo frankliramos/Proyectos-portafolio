@@ -25,11 +25,11 @@ bash athena.sh --dry-run ejemplo-ventas us-east-2
 
 El modo `--dry-run` solo imprime los comandos. `QUERY_EXECUTION_ID` representa el identificador que Athena devolvería por cada consulta.
 
-### Presupuesto y costo estimado
+### Presupuesto
 
 Antes de ejecutar, abre **Billing and Cost Management → Budgets**. Crea un presupuesto mensual de costos de 1 USD y configura una alerta por correo al alcanzar el 80 % del gasto real. La alerta puede llegar con retraso y no detiene el gasto. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 
-Una ejecución con estos CSV debería costar menos de 0,01 USD en `us-east-1`. Con la tarifa de referencia de 5 USD por TB, el mínimo facturable de 10 MB por consulta equivale a unos 0,00005 USD para el SELECT. Las sentencias DDL no tienen cargo en Athena. S3 cobra por solicitudes y almacenamiento. La estimación supone que el catálogo se mantiene dentro del primer millón de objetos y accesos gratuitos de Glue. [Athena](https://aws.amazon.com/athena/pricing/) · [S3](https://aws.amazon.com/s3/pricing/) · [Glue](https://aws.amazon.com/glue/pricing/)
+Consulta las tarifas de la región antes de ejecutar la consulta. [Athena](https://aws.amazon.com/athena/pricing/) · [S3](https://aws.amazon.com/s3/pricing/) · [Glue](https://aws.amazon.com/glue/pricing/)
 
 ### Pasos
 
@@ -77,7 +77,7 @@ Desde esta carpeta, `python3 -m unittest -v` ejecuta la consulta de análisis co
 
 [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/)
 
-Para ejecutarlo en local:
+Clona el repositorio completo para incluir `portfolio_ui/`. Ejecuta estos comandos desde la carpeta del proyecto.
 
 ```bash
 pip install -r requirements.txt
@@ -93,6 +93,7 @@ Filtra por mes, compara los canales y muestra la consulta SQL y la ejecución en
 ```
 aws-sales-analytics/
 ├── app.py                  panel de Streamlit
+├── panel/
 ├── athena.sh               ejecuta y limpia el flujo de Athena
 ├── data/                   pedidos y canales sintéticos
 ├── sql/                    catálogo y consulta de ventas mensuales

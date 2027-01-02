@@ -46,7 +46,6 @@ La medición tiene límites: son pocas consultas, las marcas no tienen una segun
 
 ## Estado y límites
 
-- Cargar las 5.000 reseñas tomó unos 70 segundos en un equipo local; la tabla con índices ocupa 43 MB.
 - La búsqueda por palabras exige que aparezcan todos los términos, así que en consultas largas suele pesar solo la búsqueda por significado.
 - La búsqueda capta el tema de la consulta, pero no siempre si la opinión es positiva o negativa; el filtro por estrellas ayuda.
 - La versión en AWS y las colecciones de documentos y licitaciones aún no están hechas.
@@ -55,7 +54,7 @@ La medición tiene límites: son pocas consultas, las marcas no tienen una segun
 
 [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/)
 
-Para ejecutarlo en local:
+Clona el repositorio completo para incluir `portfolio_ui/`. Ejecuta estos comandos desde la carpeta del proyecto.
 
 ```bash
 pip install -r requirements.txt
@@ -71,6 +70,7 @@ Compara los tres métodos consulta por consulta y permite cambiar los ajustes de
 ```
 semantic-search-sql/
 ├── app.py          panel de Streamlit
+├── panel/
 ├── buscador.py     carga y busca reseñas
 ├── evaluar.py      mide la precisión y exporta los datos del panel
 ├── evaluacion/     consultas, marcas de relevancia y posiciones

@@ -6,56 +6,56 @@ Capturas de los siete paneles en ejecución local, tomadas en enero de 2027.
 
 ## 1. Turbofan predictive maintenance / Mantenimiento predictivo de turbofanes
 
-Estimated remaining useful life for one engine and for the fleet.
+Cycles left for the most urgent engines, with the readings of the selected one.
 
-Vida útil restante estimada de un motor y de la flota.
+Ciclos restantes de los motores más urgentes, con las lecturas del motor elegido.
 
 ![Turbofan predictive maintenance](proyecto1-dashboard.png)
 
 ## 2. Sales forecasting / Pronóstico de ventas
 
-Observed and predicted sales with the demo data that the app generates.
+Validation results, as shown without the sales data.
 
-Ventas observadas y pronosticadas con los datos de demostración que genera la app.
+Resultados de la validación, tal como se ven sin los datos de ventas.
 
 ![Sales forecasting](proyecto2-dashboard.png)
 
 ## 3. Financial sentiment analysis / Análisis de sentimiento financiero
 
-Keyword-rule classification of one headline.
+One headline scored with keyword lists.
 
-Clasificación de un titular con reglas de palabras clave.
+Un titular puntuado con listas de palabras.
 
 ![Financial sentiment analysis](proyecto3-dashboard.png)
 
 ## 4. Telecom customer churn prediction / Predicción de abandono en telecomunicaciones
 
-Test metrics and distribution of churn risk.
+Share of customers who left in each risk group, with the test metrics.
 
-Métricas de prueba y distribución del riesgo de abandono.
+Proporción de clientes que abandonó en cada grupo de riesgo, con las métricas de prueba.
 
 ![Telecom customer churn prediction](proyecto4-dashboard.png)
 
 ## 5. Sales analytics with AWS and SQL / Análisis de ventas con AWS y SQL
 
-Revenue by channel and query result.
+Amount of each synthetic order by channel and status.
 
-Ingresos por canal y resultado de la consulta.
+Importe de cada pedido sintético por canal y estado.
 
 ![Sales analytics with AWS and SQL](proyecto5-dashboard.png)
 
 ## 6. Semantic search with SQL and pgvector / Búsqueda semántica con SQL y pgvector
 
-Precision of three search methods over 20 queries.
+Precision of three search methods over 20 queries, and how two rankings combine for one of them.
 
-Precisión de tres formas de buscar con 20 consultas.
+Precisión de tres formas de buscar con 20 consultas y unión de dos rankings en una de ellas.
 
 ![Semantic search with SQL and pgvector](proyecto6-dashboard.png)
 
 ## 7. Customer complaints: vectors and SQL on AWS / Reclamos de clientes: vectores y SQL en AWS
 
-Share of late or undelivered orders by complaint topic.
+Reviews by score and delivery, and share of late or undelivered orders by topic.
 
-Porcentaje de pedidos tarde o sin entrega por tema de reclamo.
+Reseñas por nota y entrega, y porcentaje de pedidos tarde o sin entrega por tema.
 
 ![Customer complaints: vectors and SQL on AWS](proyecto7-dashboard.png)

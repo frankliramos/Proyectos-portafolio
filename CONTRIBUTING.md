@@ -1,5 +1,7 @@
 # Contributing to Proyectos-portafolio
 
+[Versión en español](./CONTRIBUTING_ES.md)
+
 ## Issues and pull requests
 
 Open a [GitHub issue](https://github.com/frankliramos/Proyectos-portafolio/issues) for bugs, broken links or errors in the documentation. Include the project and file names, what you expected and, when possible, steps to reproduce the problem. For improvements, use the `enhancement` label and explain what would change and why. Link any relevant datasets, papers or tools.

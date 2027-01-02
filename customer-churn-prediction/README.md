@@ -45,7 +45,7 @@ XGBoost is only slightly better than logistic regression, and the gap is smaller
 
 ### Savings: an unverified scenario, not a result
 
-Depending on the assumptions, the annualized net savings range from **−12,222.60 to +17,369.91 USD**, so the campaign could just as well lose money. The scenario assumes that 15–35% of the contacted customers are retained and that each offer costs 10–25% of the monthly charge, including offers sent to false positives. These ranges come from low-quality sources (GrowSurf, Paylode) and I have not verified them. An earlier figure of $74,076 was removed because it relied on a 40% retention rate that had no source.
+Depending on the assumptions, the annualized net savings range from **−12,222.60 to +17,369.91 USD**, so the campaign could just as well lose money. The scenario assumes that 15–35% of the contacted customers are retained and that each offer costs 10–25% of the monthly charge, including offers sent to false positives. These ranges come from low-quality sources (GrowSurf, Paylode) and I have not verified them.
 
 Full numbers are in [`results/metrics.json`](results/metrics.json).
 
@@ -53,9 +53,10 @@ Full numbers are in [`results/metrics.json`](results/metrics.json).
 
 ```
 customer-churn-prediction/
-├── dashboard/        Streamlit app
+├── app.py            Streamlit app
+├── panel/            interface files
 ├── notebooks/        exploratory analysis
-├── reports/          executive summary (Spanish)
+├── reports/          executive summary in both languages
 ├── results/          metrics.json written by the pipeline
 ├── src/              data loading, preprocessing, modeling, business metrics
 └── tests/            leakage check and a pipeline smoke test
@@ -63,12 +64,16 @@ customer-churn-prediction/
 
 ## Running it
 
+Clone the full repository to include `portfolio_ui/`. Place the IBM spreadsheet in `data/raw/Telco_customer_churn.xlsx`.
+
 ```bash
 python -m pip install -r requirements.txt   # pins xgboost==3.1.3
 python -m src.pipeline                      # trains and writes models/ and results/
 python -m pytest -q tests
-streamlit run dashboard/app.py
+streamlit run app.py
 ```
+
+[Executive summary](./reports/Executive_Summary.md)
 
 ## Limitations
 
