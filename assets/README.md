@@ -22,9 +22,9 @@ Resultados de la validación, tal como se ven sin los datos de ventas.
 
 ## 3. Financial sentiment analysis / Análisis de sentimiento financiero
 
-One headline scored with keyword lists.
+One headline scored with FinBERT and with word lists.
 
-Un titular puntuado con listas de palabras.
+Un titular analizado con FinBERT y con listas de palabras.
 
 ![Financial sentiment analysis](proyecto3-dashboard.png)
 

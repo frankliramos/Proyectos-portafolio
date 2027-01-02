@@ -38,6 +38,7 @@ function panel(ui) {
         <label><span class="row between"><span class="tag warning">${t("warning_below")}</span><output></output></span><input type="range" data-limit="warning" min="0" max="300" step="5"></label></div></div>
     <div class="glass everyone"><div class="row between"><h2>${t("all_engines")}</h2><button class="btn save-all">${t("download")}</button></div>
       <div class="filters"></div><div class="scroll" tabindex="0" role="region" aria-label="${t("all_engines")}"><table><thead><tr><th>${t("col_engine")}</th><th class="num">${t("col_rul")}</th><th class="num">${t("col_real")}</th><th>${t("col_state")}</th></tr></thead><tbody></tbody></table></div><p class="note total"></p></div>
+    <div class="glass wide"><h2>${t("test_results")}</h2><p class="results"></p><p class="note test_scope"></p></div>
     <div class="glass wide"><h2>${t("help")}</h2><div class="help">${["read", "compare", "limits"].map(k => `<div><h3>${t("help_" + k)}</h3><p>${t(`help_${k}_text`)}</p></div>`).join("")}</div>
       <div class="row between about"><p class="note">${t("model")} <a class="card" target="_blank" rel="noopener">${t("model_card")}</a></p><button class="btn again">${t("recompute")}</button></div></div>
   </section>`;
@@ -197,6 +198,9 @@ function panel(ui) {
   return data => {
     const first = !lists, before = JSON.stringify(fleet);
     fleet = data.fleet;
+    const { mae, rmse, r2, n_engines } = data.metrics;
+    $(".results").textContent = t("test_metrics", { mae: nf(mae, 2), rmse: nf(rmse, 2), r2: nf(r2, 2) });
+    $(".test_scope").textContent = t("test_scope", { n: nf(n_engines) });
     S.critical ??= data.thresholds.critical; S.warning ??= data.thresholds.warning;
     max = Math.max(1, ...fleet.map(f => f.rul ?? 0));
     if (data.series) series.set(data.series.id, data.series);

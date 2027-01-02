@@ -50,7 +50,7 @@ streamlit run app.py --server.port 8502
 
 - **Turbofan.** Select an engine (1–100) and inspect 21 sensor readings and the estimated remaining useful life.
 - **Sales.** The validation export covers 54 stores and 33 product families. The public dashboard shows only the validation results, because the sales data is not published. With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
-- **Sentiment.** The panel uses keyword lists for individual texts and batches of headlines. The 10 sample headlines were made up for the demo.
+- **Sentiment.** The panel scores individual texts and batches of headlines with FinBERT and compares the result with word lists. If the model cannot be loaded, it uses only the lists. The 10 sample headlines were made up for the demo.
 - **Churn.** The panel needs the IBM spreadsheet and the model and preprocessing files identified by `models/metadata.json`. Its savings estimates describe a retention scenario.
 - **AWS sales.** Filter 10 synthetic orders by month and compare channels. The ranking comes from the same SQL query that ran on Athena.
 - **Semantic search.** Compare three search methods over 20 queries and change the rank fusion settings. The panel shows review identifiers, not texts.

@@ -12,11 +12,15 @@ The [quick start](./QUICKSTART.md) covers local execution, Docker and Streamlit 
 
 ## Evaluation
 
-The [Random Forest baseline](./results/metrics_rf_baseline.csv) achieved a test MAE of **22.09 cycles**, RMSE of **30.81 cycles** and R² of **0.45**. The LSTM still needs an independent evaluation. [Notebook 03](./notebooks/03_model_lstm_fd001.ipynb) reports an RMSE of **1.17 cycles** on training trajectories.
+The [LSTM](./results/metrics_lstm_test.csv) achieved an MAE of **13.87 cycles**, an RMSE of **18.09 cycles** and an R² of **0.81** on the last observed cycle of each of the 100 FD001 test engines.
 
-## Plans recorded in February 2026
+The [Random Forest baseline](./results/metrics_rf_baseline.csv) achieved a test MAE of **22.09 cycles**, RMSE of **30.81 cycles** and R² of **0.45**.
 
-- **v1.1** — Tests, continuous integration, uncertainty estimates and drift detection.
+## Tests and plans
+
+Continuous integration runs the data preparation and exploratory analysis tests. The February 2026 plan lists the following improvements.
+
+- **v1.1** — Uncertainty estimates and drift detection.
 - **v1.2** — FD002, FD003, FD004, model ensembles, streaming and alerts.
 - **v2.0** — Transfer learning, a mobile app, an API and additional languages.
 

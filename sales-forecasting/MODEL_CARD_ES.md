@@ -24,7 +24,7 @@ La tabla también incluye `year`, `city` y `state`, que quedan fuera de las entr
 
 ## Entrenamiento y validación
 
-El ensayo de 15 días ajusta `log1p(sales)` con XGBoost usando `tree_method='hist'`, `device='cuda'`, tasa de aprendizaje de 0,03 y profundidad máxima de 10. Los últimos 15 días sirven para la parada temprana y el cálculo de las métricas. El notebook lleva a cero las predicciones negativas en escala logarítmica y aplica `expm1` para recuperar las unidades.
+El ensayo de 15 días ajusta `log1p(sales)` con XGBoost usando `tree_method='hist'`, `device='cuda'`, tasa de aprendizaje de 0,03 y profundidad máxima de 10. El modelo usa los mismos 15 días finales para la parada temprana y para calcular el RMSLE y el WAPE. Por eso, estas métricas no ofrecen una evaluación independiente. El notebook lleva a cero las predicciones negativas en escala logarítmica y aplica `expm1` para recuperar las unidades.
 
 | Evaluación | Métrica | Valor |
 |------------|--------|-------|
@@ -38,7 +38,7 @@ El registro del ensayo de 30 días incluye la ronda 1.277. El experimento de 15 
 
 La validación abarca tiendas y familias de Ecuador. El modelo estima unidades y el panel muestra predicciones guardadas. Queda por evaluar las decisiones de inventario y los horizontes superiores a 15 días. El preprocesamiento desplaza las ventanas móviles 16 observaciones y rellena los valores de transacciones faltantes con promedios por tienda antes de la división temporal.
 
-El panel público muestra solo los resultados de la validación, porque los datos de ventas no se publican. Con `dashboard/data_forecast.csv`, muestra además las ventas diarias y el error por tienda y categoría.
+Sin el CSV, el panel público muestra los valores de validación fijos del código (RMSLE de 0,40 y WAPE de 16,9 %). Con `dashboard/data_forecast.csv`, muestra además las ventas diarias y el error por tienda y categoría.
 
 ## Referencias
 

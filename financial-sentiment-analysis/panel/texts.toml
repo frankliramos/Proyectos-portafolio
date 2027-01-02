@@ -1,6 +1,14 @@
 title = { es = "En {n} titulares inventados, contar palabras acierta {ok}.", en = "Counting keywords gets {ok} out of {n} made-up headlines right." }
 missed = { es = "Los {n} que falla no contienen ninguna palabra de las listas.", en = "All {n} missed headlines lack keywords from either list." }
-method = { es = "Reglas de palabras clave, no FinBERT", en = "Keyword rules, not FinBERT" }
+title_both = { es = "En {n} titulares inventados, FinBERT coincide con la etiqueta en {model} y contar palabras, en {ok}.", en = "On {n} made-up headlines, FinBERT matches the label on {model} and keyword counting on {ok}." }
+few = { es = "Son muy pocos para medir la exactitud: solo muestran en qué se diferencian los dos métodos.", en = "These are too few to measure accuracy. They only show how the two methods differ." }
+loading = { es = "Cargando FinBERT. Mientras tanto, el resultado sale de las listas de palabras.", en = "Loading FinBERT. Meanwhile, the result comes from the keyword lists." }
+failed = { es = "FinBERT no se pudo cargar. El panel usa solo las listas de palabras.", en = "FinBERT could not be loaded. The dashboard uses only the keyword lists." }
+words = { es = "Listas de palabras", en = "Keyword lists" }
+odds = { es = "Probabilidad de cada clase según FinBERT", en = "FinBERT probability for each class" }
+limit = { es = "Se analizan las primeras {n} líneas.", en = "Only the first {n} lines are analyzed." }
+working = { es = "Analizando…", en = "Analyzing…" }
+license = { es = "Modelo ProsusAI/finbert, licencia CC BY-NC-SA 4.0", en = "ProsusAI/finbert model, CC BY-NC-SA 4.0 license" }
 input = { es = "Escribe un titular en inglés", en = "Enter a headline in English" }
 scale = { es = "Balanza de palabras negativas y positivas", en = "Balance of negative and positive words" }
 positive = { es = "Positivo", en = "Positive" }
@@ -11,10 +19,10 @@ neg = { es = "Negativas", en = "Negative" }
 none = { es = "Ninguna palabra de las listas", en = "No matching keywords" }
 empty = { es = "Sin texto todavía.", en = "No text yet." }
 examples = { es = "Titulares de ejemplo", en = "Sample headlines" }
-hint = { es = "Los titulares y sus etiquetas se inventaron para esta demostración. Pulsa un titular para ponerlo en la balanza. El subrayado indica que la regla discrepa de la etiqueta.", en = "These headlines and their labels were made up for this demo. Select a headline to weigh it. Underlining marks a disagreement with the sample label." }
+hint = { es = "Los titulares y sus etiquetas se inventaron para esta demostración. Pulsa un titular para ponerlo en la balanza. El subrayado indica que el método discrepa de la etiqueta.", en = "These headlines and their labels were made up for this demo. Select a headline to weigh it. Underlining marks a disagreement with the sample label." }
 headline = { es = "Titular", en = "Headline" }
 label = { es = "Etiqueta", en = "Label" }
-rule = { es = "Regla", en = "Rule" }
+rule = { es = "Palabras", en = "Keywords" }
 lists = { es = "Las listas completas", en = "Full word lists" }
 exact = { es = "Cada aparición de una palabra exacta cuenta. «Beat» suma, «beating» no. Pulsa una palabra para añadirla.", en = "Each exact match counts. “Beat” counts, “beating” doesn’t. Select a word to add it." }
 batch = { es = "Análisis por lotes", en = "Batch analysis" }
@@ -24,5 +32,5 @@ required = { es = "Escribe al menos un titular.", en = "Enter at least one headl
 download = { es = "Descargar CSV", en = "Download CSV" }
 distribution = { es = "Distribución del sentimiento", en = "Sentiment distribution" }
 about = { es = "Sobre el proyecto", en = "About the project" }
-description = { es = "El panel compara los recuentos de palabras positivas y negativas. En caso de empate, el resultado es neutro. Los cuadernos del proyecto ajustan FinBERT con Financial PhraseBank y explican sus predicciones con SHAP.", en = "The dashboard compares positive and negative word counts. A tie gives a neutral result. The project notebooks fine-tune FinBERT on Financial PhraseBank and explain its predictions with SHAP." }
+description = { es = "FinBERT es un modelo de lenguaje BERT ajustado por Prosus AI con frases financieras de Financial PhraseBank. El panel usa el modelo público sin modificar y lo ejecuta en CPU. Las listas de palabras sirven de comparación: cuentan palabras positivas y negativas, y un empate da neutro. No se publica la exactitud de FinBERT en Financial PhraseBank porque el modelo se entrenó con esos datos.", en = "FinBERT is a BERT language model that Prosus AI fine-tuned on financial sentences from Financial PhraseBank. The dashboard runs the unmodified public model on CPU. The keyword lists are there for comparison: they count positive and negative words, and a tie is neutral. FinBERT accuracy on Financial PhraseBank is not reported because the model was trained on that data." }
 footer = { es = "Sentimiento financiero · Titulares en inglés inventados para la demostración", en = "Financial sentiment · English headlines made up for the demo" }

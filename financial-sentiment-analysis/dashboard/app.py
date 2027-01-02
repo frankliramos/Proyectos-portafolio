@@ -1,12 +1,19 @@
-"""Análisis de titulares financieros en inglés con listas de palabras."""
+"""Titulares financieros en inglés: FinBERT frente a contar palabras."""
+import logging
 import sys
 from pathlib import Path
 
-PROJECT = next(p for p in Path(__file__).resolve().parents if (p / "panel").is_dir())
-if str(PROJECT.parent) not in sys.path:
-    sys.path.insert(0, str(PROJECT.parent))
+import streamlit as st
 
+PROJECT = next(p for p in Path(__file__).resolve().parents if (p / "panel").is_dir())
+for folder in (PROJECT.parent, PROJECT):
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
+
+import finbert  # noqa: E402
 import portfolio_ui as ui  # noqa: E402
+
+MAX_TEXTS, MAX_CHARACTERS = 100, 2000
 
 lang = ui.start("sentiment", "Sentimiento financiero", "Financial sentiment", ":material/article:")
 
@@ -37,8 +44,32 @@ SAMPLE_HEADLINES = [
     ("Tech firm beats revenue forecast and raises full-year outlook.", "positive"),
 ]
 
+
+@st.cache_resource(show_spinner=False)
+def load_model():
+    return finbert.load()
+
+
+def score(request):
+    """Estado del modelo y probabilidades de cada texto pedido. El modelo se carga con la primera petición."""
+    if not isinstance(request, list):
+        return "loading", []
+    texts = [text[:MAX_CHARACTERS] for text in request[:MAX_TEXTS] if isinstance(text, str) and text.strip()]
+    try:
+        return "ready", list(zip(texts, load_model()(texts)))
+    except Exception:  # sin red, sin memoria o sin PyTorch: el panel sigue con las listas de palabras
+        logging.getLogger(__name__).exception("No se pudo usar FinBERT")
+        return "failed", []
+
+
+status, scores = score(ui.value("texts"))
 ui.show("sentiment", lang, PROJECT / "panel", source=PROJECT.name, data={
     "positive_words": sorted(POSITIVE_WORDS),
     "negative_words": sorted(NEGATIVE_WORDS),
     "headlines": SAMPLE_HEADLINES,
-})
+    "status": status,
+    "scores": scores,
+    "labels": finbert.LABELS,
+    "limits": {"texts": MAX_TEXTS, "characters": MAX_CHARACTERS},
+    "model_url": f"https://huggingface.co/{finbert.MODEL}/tree/{finbert.REVISION}",
+}, on={"texts": lambda: None})

@@ -1,5 +1,7 @@
 """Abre los paneles con componente propio y comprueba los datos que reciben, en ambos idiomas."""
+import csv
 import re
+import statistics
 import sys
 import tomllib
 import types
@@ -33,6 +35,10 @@ def test_turbofan_opens(open_panel, small_model, script, lang, brand):
     panel = data["panel"]
     assert data["lang"] == (lang or "es") and brand in data["brand"]
     assert len(panel["fleet"]) == 100 and panel["thresholds"] == {"critical": 30, "warning": 70}
+    results = ROOT / "turbofan-predictive-maintenance/results/metrics_lstm_test.csv"
+    with results.open() as file:
+        row = next(csv.DictReader(file))
+    assert panel["metrics"] == pytest.approx({key: float(value) for key, value in row.items()})
     assert next(f for f in panel["fleet"] if f["id"] == 2)["rul"] is None
     first = min((f for f in panel["fleet"] if f["rul"] is not None), key=lambda f: f["rul"])
     assert panel["series"]["id"] == first["id"]
@@ -47,7 +53,18 @@ def test_turbofan_sends_every_sensor_of_the_chosen_engine(open_panel, small_mode
 
 def test_turbofan_published_figures(open_panel):
     pytest.importorskip("torch")
-    fleet = open_panel("turbofan-predictive-maintenance/app.py")["panel"]["fleet"]
+    panel = open_panel("turbofan-predictive-maintenance/app.py")["panel"]
+    fleet = panel["fleet"]
+    metrics = panel["metrics"]
+    assert metrics["n_engines"] == len(fleet) == 100
+    assert round(metrics["mae"], 2) == 13.87
+    assert round(metrics["rmse"], 2) == 18.09
+    assert round(metrics["r2"], 2) == 0.81
+    errors = [f["rul"] - f["real"] for f in fleet]
+    mse = statistics.mean(e ** 2 for e in errors)
+    assert round(statistics.mean(map(abs, errors)), 2) == 13.87
+    assert round(mse ** 0.5, 2) == 18.09
+    assert round(1 - mse / statistics.pvariance(f["real"] for f in fleet), 2) == 0.81
     estimates = {f["id"]: f["rul"] for f in fleet}
     assert sum(v < 30 for v in estimates.values()) == 21
     assert sum(30 <= v < 70 for v in estimates.values()) == 16

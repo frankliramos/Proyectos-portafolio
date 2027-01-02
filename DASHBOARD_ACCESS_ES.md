@@ -50,7 +50,7 @@ streamlit run app.py --server.port 8502
 
 - **Turbofanes.** Selecciona un motor (1–100) para consultar 21 lecturas de sensores y la estimación de vida útil restante.
 - **Ventas.** La exportación de validación abarca 54 tiendas y 33 familias de productos. El panel público muestra solo los resultados de la validación, porque los datos de ventas no se publican. Con `dashboard/data_forecast.csv`, muestra además las ventas diarias y el error por tienda y categoría.
-- **Sentimiento.** El panel aplica listas de palabras clave a textos individuales y lotes de titulares. Los 10 titulares de ejemplo se inventaron para la demostración.
+- **Sentimiento.** El panel analiza textos individuales y lotes de titulares con FinBERT y compara el resultado con listas de palabras. Si el modelo no se puede cargar, usa solo las listas. Los 10 titulares de ejemplo se inventaron para la demostración.
 - **Abandono.** El panel requiere el archivo de IBM, el modelo y los archivos de preprocesamiento indicados en `models/metadata.json`. El ahorro estimado corresponde a un escenario de retención.
 - **Ventas en AWS.** Filtra 10 pedidos sintéticos por mes y compara los canales. El ranking sale de la misma consulta SQL que se ejecutó en Athena.
 - **Búsqueda semántica.** Compara tres formas de buscar con 20 consultas y cambia los ajustes de la fusión de rankings. El panel muestra identificadores de reseñas, no textos.

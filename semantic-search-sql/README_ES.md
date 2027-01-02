@@ -12,7 +12,7 @@ Buscador de reseñas en español que combina búsqueda por significado (embeddin
 
 ## Ejecutar
 
-Requisitos: Docker, Python 3.11 o superior y [Ollama](https://ollama.com).
+Requisitos: Docker, Python 3.12 (versión recomendada y usada en integración continua, mínimo 3.11) y [Ollama](https://ollama.com).
 
 ```bash
 ollama pull jina/jina-embeddings-v2-base-es
@@ -52,7 +52,7 @@ La medición tiene límites: son pocas consultas, las marcas no tienen una segun
 
 ## Panel
 
-[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/)
+[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/?lang=es)
 
 Clona el repositorio completo para incluir `portfolio_ui/`. Ejecuta estos comandos desde la carpeta del proyecto.
 

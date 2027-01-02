@@ -1,18 +1,18 @@
 {
   "model_file": "xgboost_churn_v2_ef6c50150e73407eaff092c502d31c46.json",
   "random_state": 42,
-  "git_sha": "e19e1d420dc4cb9de43b4e061300f255f38af4be",
+  "git_sha": "7ce5a0c36e7d2d22f2acad1cf2ec44527631e7c1",
   "sha256": {
     "dataset": "1bcbc0ccc9b352175216979102628e579cfbde2c3ff57b005de168a433122640",
     "model": "376d717d0e50e218bff30914076d79ddd83b48e401e963dad52523b733325e5c",
     "source_files": {
-      "src/__init__.py": "7a8f78e20312daaae675fab7a6c440c42ea83c4d43109f879bd8ec6dc94963e9",
+      "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "src/business_metrics.py": "40ca7f54eea02024a228a9c38fb191594cee31a482e5b3f3a7be600fad0d7289",
-      "src/config.py": "0da857849dfa52875c491ef64f2795dbad27114ebfd9d45222fda5f210d3e3cd",
-      "src/data_loader.py": "d6ae410796a0afb5b028565eabd600edec41d1f6ff0356035a24b3ec3cd6febe",
-      "src/modeling.py": "04c5bbf6b959af5188219334ff1545d5a28eec1189dd551573b6c087f6ab9138",
-      "src/pipeline.py": "c3058ef3786fe2709c462d3c7dfd07e122f63b0070e7fbc1add880de1b63d9fb",
-      "src/preprocessing.py": "8dc051b0156a56cb46e0b429a09a7aa8aaf1bbcb9d6b271437f5b3d5655aef4a"
+      "src/config.py": "a1147da54d61c34612baabfa436f698d6b9ef37bc513e8cd7c94d652495515bd",
+      "src/data_loader.py": "0a641ccbbed338f0d145f8d266a515efbbe9d1bc0ece852cfdeefdab166efaf3",
+      "src/modeling.py": "8242702d2a054f84c93d84f5eb35c605abbf0fd3dba064cecb2d390969793265",
+      "src/pipeline.py": "882be45fcd0272839e37f09d956438435f087f9a173b0ce2be8e86fe0408333c",
+      "src/preprocessing.py": "fd0816986b8a3e4bca3345cc954f85a7c58da1407dbc2847954c3e79c307e7df"
     }
   },
   "decision_threshold": 0.7368137240409851,

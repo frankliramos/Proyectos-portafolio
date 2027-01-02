@@ -48,7 +48,7 @@ On AWS, [`athena_review_facts.sql`](sql/athena_review_facts.sql) performs the sa
 
 ## Run locally
 
-Requirements: Docker, Python 3.11 or later and [Ollama](https://ollama.com). Code comments and command output are in Spanish.
+Requirements: Docker, Python 3.12 (recommended and used in CI, minimum 3.11) and [Ollama](https://ollama.com). Code comments and command output are in Spanish.
 
 ```bash
 ollama pull jina/jina-embeddings-v2-base-es

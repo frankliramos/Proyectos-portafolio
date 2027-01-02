@@ -64,13 +64,16 @@ col_engine = { es = "Motor", en = "Engine" }
 col_rul = { es = "Estimados", en = "Estimated" }
 col_real = { es = "Referencia", en = "Reference" }
 col_state = { es = "Estado", en = "Status" }
+test_results = { es = "Resultados de la LSTM en prueba", en = "LSTM test results" }
+test_metrics = { es = "MAE de {mae} ciclos · RMSE de {rmse} ciclos · R² de {r2}", en = "MAE of {mae} cycles · RMSE of {rmse} cycles · R² of {r2}" }
+test_scope = { es = "En el último ciclo observado de cada uno de los {n} motores FD001 reservados para prueba se comparó la predicción con el RUL real sin recortar.", en = "At the last observed cycle of each of the {n} FD001 engines held out from training, the prediction was compared with the uncapped true RUL." }
 help = { es = "Cómo leer el panel", en = "How to read the dashboard" }
 help_read = { es = "Qué significa", en = "What it means" }
 help_read_text = { es = "Los ciclos restantes (RUL) estiman cuánto falta para la falla simulada. El estado sale de comparar esa estimación con los dos umbrales.", en = "Cycles left (RUL) estimate how long remains until the simulated failure. The status comes from comparing that estimate with the two thresholds." }
 help_compare = { es = "Cómo comparar", en = "How to compare" }
 help_compare_text = { es = "Elige un motor para ver sus sensores y comparar la estimación con el valor de referencia en su último ciclo. Una diferencia positiva indica que el modelo fue optimista.", en = "Choose an engine to see its sensors and compare the estimate with the reference value at its last cycle. A positive difference means the model was optimistic." }
 help_limits = { es = "Limitaciones", en = "Limitations" }
-help_limits_text = { es = "El modelo usa los últimos 30 ciclos y se entrenó con FD001, que simula una sola condición operativa. Da una estimación puntual y necesita todas las variables. El notebook reutiliza datos de entrenamiento al evaluar el LSTM.", en = "The model uses the last 30 cycles and was trained on FD001, which simulates a single operating condition. It gives a point estimate and needs every variable. The notebook reuses training data when evaluating the LSTM." }
+help_limits_text = { es = "El modelo usa los últimos 30 ciclos y se entrenó con FD001, que simula una sola condición operativa. Da una estimación puntual y necesita todas las variables.", en = "The model uses the last 30 cycles and was trained on FD001, which simulates a single operating condition. It gives a point estimate and needs every variable." }
 model = { es = "LSTM v1.0 de 2 capas y 64 unidades ocultas. Datos: NASA CMAPSS FD001.", en = "LSTM v1.0 with 2 layers and 64 hidden units. Data: NASA CMAPSS FD001." }
 model_card = { es = "Ficha del modelo", en = "Model card" }
 recompute = { es = "Recalcular las estimaciones", en = "Recompute the estimates" }

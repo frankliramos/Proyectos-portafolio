@@ -12,19 +12,19 @@ Franklin Ramos
 
 | Project | Dashboard | What the project covers |
 |---|---|---|
-| [Turbofan predictive maintenance](./turbofan-predictive-maintenance/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=en) | An LSTM estimates remaining useful life on NASA CMAPSS FD001. The Random Forest baseline scored 22.09 cycles MAE, 30.81 cycles RMSE and 0.45 R² on the test set. |
-| [Sales forecasting](./sales-forecasting/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=en) | XGBoost forecasts sales 15 days ahead for 54 stores and 33 product families in Ecuador. Validation yielded an RMSLE of 0.40 and a WAPE of 16.9%. |
-| [Financial sentiment analysis](./financial-sentiment-analysis/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=en) | FinBERT classifies financial sentences as positive, neutral or negative. It achieved 87.8% accuracy and 86.3% macro F1 on the 968 evaluation sentences used during fine-tuning. |
+| [Turbofan predictive maintenance](./turbofan-predictive-maintenance/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=en) | An LSTM estimates remaining useful life on NASA CMAPSS FD001. On the 100 test engines, it achieved an MAE of 13.87 cycles, an RMSE of 18.09 cycles and an R² of 0.81. |
+| [Sales forecasting](./sales-forecasting/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=en) | XGBoost forecasts sales 15 days ahead for 54 stores and 33 product families in Ecuador. The same 15 days served for early stopping and scoring, so the RMSLE of 0.40 and WAPE of 16.9% are not independent estimates. |
+| [Financial sentiment analysis](./financial-sentiment-analysis/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=en) | The public FinBERT model classifies English financial headlines as positive, neutral or negative. The dashboard compares it with counting words from two lists. |
 | [Telecom customer churn prediction](./customer-churn-prediction/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/?lang=en) | Uses XGBoost to estimate churn risk in the Telco Customer Churn dataset. The project evaluates how the decision threshold affects which customers are selected for a retention offer. |
 | [AWS sales analytics](./aws-sales-analytics/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/?lang=en) | Ranks sales channels by monthly revenue using synthetic orders. Run on Amazon Athena and tested locally with SQLite. |
-| [Semantic search with SQL and pgvector](./semantic-search-sql/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/?lang=en) | Searches 5,000 Spanish-language reviews by meaning and by words in one SQL query. On 20 test queries, precision in the first 5 results was 0.79 for the combined search and 0.37 for word search alone. |
+| [Semantic search with SQL and pgvector](./semantic-search-sql/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/?lang=en) | Searches 5,000 Spanish-language reviews by meaning and by words in one SQL query. One annotator judged relevance for 20 test queries. Precision in the first 5 results was 0.79 for the combined search and 0.37 for word search alone. |
 | [Customer complaints: vectors and SQL on AWS](./olist-complaints-search/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/?lang=en) | Searches 40,950 reviews by meaning and joins them with order delivery data. Of the 300 reviews closest in meaning to “poor service”, 68% belong to late or undelivered orders, compared with 14% of all reviews. Compares Aurora with pgvector and S3 Vectors. |
 
 ## Limitations
 
-- The LSTM still needs an independent evaluation. Its RMSE of 1.17 cycles comes from training trajectories.
-- Sales. The public dashboard shows only the validation results, because the sales data is not published. With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
-- The sentiment dashboard scores text using keyword lists. The FinBERT metrics come from notebook 03.
+- The LSTM evaluation covers only the last observed cycle of each of the 100 FD001 test engines.
+- Sales. Without the CSV, the public dashboard displays the validation scores hard-coded in the app. With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
+- The sentiment dashboard runs the public [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert) model (CC BY-NC-SA 4.0). Its accuracy on Financial PhraseBank is not reported because the model was trained on that data.
 - The churn dashboard needs the IBM spreadsheet, saved model and preprocessing files. The retention savings it displays depend on assumptions about offer cost and success rate.
 - The AWS sales dashboard uses 10 synthetic orders and repeats the Athena query with SQLite.
 - The two search dashboards show saved results. Searching with new phrases requires running those projects locally.
@@ -151,7 +151,7 @@ Proyectos-portafolio/
 
 - Franklin.ram.riv@gmail.com
 - [GitHub](https://github.com/frankliramos/Proyectos-portafolio)
-- [LinkedIn](https://www.linkedin.com/in/franklin-ramos-riveros-62b70083/?locale=en_US)
+- [LinkedIn](https://www.linkedin.com/in/franklin-ramos-riveros-62b70083/)
 
 The repository uses the [MIT license](./LICENSE).
 

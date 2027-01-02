@@ -34,13 +34,13 @@ streamlit run app.py
 
 El panel se abre en `http://localhost:8501`. Lee `dashboard/data_forecast.csv`, que exporta el notebook de modelado. Con el CSV, puedes comparar ventas y pronósticos por tienda y familia, revisar el WAPE y el sesgo y consultar las unidades previstas por día.
 
-El panel público muestra solo los resultados de la validación, porque los datos de ventas no se publican. Con `dashboard/data_forecast.csv`, muestra además las ventas diarias y el error por tienda y categoría.
+Sin el CSV, el panel público muestra los valores de validación fijos del código (RMSLE de 0,40 y WAPE de 16,9 %). Con `dashboard/data_forecast.csv`, muestra además las ventas diarias y el error por tienda y categoría.
 
 ![Panel de pronóstico de ventas](../assets/proyecto2-dashboard.png)
 
 ## Preparar los datos y reproducir la validación
 
-Guarda `train.csv`, `oil.csv`, `stores.csv`, `holidays_events.csv` y `transactions.csv` de la competencia de Kaggle en `data/raw/`. Desde la carpeta del proyecto, ejecuta:
+Guarda `train.csv`, `oil.csv`, `stores.csv`, `holidays_events.csv` y `transactions.csv` de la competencia de Kaggle en `data/raw/`. Para preparar las variables de prueba con `python src/predict.py`, añade también `test.csv` a esa carpeta. Para preparar los datos de entrenamiento, ejecuta este comando desde la carpeta del proyecto.
 
 ```bash
 python src/feature_engineering.py
@@ -50,7 +50,7 @@ El script genera `data/processed/train_features.parquet`. Ejecuta el [notebook 0
 
 ## Limitaciones
 
-La validación abarca un único período de 15 días. El WAPE mide el error absoluto total como proporción de las ventas observadas. El panel muestra predicciones guardadas. Queda por evaluar el efecto sobre el inventario.
+XGBoost usó los mismos 15 días para la parada temprana y para calcular el RMSLE y el WAPE. Estas métricas no constituyen una evaluación independiente. El WAPE mide el error absoluto total como proporción de las ventas observadas. El panel muestra predicciones guardadas. Queda por evaluar el efecto sobre el inventario.
 
 ## Referencias
 

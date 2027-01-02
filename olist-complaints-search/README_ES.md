@@ -48,7 +48,7 @@ En AWS, [`athena_review_facts.sql`](sql/athena_review_facts.sql) hace la misma u
 
 ## Ejecutar en local
 
-Requisitos: Docker, Python 3.11 o superior y [Ollama](https://ollama.com).
+Requisitos: Docker, Python 3.12 (versión recomendada y usada en integración continua, mínimo 3.11) y [Ollama](https://ollama.com). Los comentarios del código y la salida de los comandos están en español.
 
 ```bash
 ollama pull jina/jina-embeddings-v2-base-es
@@ -66,7 +66,7 @@ El comando `load` descarga el archivo de Olist desde Kaggle.
 
 ## Evaluación
 
-El script `evaluate.py` compara el índice HNSW con la búsqueda exacta. Para cada tema mide qué proporción de las 50 reseñas más cercanas contiene palabras clave según una expresión regular en portugués. Los resultados de jina se guardaron en [measurements.json](dashboard/measurements.json).
+El script `evaluate.py` compara el índice HNSW con la búsqueda exacta. Para cada tema mide qué proporción de las 50 reseñas más cercanas coincide con una expresión regular en portugués. Los resultados de jina se guardaron en [measurements.json](dashboard/measurements.json).
 
 | Tema | Consulta en español | Consulta en portugués |
 |---|---:|---:|
@@ -146,7 +146,7 @@ aws rds delete-db-cluster --db-cluster-identifier olist-complaints --skip-final-
 
 ## Panel
 
-[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/)
+[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/?lang=es)
 
 Clona el repositorio completo para incluir `portfolio_ui/`. Ejecuta estos comandos desde la carpeta del proyecto.
 
