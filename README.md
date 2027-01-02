@@ -1,6 +1,10 @@
 # Data science and machine learning portfolio
 
-Franklin Ramos
+**[Visit the portfolio homepage](https://frankliramos.github.io/Proyectos-portafolio/)**
+
+![Franklin Ramos. Data science and machine learning.](./docs/img/header-en.webp)
+
+All seven projects have a dashboard you can open in the browser.
 
 [![CI](https://github.com/frankliramos/Proyectos-portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/frankliramos/Proyectos-portafolio/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
@@ -8,17 +12,67 @@ Franklin Ramos
 
 [Versión en español](./README_ES.md)
 
-## Projects
+## Featured projects
 
-| Project | Dashboard | What the project covers |
+<table>
+<tr>
+<td width="52%"><a href="https://franklin-customer-complaints.streamlit.app/?lang=en"><img src="./docs/img/complaints-en.webp" alt="Complaints dashboard: reviews by rating and delivery"></a></td>
+<td>
+
+### Customer complaints: vectors and SQL on AWS
+
+**Of the 300 reviews closest to “poor service”, 68.3% belong to late or undelivered orders.**
+
+Searches 40,950 Olist reviews by meaning and joins them with the delivery of each order. The reviews are in Portuguese and the queries in Spanish. The same search was measured on Aurora with pgvector and on S3 Vectors.
+
+PostgreSQL, pgvector, Athena, Bedrock, Aurora, S3 Vectors
+
+[Open dashboard](https://franklin-customer-complaints.streamlit.app/?lang=en) · [Code and method](./olist-complaints-search/README.md)
+
+</td>
+</tr>
+<tr>
+<td width="52%"><a href="https://franklin-semantic-search.streamlit.app/?lang=en"><img src="./docs/img/search-en.webp" alt="Search dashboard: merging the word and meaning rankings"></a></td>
+<td>
+
+### Semantic search with SQL and pgvector
+
+**Combining words and meaning raises precision from 0.37 to 0.79.**
+
+A single SQL query ranks 5,000 Spanish-language reviews by words and by meaning, then merges both rankings. Precision is the share of the first five results that answer the query. The relevance judgments for the 20 queries had no second review.
+
+PostgreSQL, pgvector, Python, Ollama
+
+[Open dashboard](https://franklin-semantic-search.streamlit.app/?lang=en) · [Code and method](./semantic-search-sql/README.md)
+
+</td>
+</tr>
+<tr>
+<td width="52%"><a href="https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=en"><img src="./docs/img/turbofan-en.webp" alt="Engines dashboard: cycles left for the most urgent engines"></a></td>
+<td>
+
+### Turbofan predictive maintenance
+
+**Remaining life estimates are off by 13.87 cycles on average across 100 engines.**
+
+An LSTM network reads each engine’s sensors and estimates how many cycles it has left. It uses the NASA CMAPSS FD001 data. The evaluation covers the last observed cycle of each test engine, with an RMSE of 18.09 cycles and an R² of 0.81.
+
+PyTorch, LSTM, scikit-learn, Docker
+
+[Open dashboard](https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=en) · [Code and method](./turbofan-predictive-maintenance/README.md)
+
+</td>
+</tr>
+</table>
+
+## Other projects
+
+| Project | What it shows | Dashboard |
 |---|---|---|
-| [Turbofan predictive maintenance](./turbofan-predictive-maintenance/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=en) | An LSTM estimates remaining useful life on NASA CMAPSS FD001. On the 100 test engines, it achieved an MAE of 13.87 cycles, an RMSE of 18.09 cycles and an R² of 0.81. |
-| [Sales forecasting](./sales-forecasting/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=en) | XGBoost forecasts sales 15 days ahead for 54 stores and 33 product families in Ecuador. The same 15 days served for early stopping and scoring, so the RMSLE of 0.40 and WAPE of 16.9% are not independent estimates. |
-| [Financial sentiment analysis](./financial-sentiment-analysis/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=en) | The public FinBERT model classifies English financial headlines as positive, neutral or negative. The dashboard compares it with counting words from two lists. |
-| [Telecom customer churn prediction](./customer-churn-prediction/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/?lang=en) | Uses XGBoost to estimate churn risk in the Telco Customer Churn dataset. The project evaluates how the decision threshold affects which customers are selected for a retention offer. |
-| [AWS sales analytics](./aws-sales-analytics/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/?lang=en) | Ranks sales channels by monthly revenue using synthetic orders. Run on Amazon Athena and tested locally with SQLite. |
-| [Semantic search with SQL and pgvector](./semantic-search-sql/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/?lang=en) | Searches 5,000 Spanish-language reviews by meaning and by words in one SQL query. One annotator judged relevance for 20 test queries. Precision in the first 5 results was 0.79 for the combined search and 0.37 for word search alone. |
-| [Customer complaints: vectors and SQL on AWS](./olist-complaints-search/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/?lang=en) | Searches 40,950 reviews by meaning and joins them with order delivery data. Of the 300 reviews closest in meaning to “poor service”, 68% belong to late or undelivered orders, compared with 14% of all reviews. Compares Aurora with pgvector and S3 Vectors. |
+| [Sales forecasting](./sales-forecasting/README.md) | The forecast error amounts to 16.9% of sales. XGBoost forecasts 15 days of sales for 54 stores and 33 product families in Ecuador. Those same days were used for early stopping, so the score is not an independent estimate. | [Open](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=en) |
+| [Telecom customer churn prediction](./customer-churn-prediction/README.md) | In the high-risk group, 78.4% of customers left. XGBoost scores the risk of 1,409 test customers of a telecom company. In the low-risk group, 10.3% left. | [Open](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/?lang=en) |
+| [AWS sales analytics](./aws-sales-analytics/README.md) | One SQL query ranks the sales channels by monthly revenue. Example with 10 synthetic orders. The query ran on Amazon Athena and is tested locally with SQLite. | [Open](https://franklin-aws-sales.streamlit.app/?lang=en) |
+| [Financial sentiment analysis](./financial-sentiment-analysis/README.md) | FinBERT versus counting words in financial headlines. Type a headline in English and compare both methods. The 10 examples are made up and too few to measure accuracy. | [Open](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=en) |
 
 ## Limitations
 
@@ -29,7 +83,8 @@ Franklin Ramos
 - The AWS sales dashboard uses 10 synthetic orders and repeats the Athena query with SQLite.
 - The two search dashboards show saved results. Searching with new phrases requires running those projects locally.
 
-## Run a dashboard locally
+<details>
+<summary><strong>Run a dashboard locally</strong></summary>
 
 Clone the repository, then run one of these `cd` commands from the directory that contains the clone.
 
@@ -56,7 +111,10 @@ Open `http://localhost:8501`.
 
 See the [dashboard access guide](./DASHBOARD_ACCESS.md) for setup and troubleshooting.
 
-## Repository layout
+</details>
+
+<details>
+<summary><strong>Repository layout</strong></summary>
 
 Each project's README covers its own data, code and results.
 
@@ -144,8 +202,11 @@ Proyectos-portafolio/
 │   └── tests/
 │
 ├── assets/
+├── docs/
 └── tests/
 ```
+
+</details>
 
 ## Contact and license
 

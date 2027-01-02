@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" data-room="sentiment">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franklin Ramos · Portafolio de datos</title>
+<meta name="description" content="Ciencia de datos, aprendizaje automático y SQL. Siete proyectos con panel interactivo.">
+<meta name="theme-color" content="#1d232e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e3646'/%3E%3Cpath d='M8 7h7v8H8zM17 7h7v8h-7zM8 17h7v8H8z' fill='%23f0cc64'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* Antes de pintar: el idioma de la dirección, el último elegido o el del navegador */
+  (() => {
+    let saved; try { saved = localStorage.getItem("lang"); } catch {}
+    const asked = new URLSearchParams(location.search).get("lang") || saved || navigator.language;
+    document.documentElement.lang = asked.startsWith("es") ? "es" : "en";
+  })();
+</script>
+<script src="data.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+  <div class="wall" aria-hidden="true"><div class="sun"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <a class="skip" href="#top"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+  <header class="glass">
+    <a class="brand" href="#top">Franklin Ramos</a>
+    <nav aria-label="Principal"><a href="#projects"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a><a href="#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a></nav>
+    <div class="seg langs" role="group" aria-label="Idioma"><button type="button" data-lang="es" aria-label="Español">ES</button><button type="button" data-lang="en" aria-label="English">EN</button></div>
+  </header>
+  <div class="page">
+  <main id="top" tabindex="-1">
+    <section class="hero" id="intro" data-room="sentiment">
+      <div>
+        <h1>Franklin Ramos</h1>
+        <p class="role" lang="es">Ciencia de datos y aprendizaje automático</p><p class="role" lang="en">Data science and machine learning</p>
+        <p class="lead" lang="es">Construyo modelos, búsquedas y paneles que ayudan a decidir: qué motor revisar primero, qué quejas coinciden con un fallo de entrega o a qué clientes ofrecer una retención.</p><p class="lead" lang="en">I build models, search tools and dashboards that help people decide which engine to inspect first, which complaints match a failed delivery, or which customers to make a retention offer.</p>
+        <p class="links"><a class="btn" href="mailto:Franklin.ram.riv@gmail.com">Franklin.ram.riv@gmail.com</a> <a class="more" href="https://www.linkedin.com/in/franklin-ramos-riveros-62b70083/">LinkedIn</a> <a class="more" href="https://github.com/frankliramos/Proyectos-portafolio">GitHub</a></p>
+      </div>
+      <div class="glass stage" id="preview">
+        <div class="seg" role="group"></div>
+        <div class="panes"><div class="peek" data-room="complaints"><div class="shot"><img src="img/complaints-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de quejas: reseñas por nota y entrega"><img src="img/complaints-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Complaints dashboard: reviews by rating and delivery"></div><p><strong><span lang="es">68,3&nbsp;%</span><span lang="en">68.3%</span></strong><span lang="es">de las 300 reseñas más cercanas a «mala atención» son de pedidos tarde o sin entrega.</span><span lang="en">of the 300 reviews closest to “poor service” belong to late or undelivered orders.</span></p><a class="more" lang="es" href="#complaints">Ver el caso</a><a class="more" lang="en" href="#complaints">Read the case</a></div><div class="peek" data-room="search"><div class="shot"><img src="img/search-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de búsqueda: unión de los rankings por palabras y por significado"><img src="img/search-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Search dashboard: merging the word and meaning rankings"></div><p><strong><span lang="es">0,79</span><span lang="en">0.79</span></strong><span lang="es">de precisión en los cinco primeros resultados. Solo con palabras es 0,37.</span><span lang="en">precision in the first five results. With words alone it is 0.37.</span></p><a class="more" lang="es" href="#search">Ver el caso</a><a class="more" lang="en" href="#search">Read the case</a></div><div class="peek" data-room="turbofan"><div class="shot"><img src="img/turbofan-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de motores: ciclos restantes de los motores más urgentes"><img src="img/turbofan-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Engines dashboard: cycles left for the most urgent engines"></div><p><strong><span lang="es">13,87</span><span lang="en">13.87</span></strong><span lang="es">ciclos de error medio en 100 motores que el modelo no había visto.</span><span lang="en">cycles of average error on 100 engines the model had not seen.</span></p><a class="more" lang="es" href="#turbofan">Ver el caso</a><a class="more" lang="en" href="#turbofan">Read the case</a></div></div>
+      </div>
+    </section>
+    <section id="projects">
+      <h2 lang="es">Proyectos destacados</h2><h2 lang="en">Featured projects</h2>
+      <article class="case" id="complaints" data-room="complaints">
+        <h3 lang="es">Reseñas de clientes cruzadas con sus entregas</h3><h3 lang="en">Customer reviews joined with their deliveries</h3>
+        <div class="story">
+          <dl><div><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Una reseña dice que algo salió mal, pero no si el pedido llegó tarde. Las 40.950 reseñas de Olist están en portugués y la entrega está en otras tablas.</span><span lang="en">A review says something went wrong, but not whether the order arrived late. The 40,950 Olist reviews are in Portuguese, and the delivery data sits in other tables.</span></dd></div><div><dt><span lang="es">Decisión</span><span lang="en">Decision</span></dt><dd><span lang="es">Agrupar las reseñas por significado y unirlas con cada pedido en SQL. Medí la misma búsqueda en Aurora con pgvector y en S3 Vectors. Aurora encaja mejor aquí porque el análisis necesita cruces y agregaciones.</span><span lang="en">Group the reviews by meaning and join them with each order in SQL. I measured the same search on Aurora with pgvector and on S3 Vectors. Aurora fits better here because the analysis needs joins and aggregations.</span></dd></div><div><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">De las 300 reseñas más cercanas a «mala atención», el <strong>68,3&nbsp;%</strong> son de pedidos tarde o sin entrega. En todas las reseñas es el 13,8&nbsp;%.</span><span lang="en">Of the 300 reviews closest to “poor service”, <strong>68.3%</strong> belong to late or undelivered orders. Across all reviews it is 13.8%.</span></dd></div></dl>
+          <p class="note">PostgreSQL, pgvector, Athena, Bedrock, Aurora, S3 Vectors</p>
+          <p class="links"><a class="btn" lang="es" href="https://franklin-customer-complaints.streamlit.app/?lang=es">Abrir el panel</a><a class="btn" lang="en" href="https://franklin-customer-complaints.streamlit.app/?lang=en">Open dashboard</a><a class="more" lang="es" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/olist-complaints-search/README_ES.md">Código y método</a><a class="more" lang="en" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/olist-complaints-search/README.md">Code and method</a></p>
+        </div>
+        <div class="glass stage">
+          <div class="seg view" role="group"></div>
+          <div class="panes">
+          <div class="viz" id="viz-complaints">
+          <div class="seg" role="group"></div>
+          <p class="figure"><span class="sr-only" role="status"></span><span class="huge" aria-hidden="true"></span><span lang="es">tarde o sin entrega. En todas las reseñas, el 13,8&nbsp;%.</span><span lang="en">late or undelivered. Across all reviews, 13.8%.</span></p>
+          <div class="dots" aria-hidden="true"></div>
+          <p class="note"><span lang="es">Cada punto es una de las 300 reseñas más cercanas al tema elegido. La relación con la entrega no demuestra la causa.</span><span lang="en">Each dot is one of the 300 reviews closest to the chosen topic. The link with delivery does not prove a cause.</span></p>
+          </div>
+          <div class="shot"><img src="img/complaints-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de quejas: reseñas por nota y entrega"><img src="img/complaints-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Complaints dashboard: reviews by rating and delivery"></div>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="search" data-room="search">
+        <h3 lang="es">Búsqueda por palabras y por significado</h3><h3 lang="en">Search by words and by meaning</h3>
+        <div class="story">
+          <dl><div><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">La búsqueda por palabras exige que aparezcan todos los términos. En 5 de las 20 consultas de prueba no devolvió ningún resultado.</span><span lang="en">Word search requires every term to appear. In 5 of the 20 test queries it returned no results.</span></dd></div><div><dt><span lang="es">Decisión</span><span lang="en">Decision</span></dt><dd><span lang="es">Guardar texto y vectores en el mismo PostgreSQL y unir los dos rankings en una sola consulta SQL, con filtro por estrellas.</span><span lang="en">Store text and vectors in the same PostgreSQL database and merge both rankings in a single SQL query, with a star rating filter.</span></dd></div><div><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">La precisión en los cinco primeros resultados pasa de 0,37 a <strong>0,79</strong>. Solo con significado es 0,73. Se evaluaron 20 consultas sobre 5.000 reseñas. Las marcas de relevancia no tuvieron una segunda revisión.</span><span lang="en">Precision in the first five results goes from 0.37 to <strong>0.79</strong>. With meaning alone it is 0.73. The evaluation covered 20 queries across 5,000 reviews. The relevance judgments had no second review.</span></dd></div></dl>
+          <p class="note">PostgreSQL, pgvector, Python, Ollama</p>
+          <p class="links"><a class="btn" lang="es" href="https://franklin-semantic-search.streamlit.app/?lang=es">Abrir el panel</a><a class="btn" lang="en" href="https://franklin-semantic-search.streamlit.app/?lang=en">Open dashboard</a><a class="more" lang="es" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/semantic-search-sql/README_ES.md">Código y método</a><a class="more" lang="en" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/semantic-search-sql/README.md">Code and method</a></p>
+        </div>
+        <div class="glass stage">
+          <div class="seg view" role="group"></div>
+          <div class="panes">
+          <div class="viz" id="viz-search">
+          <div class="seg" role="group"></div>
+          <p class="figure"><span class="sr-only" role="status"></span><span class="huge" aria-hidden="true"></span><span lang="es">es la parte de los cinco primeros resultados que responde a la consulta, de media.</span><span lang="en">is the average share of the first five results that answer the query.</span></p>
+          <ol class="queries"></ol>
+          <p class="note"><span lang="es">Cada punto representa uno de los cinco primeros resultados. Los puntos iluminados indican qué resultados responden a la consulta. Las consultas están en español.</span><span lang="en">Each dot represents one of the first five results. Lit dots show which results answer the query. The queries are in Spanish.</span></p>
+          </div>
+          <div class="shot"><img src="img/search-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de búsqueda: unión de los rankings por palabras y por significado"><img src="img/search-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Search dashboard: merging the word and meaning rankings"></div>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="turbofan" data-room="turbofan">
+        <h3 lang="es">Vida útil restante de motores de avión</h3><h3 lang="en">Remaining life of aircraft engines</h3>
+        <div class="story">
+          <dl><div><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Estimar cuántos ciclos le quedan a cada motor para saber cuál revisar primero. Los datos son simulaciones de NASA CMAPSS, con 21 sensores por ciclo.</span><span lang="en">Estimate how many cycles each engine has left, to know which one to inspect first. The data are NASA CMAPSS simulations with 21 sensors per cycle.</span></dd></div><div><dt><span lang="es">Decisión</span><span lang="en">Decision</span></dt><dd><span lang="es">Entrenar una LSTM con ventanas de 30 ciclos y limitar a 125 ciclos la vida útil restante durante el entrenamiento.</span><span lang="en">Train an LSTM on 30-cycle windows and cap the remaining useful life at 125 cycles during training.</span></dd></div><div><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">En el último ciclo observado de cada uno de los 100 motores de prueba de FD001, la LSTM obtuvo un error absoluto medio (MAE) de <strong>13,87 ciclos</strong>, un RMSE de 18,09 ciclos y un R² de 0,81.</span><span lang="en">At the last observed cycle of each of the 100 FD001 test engines, the LSTM achieved a mean absolute error (MAE) of <strong>13.87 cycles</strong>, an RMSE of 18.09 cycles and an R² of 0.81.</span></dd></div></dl>
+          <p class="note">PyTorch, LSTM, scikit-learn, Docker</p>
+          <p class="links"><a class="btn" lang="es" href="https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=es">Abrir el panel</a><a class="btn" lang="en" href="https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=en">Open dashboard</a><a class="more" lang="es" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/turbofan-predictive-maintenance/README_ES.md">Código y método</a><a class="more" lang="en" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/turbofan-predictive-maintenance/README.md">Code and method</a></p>
+        </div>
+        <div class="glass stage">
+          <div class="seg view" role="group"></div>
+          <div class="panes">
+          <div class="viz" id="viz-turbofan">
+          <p class="figure"><output class="huge"></output><span class="detail" role="status"></span></p>
+          <svg viewBox="0 0 640 430" aria-hidden="true"></svg>
+          <label class="pick"><span lang="es">Elegir motor</span><span lang="en">Choose engine</span><input type="range" min="1" max="100" value="34"></label>
+          <p class="note"><span lang="es">Cada punto es un motor. Cuanto más cerca de la línea, más exacta es la estimación.</span><span lang="en">Each dot is an engine. The closer to the line, the more accurate the estimate.</span></p>
+          </div>
+          <div class="shot"><img src="img/turbofan-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de motores: ciclos restantes de los motores más urgentes"><img src="img/turbofan-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Engines dashboard: cycles left for the most urgent engines"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="more" data-room="sentiment">
+      <h2 lang="es">Otros proyectos</h2><h2 lang="en">Other projects</h2>
+      <div class="grid">
+        <article class="glass small" id="forecast" data-room="forecast">
+          <div class="shot"><img src="img/forecast-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de pronóstico: error de validación"><img src="img/forecast-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Forecast dashboard: validation error"></div>
+          <div>
+          <h3 lang="es">El error del pronóstico equivale al 16,9&nbsp;% de las ventas</h3><h3 lang="en">The forecast error amounts to 16.9% of sales</h3>
+          <p lang="es">XGBoost pronostica 15 días de ventas para 54 tiendas y 33 familias de productos en Ecuador. Esos mismos días sirvieron para la parada temprana, así que la medida no es independiente.</p><p lang="en">XGBoost forecasts 15 days of sales for 54 stores and 33 product families in Ecuador. Those same days were used for early stopping, so the score is not an independent estimate.</p>
+          <p class="links"><a class="btn" lang="es" href="https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=es">Abrir el panel</a><a class="btn" lang="en" href="https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=en">Open dashboard</a><a class="more" lang="es" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/sales-forecasting/README_ES.md">Código y método</a><a class="more" lang="en" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/sales-forecasting/README.md">Code and method</a></p>
+          </div>
+        </article>
+        <article class="glass small" id="churn" data-room="churn">
+          <div class="shot"><img src="img/churn-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de abandono: clientes perdidos por grupo de riesgo"><img src="img/churn-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Churn dashboard: customers lost by risk group"></div>
+          <div>
+          <h3 lang="es">En el grupo de riesgo alto abandonó el 78,4&nbsp;% de los clientes</h3><h3 lang="en">In the high-risk group, 78.4% of customers left</h3>
+          <p lang="es">XGBoost estima el riesgo de 1.409 clientes de prueba de una empresa de telecomunicaciones. En el grupo de riesgo bajo abandonó el 10,3&nbsp;%.</p><p lang="en">XGBoost scores the risk of 1,409 test customers of a telecom company. In the low-risk group, 10.3% left.</p>
+          <p class="links"><a class="btn" lang="es" href="https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/?lang=es">Abrir el panel</a><a class="btn" lang="en" href="https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/?lang=en">Open dashboard</a><a class="more" lang="es" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/customer-churn-prediction/README_ES.md">Código y método</a><a class="more" lang="en" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/customer-churn-prediction/README.md">Code and method</a></p>
+          </div>
+        </article>
+        <article class="glass small" id="orders" data-room="orders">
+          <div class="shot"><img src="img/orders-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de pedidos: importe por canal y estado"><img src="img/orders-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Orders dashboard: amount by channel and status"></div>
+          <div>
+          <h3 lang="es">Una consulta SQL ordena los canales por ingresos de cada mes</h3><h3 lang="en">One SQL query ranks the sales channels by monthly revenue</h3>
+          <p lang="es">Ejemplo con 10 pedidos sintéticos. La consulta se ejecutó en Amazon Athena y se prueba en local con SQLite.</p><p lang="en">Example with 10 synthetic orders. The query ran on Amazon Athena and is tested locally with SQLite.</p>
+          <p class="links"><a class="btn" lang="es" href="https://franklin-aws-sales.streamlit.app/?lang=es">Abrir el panel</a><a class="btn" lang="en" href="https://franklin-aws-sales.streamlit.app/?lang=en">Open dashboard</a><a class="more" lang="es" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/aws-sales-analytics/README_ES.md">Código y método</a><a class="more" lang="en" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/aws-sales-analytics/README.md">Code and method</a></p>
+          </div>
+        </article>
+        <article class="glass small" id="sentiment" data-room="sentiment">
+          <div class="shot"><img src="img/sentiment-es.webp" width="1200" height="708" loading="lazy" decoding="async" lang="es" alt="Panel de sentimiento: un titular analizado con dos métodos"><img src="img/sentiment-en.webp" width="1200" height="708" loading="lazy" decoding="async" lang="en" alt="Sentiment dashboard: one headline scored with two methods"></div>
+          <div>
+          <h3 lang="es">FinBERT frente a contar palabras en titulares financieros</h3><h3 lang="en">FinBERT versus counting words in financial headlines</h3>
+          <p lang="es">Escribe un titular en inglés y compara los dos métodos. Los 10 ejemplos son inventados y muy pocos para medir la exactitud.</p><p lang="en">Type a headline in English and compare both methods. The 10 examples are made up and too few to measure accuracy.</p>
+          <p class="links"><a class="btn" lang="es" href="https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=es">Abrir el panel</a><a class="btn" lang="en" href="https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=en">Open dashboard</a><a class="more" lang="es" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/financial-sentiment-analysis/README_ES.md">Código y método</a><a class="more" lang="en" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/financial-sentiment-analysis/README.md">Code and method</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="about" data-room="sentiment">
+      <h2 lang="es">Sobre mí</h2><h2 lang="en">About me</h2>
+      <div class="about">
+        <div class="story">
+          <p lang="es">Este portafolio reúne siete proyectos, cada uno con su código, su panel y una explicación del método. Todo está documentado en español y en inglés.</p><p lang="en">This portfolio brings together seven projects, each with its code, its dashboard and an explanation of the method. Everything is documented in Spanish and English.</p>
+          <p lang="es">Junto a cada resultado explico cómo se midió y hasta dónde llega.</p><p lang="en">Next to each result I explain how it was measured and how far it goes.</p>
+          <p class="links"><a class="more" lang="es" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/README_ES.md#limitaciones">Límites de los resultados</a><a class="more" lang="en" href="https://github.com/frankliramos/Proyectos-portafolio/blob/main/README.md#limitations">Limits of the results</a></p>
+        </div>
+        <dl class="glass facts">
+          <div><dt><span lang="es">Modelos</span><span lang="en">Models</span></dt><dd><span lang="es">XGBoost, LSTM con PyTorch, scikit-learn y FinBERT</span><span lang="en">XGBoost, LSTM with PyTorch, scikit-learn and FinBERT</span></dd></div>
+          <div><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd><span lang="es">SQL, PostgreSQL con pgvector, SQLite y pandas</span><span lang="en">SQL, PostgreSQL with pgvector, SQLite and pandas</span></dd></div>
+          <div><dt><span lang="es">Nube</span><span lang="en">Cloud</span></dt><dd><span lang="es">Amazon S3, Athena, Bedrock, Aurora y S3 Vectors</span><span lang="en">Amazon S3, Athena, Bedrock, Aurora and S3 Vectors</span></dd></div>
+          <div><dt><span lang="es">Entrega</span><span lang="en">Delivery</span></dt><dd><span lang="es">Paneles con Streamlit, Docker, pruebas con pytest y GitHub Actions</span><span lang="en">Streamlit dashboards, Docker, pytest tests and GitHub Actions</span></dd></div>
+          <!-- Para añadir un dato (experiencia, estudios, ciudad), copia esta línea fuera del comentario y complétala:
+          <div><dt><span lang="es">Estudios</span><span lang="en">Education</span></dt><dd><span lang="es">…</span><span lang="en">…</span></dd></div>
+          -->
+        </dl>
+      </div>
+    </section>
+    <section id="contact" data-room="sentiment">
+      <div class="glass reach">
+        <h2 lang="es">Contacto</h2><h2 lang="en">Contact</h2>
+        <p lang="es">Si tu empresa necesita este tipo de trabajo, escríbeme.</p><p lang="en">If your company needs this kind of work, write to me.</p>
+        <p class="links"><a class="btn" href="mailto:Franklin.ram.riv@gmail.com">Franklin.ram.riv@gmail.com</a> <a class="more" href="https://www.linkedin.com/in/franklin-ramos-riveros-62b70083/">LinkedIn</a> <a class="more" href="https://github.com/frankliramos/Proyectos-portafolio">GitHub</a></p>
+      </div>
+    </section>
+  </main>
+  <aside><nav class="index" aria-label="Índice"><a href="#intro"><span lang="es">Presentación</span><span lang="en">Introduction</span></a><a href="#complaints"><span lang="es">Quejas</span><span lang="en">Complaints</span></a><a href="#search"><span lang="es">Búsqueda</span><span lang="en">Search</span></a><a href="#turbofan"><span lang="es">Motores</span><span lang="en">Engines</span></a><a href="#more"><span lang="es">Otros proyectos</span><span lang="en">Other projects</span></a><a href="#about"><span lang="es">Sobre mí</span><span lang="en">About me</span></a><a href="#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a><i aria-hidden="true"></i></nav></aside>
+  </div>
+</body>
+</html>

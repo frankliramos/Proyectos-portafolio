@@ -1,6 +1,10 @@
 # Portafolio de ciencia de datos y aprendizaje automático
 
-Franklin Ramos
+**[Visitar la portada del portafolio](https://frankliramos.github.io/Proyectos-portafolio/)**
+
+![Franklin Ramos. Ciencia de datos y aprendizaje automático.](./docs/img/header-es.webp)
+
+Los siete proyectos tienen un panel que se puede abrir en el navegador.
 
 [![CI](https://github.com/frankliramos/Proyectos-portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/frankliramos/Proyectos-portafolio/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
@@ -8,17 +12,67 @@ Franklin Ramos
 
 [English version](./README.md)
 
-## Proyectos
+## Proyectos destacados
 
-| Proyecto | Panel | Qué hace |
+<table>
+<tr>
+<td width="52%"><a href="https://franklin-customer-complaints.streamlit.app/?lang=es"><img src="./docs/img/complaints-es.webp" alt="Panel de quejas: reseñas por nota y entrega"></a></td>
+<td>
+
+### Quejas: vectores y SQL en AWS
+
+**De las 300 reseñas más cercanas a «mala atención», el 68,3 % son de pedidos tarde o sin entrega.**
+
+Busca por significado en 40.950 reseñas de Olist y las cruza con la entrega de cada pedido. Las reseñas están en portugués y se consultan en español. La misma búsqueda se midió en Aurora con pgvector y en S3 Vectors.
+
+PostgreSQL, pgvector, Athena, Bedrock, Aurora, S3 Vectors
+
+[Abrir el panel](https://franklin-customer-complaints.streamlit.app/?lang=es) · [Código y método](./olist-complaints-search/README_ES.md)
+
+</td>
+</tr>
+<tr>
+<td width="52%"><a href="https://franklin-semantic-search.streamlit.app/?lang=es"><img src="./docs/img/search-es.webp" alt="Panel de búsqueda: unión de los rankings por palabras y por significado"></a></td>
+<td>
+
+### Búsqueda semántica con SQL y pgvector
+
+**Combinar palabras y significado sube la precisión de 0,37 a 0,79.**
+
+Una sola consulta SQL ordena 5.000 reseñas en español por palabras y por significado, y une los dos resultados. La precisión mide cuántos de los cinco primeros responden a la consulta. Las marcas de relevancia de las 20 consultas no tuvieron una segunda revisión.
+
+PostgreSQL, pgvector, Python, Ollama
+
+[Abrir el panel](https://franklin-semantic-search.streamlit.app/?lang=es) · [Código y método](./semantic-search-sql/README_ES.md)
+
+</td>
+</tr>
+<tr>
+<td width="52%"><a href="https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=es"><img src="./docs/img/turbofan-es.webp" alt="Panel de motores: ciclos restantes de los motores más urgentes"></a></td>
+<td>
+
+### Mantenimiento predictivo de turbofanes
+
+**La estimación de vida útil se desvía 13,87 ciclos de media en 100 motores.**
+
+Una red LSTM lee los sensores de cada motor y estima cuántos ciclos le quedan. Usa los datos FD001 de NASA CMAPSS. La evaluación cubre el último ciclo observado de cada motor de prueba, con RMSE de 18,09 ciclos y R² de 0,81.
+
+PyTorch, LSTM, scikit-learn, Docker
+
+[Abrir el panel](https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=es) · [Código y método](./turbofan-predictive-maintenance/README_ES.md)
+
+</td>
+</tr>
+</table>
+
+## Otros proyectos
+
+| Proyecto | Qué muestra | Panel |
 |---|---|---|
-| [Mantenimiento predictivo de turbofanes](./turbofan-predictive-maintenance/README_ES.md) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=es) | La LSTM estima la vida útil restante en NASA CMAPSS FD001. En los 100 motores de prueba obtuvo MAE de 13,87 ciclos, RMSE de 18,09 ciclos y R² de 0,81. |
-| [Pronóstico de ventas](./sales-forecasting/README_ES.md) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=es) | XGBoost pronostica ventas a 15 días para 54 tiendas y 33 familias de productos en Ecuador. Los mismos 15 días sirvieron para la parada temprana y para calcular el RMSLE de 0,40 y el WAPE de 16,9 %. Estas métricas no son independientes. |
-| [Análisis de sentimiento financiero](./financial-sentiment-analysis/README_ES.md) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=es) | El modelo público FinBERT clasifica titulares financieros en inglés como positivos, neutros o negativos. El panel lo compara con contar palabras de dos listas. |
-| [Predicción de abandono en telecomunicaciones](./customer-churn-prediction/README_ES.md) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/?lang=es) | Usa XGBoost para estimar el riesgo de abandono en el conjunto Telco Customer Churn. El proyecto evalúa cómo el umbral de decisión afecta a qué clientes se les ofrecería una acción de retención. |
-| [Análisis de ventas con AWS y SQL](./aws-sales-analytics/README_ES.md) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/?lang=es) | Clasifica los canales por ingresos mensuales con pedidos sintéticos. La consulta se ejecutó en Amazon Athena y se prueba en local con SQLite. |
-| [Búsqueda semántica con SQL y pgvector](./semantic-search-sql/README_ES.md) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/?lang=es) | Busca en 5.000 reseñas en español por significado y por palabras con una sola consulta SQL. Un solo anotador evaluó la relevancia de los resultados de 20 consultas. La precisión en los 5 primeros resultados fue 0,79 con la búsqueda combinada y 0,37 solo con palabras. |
-| [Reclamos de clientes: vectores y SQL en AWS](./olist-complaints-search/README_ES.md) | [![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/?lang=es) | Busca 40.950 reseñas por significado y las cruza con la entrega de cada pedido. De las 300 reseñas más cercanas por significado a «mala atención», el 68 % corresponde a pedidos atrasados o sin entrega, frente al 14 % del total de reseñas. Compara Aurora con pgvector y S3 Vectors. |
+| [Pronóstico de ventas](./sales-forecasting/README_ES.md) | El error del pronóstico equivale al 16,9 % de las ventas. XGBoost pronostica 15 días de ventas para 54 tiendas y 33 familias de productos en Ecuador. Esos mismos días sirvieron para la parada temprana, así que la medida no es independiente. | [Abrir](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=es) |
+| [Predicción de abandono en telecomunicaciones](./customer-churn-prediction/README_ES.md) | En el grupo de riesgo alto abandonó el 78,4 % de los clientes. XGBoost estima el riesgo de 1.409 clientes de prueba de una empresa de telecomunicaciones. En el grupo de riesgo bajo abandonó el 10,3 %. | [Abrir](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/?lang=es) |
+| [Análisis de ventas con AWS y SQL](./aws-sales-analytics/README_ES.md) | Una consulta SQL ordena los canales por ingresos de cada mes. Ejemplo con 10 pedidos sintéticos. La consulta se ejecutó en Amazon Athena y se prueba en local con SQLite. | [Abrir](https://franklin-aws-sales.streamlit.app/?lang=es) |
+| [Análisis de sentimiento financiero](./financial-sentiment-analysis/README_ES.md) | FinBERT frente a contar palabras en titulares financieros. Escribe un titular en inglés y compara los dos métodos. Los 10 ejemplos son inventados y muy pocos para medir la exactitud. | [Abrir](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=es) |
 
 ## Limitaciones
 
@@ -29,7 +83,8 @@ Franklin Ramos
 - El panel de ventas en AWS usa 10 pedidos sintéticos y repite con SQLite la consulta de Athena.
 - Los dos paneles de búsqueda muestran resultados guardados. Para buscar con frases nuevas hay que ejecutar esos proyectos en local.
 
-## Ejecutar un panel en local
+<details>
+<summary><strong>Ejecutar un panel en local</strong></summary>
 
 Clona el repositorio y ejecuta uno de estos comandos `cd` desde el directorio que contiene la copia.
 
@@ -56,7 +111,10 @@ Abre `http://localhost:8501`.
 
 La [guía de acceso a los paneles](./DASHBOARD_ACCESS_ES.md) incluye pasos de instalación y solución de problemas.
 
-## Estructura del repositorio
+</details>
+
+<details>
+<summary><strong>Estructura del repositorio</strong></summary>
 
 El README de cada proyecto describe sus datos, código y resultados.
 
@@ -144,8 +202,11 @@ Proyectos-portafolio/
 │   └── tests/
 │
 ├── assets/
+├── docs/
 └── tests/
 ```
+
+</details>
 
 ## Contacto y licencia
 
