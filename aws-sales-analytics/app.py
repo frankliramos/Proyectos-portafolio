@@ -68,10 +68,10 @@ totals = completed.groupby("channel_name")["amount_clp"].sum()
 leaders = totals[totals == totals.max()].index
 
 columns = st.columns(4)
-columns[0].metric(t("Ingresos completados", "Completed revenue"), f"{completed['amount_clp'].sum():,.0f} CLP")
+columns[0].metric(t("Ingresos completados", "Completed revenue") + " (CLP)", f"{completed['amount_clp'].sum():,.0f}")
 columns[1].metric(t("Pedidos completados", "Completed orders"), f"{len(completed)} / {len(orders)}")
-columns[2].metric(t("Importe cancelado", "Canceled amount"),
-                  f"{orders['amount_clp'].sum() - completed['amount_clp'].sum():,.0f} CLP")
+columns[2].metric(t("Importe cancelado", "Canceled amount") + " (CLP)",
+                  f"{orders['amount_clp'].sum() - completed['amount_clp'].sum():,.0f}")
 columns[3].metric(t("Canal con más ingresos", "Top channel"), " = ".join(channel(name) for name in leaders))
 
 names = [name for name in COLORS if name in set(orders["channel_name"])]

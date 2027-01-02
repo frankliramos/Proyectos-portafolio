@@ -53,6 +53,10 @@ La medición tiene límites: son pocas consultas, las marcas no tienen una segun
 
 ## Panel
 
+[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/)
+
+Para ejecutarlo en local:
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py

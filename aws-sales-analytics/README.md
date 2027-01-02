@@ -74,6 +74,10 @@ From this folder, `python3 -m unittest -v` runs the analysis query on the same C
 
 ## Dashboard
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/?lang=en)
+
+To run it locally:
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py

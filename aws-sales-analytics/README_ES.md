@@ -75,6 +75,10 @@ Desde esta carpeta, `python3 -m unittest -v` ejecuta la consulta de análisis co
 
 ## Panel
 
+[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/)
+
+Para ejecutarlo en local:
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py

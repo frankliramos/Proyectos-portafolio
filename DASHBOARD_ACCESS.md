@@ -10,9 +10,9 @@
 | Sales forecasting | [Open in Streamlit](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/) |
 | Financial sentiment analysis | [Open in Streamlit](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/) |
 | Telecom customer churn prediction | [Open in Streamlit](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/) |
-| Sales analytics with AWS and SQL | Run locally · [Screenshot](./assets/proyecto5-dashboard.png) |
-| Semantic search with SQL and pgvector | Run locally · [Screenshot](./assets/proyecto6-dashboard.png) |
-| Customer complaints: vectors and SQL on AWS | Run locally · [Screenshot](./assets/proyecto7-dashboard.png) |
+| Sales analytics with AWS and SQL | [Open in Streamlit](https://franklin-aws-sales.streamlit.app/) |
+| Semantic search with SQL and pgvector | [Open in Streamlit](https://franklin-semantic-search.streamlit.app/) |
+| Customer complaints: vectors and SQL on AWS | [Open in Streamlit](https://franklin-customer-complaints.streamlit.app/) |
 
 ### Local setup
 
@@ -68,9 +68,9 @@ The last three dashboards are available in English and Spanish from the sidebar.
 | Pronóstico de ventas | [Abrir en Streamlit](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/) |
 | Análisis de sentimiento financiero | [Abrir en Streamlit](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/) |
 | Predicción de abandono en telecomunicaciones | [Abrir en Streamlit](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/) |
-| Análisis de ventas con AWS y SQL | Ejecutar en local · [Captura](./assets/proyecto5-dashboard.png) |
-| Búsqueda semántica con SQL y pgvector | Ejecutar en local · [Captura](./assets/proyecto6-dashboard.png) |
-| Reclamos de clientes: vectores y SQL en AWS | Ejecutar en local · [Captura](./assets/proyecto7-dashboard.png) |
+| Análisis de ventas con AWS y SQL | [Abrir en Streamlit](https://franklin-aws-sales.streamlit.app/) |
+| Búsqueda semántica con SQL y pgvector | [Abrir en Streamlit](https://franklin-semantic-search.streamlit.app/) |
+| Reclamos de clientes: vectores y SQL en AWS | [Abrir en Streamlit](https://franklin-customer-complaints.streamlit.app/) |
 
 ### Instalación local
 
