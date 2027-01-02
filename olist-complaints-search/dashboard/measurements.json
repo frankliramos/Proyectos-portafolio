@@ -1,0 +1,19 @@
+{
+ "date": "2027-01-01",
+ "region": "us-east-2",
+ "network_ms": 149,
+ "engines": [
+  {"engine": "Aurora + pgvector", "recall": 1.000, "recall_filtered": 0.998, "ms": 163, "ms_filtered": 164},
+  {"engine": "S3 Vectors", "recall": 0.989, "recall_filtered": 1.000, "ms": 216, "ms_filtered": 219}
+ ],
+ "models": [
+  {"theme": "No llegó", "language": "es", "jina": 0.70, "titan": 0.62},
+  {"theme": "Llegó roto", "language": "es", "jina": 0.66, "titan": 0.52},
+  {"theme": "Producto equivocado", "language": "es", "jina": 0.76, "titan": 0.76},
+  {"theme": "Falta una parte", "language": "es", "jina": 1.00, "titan": 0.74},
+  {"theme": "No llegó", "language": "pt", "jina": 0.64, "titan": 0.70},
+  {"theme": "Llegó roto", "language": "pt", "jina": 0.82, "titan": 0.98},
+  {"theme": "Producto equivocado", "language": "pt", "jina": 0.82, "titan": 0.72},
+  {"theme": "Falta una parte", "language": "pt", "jina": 1.00, "titan": 0.80}
+ ]
+}

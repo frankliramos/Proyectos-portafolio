@@ -1,4 +1,7 @@
 boto3[crt]
+pandas>=2.0.0
 pgvector
+plotly>=5.14.0
 psycopg[binary]
 pytest
+streamlit>=1.50.0

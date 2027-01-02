@@ -134,7 +134,7 @@ Notes:
 - The app reads model/data files from the project root (`models/` and `data/`).
 - The dependency file in this tree is `turbofan-predictive-maintenance/requirements.txt` (previously listed under `Proyecto 1/turbofan-predictive-maintenance/requirements.txt`).
 
-![Predictive Maintenance Dashboard](../../assets/proyecto1-dashboard.png)
+![Predictive Maintenance Dashboard](../assets/proyecto1-dashboard.png)
 
 ### What the dashboard shows
 

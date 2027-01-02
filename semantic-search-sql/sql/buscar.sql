@@ -7,10 +7,10 @@ WITH semantica AS (
     LIMIT 50
 ),
 palabras AS (
-    SELECT id, row_number() OVER (ORDER BY ts_rank_cd(lexico, q) DESC) AS puesto
+    SELECT id, row_number() OVER (ORDER BY ts_rank_cd(lexico, q) DESC, id) AS puesto
     FROM documentos, websearch_to_tsquery('spanish', %(consulta)s) AS q
     WHERE coleccion = %(coleccion)s AND estrellas BETWEEN %(min)s AND %(max)s AND lexico @@ q
-    ORDER BY ts_rank_cd(lexico, q) DESC
+    ORDER BY ts_rank_cd(lexico, q) DESC, id
     LIMIT 50
 )
 SELECT d.id, d.estrellas, d.texto,

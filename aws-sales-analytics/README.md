@@ -71,3 +71,25 @@ The AWS resources were deleted after saving this data.
 Online led in January and tied with the store in February. Marketplace is not in the ranking because all its orders were canceled.
 
 From this folder, `python3 -m unittest -v` runs the analysis query on the same CSV files with SQLite and checks the four rows.
+
+## Dashboard
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+It filters by month, compares channels and shows the SQL query and the Athena run. It repeats the query with SQLite, without connecting to AWS. It is available in English and Spanish.
+
+![Dashboard](../assets/proyecto5-dashboard.png)
+
+## Project structure
+
+```
+aws-sales-analytics/
+├── app.py                  Streamlit dashboard
+├── athena.sh               runs and cleans up the Athena workflow
+├── data/                   synthetic orders and channels
+├── sql/                    catalog and monthly sales query
+└── test_monthly_sales.py   checks the query with SQLite
+```

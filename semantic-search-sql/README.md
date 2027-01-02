@@ -36,7 +36,7 @@ python -m pytest -q
 |---|---|---|
 | Words only (full text) | 0.37 | 5 of 20 |
 | Meaning only (vectors) | 0.73 | 0 |
-| Combined (RRF) | 0.80 | 0 |
+| Combined (RRF) | 0.79 | 0 |
 
 Word search fails mainly because it requires every term. Combining it with search by meaning still improves the result, because it raises the reviews that match in both.
 
@@ -50,3 +50,26 @@ The measurement has limits: there are few queries, the marks had no second revie
 - Word search requires every term to appear, so long queries usually depend on search by meaning alone.
 - The search captures the topic of the query, but not always whether the opinion is positive or negative; the star filter helps.
 - The AWS version and the document and tender collections have not been built yet.
+
+## Dashboard
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+It compares the three methods query by query and lets you change the rank fusion settings. It uses saved positions, so it needs neither PostgreSQL nor Ollama. It is available in English and Spanish.
+
+![Dashboard](../assets/proyecto6-dashboard.png)
+
+## Project structure
+
+```
+semantic-search-sql/
+├── app.py          Streamlit dashboard
+├── buscador.py     loads and searches reviews
+├── evaluar.py      measures precision and exports the dashboard data
+├── evaluacion/     queries, relevance marks and ranked positions
+├── sql/            schema and combined search query
+└── tests/          search tests against PostgreSQL
+```
