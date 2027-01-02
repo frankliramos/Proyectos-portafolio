@@ -1,5 +1,7 @@
 # Data science and machine learning portfolio
 
+**[Visit the portfolio homepage](https://frankliramos.github.io/Proyectos-portafolio/)**
+
 ![Franklin Ramos. Data science and machine learning.](./docs/img/header-en.webp)
 
 All seven projects have a dashboard you can open in the browser.
@@ -37,7 +39,7 @@ PostgreSQL, pgvector, Athena, Bedrock, Aurora, S3 Vectors
 
 **Combining words and meaning raises precision from 0.37 to 0.79.**
 
-A single SQL query ranks 5,000 Spanish-language reviews by words and by meaning, then merges both rankings. Precision is the share of the first five results that answer the query. One person judged all 20 queries.
+A single SQL query ranks 5,000 Spanish-language reviews by words and by meaning, then merges both rankings. Precision is the share of the first five results that answer the query. The relevance judgments for the 20 queries had no second review.
 
 PostgreSQL, pgvector, Python, Ollama
 

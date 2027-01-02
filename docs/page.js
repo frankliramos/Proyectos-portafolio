@@ -150,13 +150,6 @@ const preview = (() => {
   };
 })();
 
-/* Al llegar a la vista, cada bloque aparece y su gráfica se enciende */
-root.classList.add("js");
-const appear = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
-  if (isIntersecting) { target.classList.add("seen", "lit"); appear.unobserve(target); }
-}), { rootMargin: "0px 0px -12%" });
-$$(".case, .small").forEach(block => appear.observe(block));
-
 /* El fondo y el índice siguen al bloque que ocupa el centro de la ventana */
 const paint = block => { root.dataset.room = block.dataset.wall ?? block.dataset.room; };
 const index = $(".index");
@@ -183,6 +176,9 @@ addEventListener("resize", follow);
 
 function language(lang) {
   root.lang = lang;
+  $("header nav").setAttribute("aria-label", t("Principal", "Main"));
+  index.setAttribute("aria-label", t("Índice", "Contents"));
+  $(".langs").setAttribute("aria-label", t("Idioma", "Language"));
   document.title = t("Franklin Ramos · Portafolio de datos", "Franklin Ramos · Data portfolio");
   $('meta[name="description"]').content = t("Ciencia de datos, aprendizaje automático y SQL. Siete proyectos con panel interactivo.",
     "Data science, machine learning and SQL. Seven projects with interactive dashboards.");

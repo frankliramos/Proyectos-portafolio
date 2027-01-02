@@ -47,15 +47,15 @@ def test_engine_estimates_give_the_published_error(data):
 
 
 def test_engine_case_quotes_the_recorded_errors():
-    project = ROOT / "turbofan-predictive-maintenance"
-    cells = json.loads((project / "notebooks/02_model_baseline_fd001.ipynb").read_text(encoding="utf-8"))["cells"]
-    output = "".join("".join(o.get("text", [])) for cell in cells for o in cell.get("outputs", []))
-    assert "RMSE: 33.05" in output and "RMSE con Clipping: 19.73" in output
-    with (project / "results/metrics_lstm_test.csv").open() as file:
-        rmse = f'{float(next(csv.DictReader(file))["rmse"]):.2f}'
+    with (ROOT / "turbofan-predictive-maintenance/results/metrics_lstm_test.csv").open() as file:
+        metrics = next(csv.DictReader(file))
     page = HTML.split('id="turbofan"', 1)[1].split("</article>", 1)[0]
-    for figure in ("33.05", "19.73", rmse):
-        assert figure in page and figure.replace(".", ",") in page
+    assert "Random Forest" not in page
+    results = re.findall(r'<dd><span lang="es">(.*?)</span><span lang="en">(.*?)</span></dd>', page)[-1]
+    for result, separator in zip(results, (",", ".")):
+        assert metrics["n_engines"] in result
+        expected = [f'{float(metrics[key]):.2f}'.replace(".", separator) for key in ("mae", "rmse", "r2")]
+        assert re.findall(r"\d+[.,]\d+", result) == expected
 
 
 def test_churn_rates_match_the_panel(open_panel, churn_modules, monkeypatch):
@@ -84,5 +84,6 @@ def test_page_is_complete_in_both_languages():
 @pytest.mark.parametrize("readme", ["README.md", "README_ES.md"])
 def test_readme_links_exist(readme):
     text = (ROOT / readme).read_text(encoding="utf-8")
+    assert "](https://frankliramos.github.io/Proyectos-portafolio/)" in text.split("![", 1)[0]
     for path in re.findall(r'(?:\]\(|src=")\./([^)"#]+)', text):
         assert (ROOT / path).exists(), path

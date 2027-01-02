@@ -1,5 +1,7 @@
 # Portafolio de ciencia de datos y aprendizaje automático
 
+**[Visitar la portada del portafolio](https://frankliramos.github.io/Proyectos-portafolio/)**
+
 ![Franklin Ramos. Ciencia de datos y aprendizaje automático.](./docs/img/header-es.webp)
 
 Los siete proyectos tienen un panel que se puede abrir en el navegador.
@@ -37,7 +39,7 @@ PostgreSQL, pgvector, Athena, Bedrock, Aurora, S3 Vectors
 
 **Combinar palabras y significado sube la precisión de 0,37 a 0,79.**
 
-Una sola consulta SQL ordena 5.000 reseñas en español por palabras y por significado, y une los dos resultados. La precisión mide cuántos de los cinco primeros responden a la consulta. Una sola persona evaluó las 20 consultas.
+Una sola consulta SQL ordena 5.000 reseñas en español por palabras y por significado, y une los dos resultados. La precisión mide cuántos de los cinco primeros responden a la consulta. Las marcas de relevancia de las 20 consultas no tuvieron una segunda revisión.
 
 PostgreSQL, pgvector, Python, Ollama
 
