@@ -136,7 +136,7 @@ Previous estimates were ~30 seconds on first load, < 5 seconds with cached predi
 
 - Start the panel with `streamlit run app.py` and explore a motor from the sidebar.
 - See [README.md](README.md), [full README](README.md), [MODEL_CARD.md](MODEL_CARD.md), and `notebooks/`.
-- See [CONTRIBUTING.md](CONTRIBUTING.md) or report an issue through [GitHub Issues](https://github.com/frankliramos/Proyectos-portafolio/issues).
+- See [CONTRIBUTING.md](../CONTRIBUTING.md) or report an issue through [GitHub Issues](https://github.com/frankliramos/Proyectos-portafolio/issues).
 
 ## Español
 

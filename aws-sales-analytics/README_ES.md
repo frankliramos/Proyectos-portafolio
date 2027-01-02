@@ -72,3 +72,25 @@ Los recursos de AWS se eliminaron después de guardar estos datos.
 Online lideró en enero y empató con Tienda en febrero. La consulta excluyó los pedidos cancelados. Marketplace quedó fuera del ranking porque todos sus pedidos estaban cancelados.
 
 Desde esta carpeta, `python3 -m unittest -v` ejecuta la consulta de análisis contra los mismos CSV mediante SQLite y verifica las cuatro filas.
+
+## Panel
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Filtra por mes, compara los canales y muestra la consulta SQL y la ejecución en Athena. Repite la consulta con SQLite, sin conectarse a AWS. Está en español e inglés.
+
+![Panel](../assets/proyecto5-dashboard.png)
+
+## Estructura del proyecto
+
+```
+aws-sales-analytics/
+├── app.py                  panel de Streamlit
+├── athena.sh               ejecuta y limpia el flujo de Athena
+├── data/                   pedidos y canales sintéticos
+├── sql/                    catálogo y consulta de ventas mensuales
+└── test_monthly_sales.py   comprueba la consulta con SQLite
+```

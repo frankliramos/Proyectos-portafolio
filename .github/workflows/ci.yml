@@ -42,6 +42,9 @@ jobs:
             "financial-sentiment-analysis/src" \
             "customer-churn-prediction/src" \
             "olist-complaints-search" \
+            "aws-sales-analytics" \
+            "semantic-search-sql/app.py" \
+            "tests" \
             --max-line-length=120 \
             --ignore=E203,W503
 
@@ -160,7 +163,10 @@ jobs:
 
       - name: Install common dependencies
         run: |
-          pip install streamlit pandas numpy plotly
+          pip install streamlit pandas numpy plotly pytest
+
+      - name: Open the SQL project dashboards
+        run: python -m pytest tests -v
 
       - name: Check dashboard syntax - Proyecto 3
         run: |

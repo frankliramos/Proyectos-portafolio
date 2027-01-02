@@ -121,7 +121,7 @@ El dashboard se abre automáticamente en `http://localhost:8501` y proporciona:
 - Visualización de datos de sensores
 - Filtrado y exploración interactiva
 
-![Dashboard de Mantenimiento Predictivo](../../assets/proyecto1-dashboard.png)
+![Dashboard de Mantenimiento Predictivo](../assets/proyecto1-dashboard.png)
 
 ### Qué se puede consultar
 

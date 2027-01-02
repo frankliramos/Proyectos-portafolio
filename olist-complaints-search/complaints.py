@@ -3,10 +3,13 @@
     python complaints.py load
     python complaints.py search "el pedido nunca llegó" --max-score 2 --delivery "a tiempo"
     python complaints.py themes
+    python complaints.py export   # datos del panel (app.py)
 """
 import argparse
+import csv
 import json
 import os
+import re
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -102,11 +105,33 @@ def themes(connection, phrases=THEMES, size=300, vectors=None):
             "themes": list(phrases), "vectors": vectors or embeddings(list(phrases.values())), "size": size}).fetchall()
 
 
+def export(connection, size=300):
+    """Guarda lo que muestra el panel: las reseñas de cada tema y los totales de todas las reseñas."""
+    private = re.compile(r"@|\d[\d .()-]{6,}\d")  # correos, teléfonos y números de documento
+    folder = ROOT / "dashboard"
+    folder.mkdir(exist_ok=True)
+    with connection.transaction(), (folder / "theme_reviews.csv").open("w", encoding="utf-8", newline="") as output:
+        connection.execute("SET LOCAL enable_indexscan = off")
+        writer = csv.writer(output)
+        writer.writerow(["theme", "position", "score", "delivery", "delay_days", "category", "state", "body"])
+        for theme, vector in zip(THEMES, embeddings(list(THEMES.values())), strict=True):
+            rows = connection.execute("""SELECT score, delivery, delay_days, category, state, body FROM reviews
+                                         ORDER BY embedding <=> %s::vector LIMIT %s""", (vector, size))
+            for position, (*data, body) in enumerate(rows, 1):
+                writer.writerow([theme, position, *data, "[texto omitido]" if private.search(body) else body])
+    with (folder / "all_reviews.csv").open("w", encoding="utf-8", newline="") as output:
+        writer = csv.writer(output)
+        writer.writerow(["score", "delivery", "reviews"])
+        writer.writerows(connection.execute(
+            "SELECT score, delivery, count(*) FROM reviews GROUP BY score, delivery ORDER BY score, delivery"))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Reclamos de Olist: búsqueda por significado y datos del pedido")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("load")
     commands.add_parser("themes")
+    commands.add_parser("export")
     s = commands.add_parser("search")
     s.add_argument("query")
     s.add_argument("--max-score", type=int, default=5)
@@ -118,6 +143,8 @@ def main():
             download()
             load_raw(connection)
             print(load_reviews(connection), "reseñas cargadas")
+        elif args.command == "export":
+            export(connection)
         elif args.command == "themes":
             print("tema | reseñas | nota media | tarde o sin entrega % | mediana de días tarde")
             for row in themes(connection):

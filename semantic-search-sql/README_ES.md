@@ -36,7 +36,7 @@ Se probaron 20 consultas sobre las 5.000 reseñas y se midió la precisión en l
 |---|---|---|
 | Solo palabras (texto completo) | 0,37 | 5 de 20 |
 | Solo significado (vectores) | 0,73 | 0 |
-| Combinada (RRF) | 0,80 | 0 |
+| Combinada (RRF) | 0,79 | 0 |
 
 La búsqueda por palabras falla sobre todo porque exige todos los términos. Combinarla con la de significado mejora el resultado aun así, porque sube las reseñas que coinciden en ambas.
 
@@ -50,3 +50,26 @@ La medición tiene límites: son pocas consultas, las marcas no tienen una segun
 - La búsqueda por palabras exige que aparezcan todos los términos, así que en consultas largas suele pesar solo la búsqueda por significado.
 - La búsqueda capta el tema de la consulta, pero no siempre si la opinión es positiva o negativa; el filtro por estrellas ayuda.
 - La versión en AWS y las colecciones de documentos y licitaciones aún no están hechas.
+
+## Panel
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Compara los tres métodos consulta por consulta y permite cambiar los ajustes de la fusión de rankings. Usa posiciones guardadas, así que no necesita PostgreSQL ni Ollama. Está en español e inglés.
+
+![Panel](../assets/proyecto6-dashboard.png)
+
+## Estructura del proyecto
+
+```
+semantic-search-sql/
+├── app.py          panel de Streamlit
+├── buscador.py     carga y busca reseñas
+├── evaluar.py      mide la precisión y exporta los datos del panel
+├── evaluacion/     consultas, marcas de relevancia y posiciones
+├── sql/            esquema y consulta de búsqueda combinada
+└── tests/          pruebas de la búsqueda con PostgreSQL
+```

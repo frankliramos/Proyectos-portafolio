@@ -1,55 +1,61 @@
-# Dashboard Screenshots
+# Dashboard screenshots / Capturas de los paneles
 
-## English
+Screenshots of the seven dashboards running locally, taken in January 2027.
 
-This directory contains preview images for all four portfolio projects.
+Capturas de los siete paneles en ejecución local, tomadas en enero de 2027.
 
-### Projects
+## 1. Turbofan predictive maintenance / Mantenimiento predictivo de turbofanes
 
-#### Proyecto 1: Predictive Maintenance Dashboard
-- **File**: `proyecto1-dashboard.png`
-- **Model**: LSTM neural network (PyTorch)
-- **Shows**: Engine RUL predictions, sensor monitoring, fleet health analytics
+Estimated remaining useful life for one engine and for the fleet.
 
-#### Proyecto 2: Sales Forecasting Dashboard
-- **File**: `proyecto2-dashboard.png`
-- **Model**: XGBoost GPU
-- **Shows**: 15-day sales forecasts, feature importance, prediction vs. actual comparison
+Vida útil restante estimada de un motor y de la flota.
 
-#### Proyecto 3: Financial Sentiment Analysis Dashboard
-- **File**: `proyecto3-dashboard.png`
-- **Model**: FinBERT fine-tuned
-- **Shows**: Sentiment classification, churn risk distribution, SHAP feature importance
+![Turbofan predictive maintenance](proyecto1-dashboard.png)
 
-#### Proyecto 4: Product Recommendation System Dashboard
-- **File**: `proyecto4-dashboard.png`
-- **Model**: Hybrid (ALS + TF-IDF)
-- **Shows**: A/B test results, algorithm comparison, recommendation metrics
+## 2. Sales forecasting / Pronóstico de ventas
 
----
+Observed and predicted sales with the demo data that the app generates.
 
-## Español
+Ventas observadas y pronosticadas con los datos de demostración que genera la app.
 
-Este directorio contiene imágenes de vista previa para los cuatro proyectos del portafolio.
+![Sales forecasting](proyecto2-dashboard.png)
 
-### Proyectos
+## 3. Financial sentiment analysis / Análisis de sentimiento financiero
 
-#### Proyecto 1: Dashboard de Mantenimiento Predictivo
-- **Archivo**: `proyecto1-dashboard.png`
-- **Modelo**: Red neuronal LSTM (PyTorch)
-- **Muestra**: Predicciones RUL, monitoreo de sensores, analítica de flota
+Keyword-rule classification of one headline.
 
-#### Proyecto 2: Dashboard de Pronóstico de Ventas
-- **Archivo**: `proyecto2-dashboard.png`
-- **Modelo**: XGBoost GPU
-- **Muestra**: Pronóstico a 15 días, importancia de características, predicción vs. realidad
+Clasificación de un titular con reglas de palabras clave.
 
-#### Proyecto 3: Dashboard de Análisis de Sentimiento Financiero
-- **Archivo**: `proyecto3-dashboard.png`
-- **Modelo**: FinBERT fine-tuned
-- **Muestra**: Clasificación de sentimiento, distribución de riesgo, importancia SHAP
+![Financial sentiment analysis](proyecto3-dashboard.png)
 
-#### Proyecto 4: Dashboard de Sistema de Recomendación
-- **Archivo**: `proyecto4-dashboard.png`
-- **Modelo**: Híbrido (ALS + TF-IDF)
-- **Muestra**: Resultados A/B test, comparación de algoritmos, métricas de recomendación
+## 4. Telecom customer churn prediction / Predicción de abandono en telecomunicaciones
+
+Test metrics and distribution of churn risk.
+
+Métricas de prueba y distribución del riesgo de abandono.
+
+![Telecom customer churn prediction](proyecto4-dashboard.png)
+
+## 5. Sales analytics with AWS and SQL / Análisis de ventas con AWS y SQL
+
+Revenue by channel and query result.
+
+Ingresos por canal y resultado de la consulta.
+
+![Sales analytics with AWS and SQL](proyecto5-dashboard.png)
+
+## 6. Semantic search with SQL and pgvector / Búsqueda semántica con SQL y pgvector
+
+Precision of three search methods over 20 queries.
+
+Precisión de tres formas de buscar con 20 consultas.
+
+![Semantic search with SQL and pgvector](proyecto6-dashboard.png)
+
+## 7. Customer complaints: vectors and SQL on AWS / Reclamos de clientes: vectores y SQL en AWS
+
+Share of late or undelivered orders by complaint topic.
+
+Porcentaje de pedidos tarde o sin entrega por tema de reclamo.
+
+![Customer complaints: vectors and SQL on AWS](proyecto7-dashboard.png)

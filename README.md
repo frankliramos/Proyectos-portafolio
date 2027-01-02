@@ -16,9 +16,9 @@ Franklin Ramos
 | [Sales forecasting](./sales-forecasting) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/) | Uses XGBoost to forecast sales 15 days ahead by store and product family in Ecuador. The data covers 2.9M+ records, 54 stores and 33 product families. Reported validation results are RMSLE 0.40 and WAPE 16.9%. |
 | [Financial sentiment analysis](./financial-sentiment-analysis) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/) | Classifies financial text as positive, neutral or negative. The FinBERT model card reports 87.3% accuracy, 86.1% macro F1 and 0.94 ROC-AUC for the project based on 4,840 annotated Financial PhraseBank sentences. |
 | [Telecom customer churn prediction](./customer-churn-prediction) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/) | Uses XGBoost to estimate churn risk in the Telco Customer Churn dataset. The project evaluates how the decision threshold affects which customers are selected for a retention offer. |
-| [AWS sales analytics](./aws-sales-analytics) | — | Ranks sales channels by monthly revenue using synthetic orders. Run on Amazon Athena and tested locally with SQLite. |
-| [Semantic search with SQL and pgvector](./semantic-search-sql) | — | Searches 5,000 Spanish-language reviews by meaning and by words in one SQL query. On 20 test queries, precision in the first 5 results was 0.80 for the combined search and 0.37 for word search alone. |
-| [Customer complaints: vectors and SQL on AWS](./olist-complaints-search) | — | Searches 40,950 reviews by meaning and joins them with order delivery data. 68% of poor-service complaints belong to late or undelivered orders, compared with 14% overall. Compares Aurora with pgvector and S3 Vectors. |
+| [AWS sales analytics](./aws-sales-analytics) | [Screenshot](./assets/proyecto5-dashboard.png) | Ranks sales channels by monthly revenue using synthetic orders. Run on Amazon Athena and tested locally with SQLite. |
+| [Semantic search with SQL and pgvector](./semantic-search-sql) | [Screenshot](./assets/proyecto6-dashboard.png) | Searches 5,000 Spanish-language reviews by meaning and by words in one SQL query. On 20 test queries, precision in the first 5 results was 0.79 for the combined search and 0.37 for word search alone. |
+| [Customer complaints: vectors and SQL on AWS](./olist-complaints-search) | [Screenshot](./assets/proyecto7-dashboard.png) | Searches 40,950 reviews by meaning and joins them with order delivery data. 68% of poor-service complaints belong to late or undelivered orders, compared with 14% overall. Compares Aurora with pgvector and S3 Vectors. |
 
 ## Limitations
 
@@ -26,10 +26,12 @@ Franklin Ramos
 - The sales dashboard generates synthetic data for stores 1–5 when `dashboard/data_forecast.csv` is missing. The roughly 83% complement of WAPE is a different quantity from classification accuracy.
 - The sentiment dashboard scores text using keyword rules. Its scores are separate from the FinBERT evaluation.
 - The churn dashboard needs the saved model and preprocessing files. The retention savings it displays depend on assumptions about offer cost and success rate.
+- The AWS sales dashboard uses 10 synthetic orders and repeats the Athena query with SQLite.
+- The two search dashboards show saved results. Searching with new phrases requires running those projects locally.
 
 ## Run a dashboard locally
 
-Clone the repository, then run one of the four `cd` commands from the directory that contains the clone.
+Clone the repository, then run one of these `cd` commands from the directory that contains the clone.
 
 ```bash
 git clone https://github.com/frankliramos/Proyectos-portafolio.git
@@ -39,6 +41,9 @@ git clone https://github.com/frankliramos/Proyectos-portafolio.git
 - `cd "Proyectos-portafolio/sales-forecasting"`
 - `cd "Proyectos-portafolio/financial-sentiment-analysis"`
 - `cd "Proyectos-portafolio/customer-churn-prediction"`
+- `cd "Proyectos-portafolio/aws-sales-analytics"`
+- `cd "Proyectos-portafolio/semantic-search-sql"`
+- `cd "Proyectos-portafolio/olist-complaints-search"`
 
 The generic command is `cd "[project-directory]"`. After entering the project folder, install the dependencies and start the dashboard.
 
@@ -91,7 +96,7 @@ Proyectos-portafolio/
 │   ├── src/
 │   └── results/
 │
-└── customer-churn-prediction/
+├── customer-churn-prediction/
 │   ├── app.py
 │   ├── README.md
 │   ├── data/
@@ -99,6 +104,33 @@ Proyectos-portafolio/
 │   ├── notebooks/
 │   ├── src/
 │   └── results/
+│
+├── aws-sales-analytics/
+│   ├── app.py
+│   ├── README.md
+│   ├── athena.sh
+│   ├── data/
+│   └── sql/
+│
+├── semantic-search-sql/
+│   ├── app.py
+│   ├── README.md
+│   ├── buscador.py
+│   ├── evaluacion/
+│   ├── sql/
+│   └── tests/
+│
+├── olist-complaints-search/
+│   ├── app.py
+│   ├── README.md
+│   ├── complaints.py
+│   ├── aws.py
+│   ├── dashboard/
+│   ├── sql/
+│   └── tests/
+│
+├── assets/
+└── tests/test_dashboards.py
 ```
 
 ## Contact and license
@@ -109,4 +141,4 @@ Proyectos-portafolio/
 
 The repository uses the [MIT license](./LICENSE).
 
-Documentation date: March 2026.
+Documentation date: January 2027.

@@ -1,2 +1,4 @@
 data/
 .venv/
+!dashboard/*.csv
+!dashboard/*.json

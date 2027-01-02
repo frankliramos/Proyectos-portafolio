@@ -13,7 +13,7 @@ git checkout -b feature/your-description
 Commit the change, push the branch to your fork and open a pull request explaining what changed and why.
 
 ```bash
-git commit -m "Fix: correct typo in Proyecto 2 README"
+git commit -m "Fix: correct typo in sales forecasting README"
 git push origin feature/your-description
 ```
 
@@ -31,6 +31,8 @@ flake8 . --max-line-length=100
 ```
 
 For turbofan predictive maintenance (Proyecto 1), run `python -m pytest` from its project folder.
+
+To check the three SQL project dashboards, run `python -m pytest tests` from the repository root.
 
 The root README describes the repository layout. In projects with data directories, `data/raw/` holds original data and `data/processed/` holds derived data.
 

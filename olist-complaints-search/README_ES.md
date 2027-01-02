@@ -147,4 +147,29 @@ aws rds delete-db-cluster --db-cluster-identifier olist-complaints --skip-final-
 
 ## Datos
 
-[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), con licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). El repositorio no incluye los datos.
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), con licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). El repositorio solo incluye las 1.800 reseñas que muestra el panel, en `dashboard/`, con la misma licencia. Se ocultaron los textos con correos o números de contacto.
+
+## Panel
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Muestra los hallazgos, permite filtrar las reseñas de cada tema y presenta las mediciones de AWS. Usa datos guardados, así que no necesita PostgreSQL ni AWS. Está en español e inglés.
+
+![Panel](../assets/proyecto7-dashboard.png)
+
+## Estructura del proyecto
+
+```
+olist-complaints-search/
+├── app.py           panel de Streamlit
+├── complaints.py    carga, busca y resume reseñas en local
+├── evaluate.py      mide la calidad de la búsqueda
+├── aws.py           S3, Athena, Bedrock y S3 Vectors
+├── compare.py       compara Aurora con S3 Vectors
+├── dashboard/       datos que muestra el panel
+├── sql/             tablas, unión, búsqueda y consultas por tema
+└── tests/           pruebas de búsqueda y pruebas de AWS simuladas
+```
