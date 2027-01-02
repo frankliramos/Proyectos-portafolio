@@ -17,7 +17,7 @@ Los siete proyectos tienen un panel que se puede abrir en el navegador.
 <td width="52%"><a href="https://franklin-customer-complaints.streamlit.app/?lang=es"><img src="./docs/img/complaints-es.webp" alt="Panel de quejas: reseñas por nota y entrega"></a></td>
 <td>
 
-### Reclamos de clientes: vectores y SQL en AWS
+### Quejas: vectores y SQL en AWS
 
 **De las 300 reseñas más cercanas a «mala atención», el 68,3 % son de pedidos tarde o sin entrega.**
 

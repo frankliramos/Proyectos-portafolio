@@ -25,6 +25,8 @@ a { color: inherit; text-underline-offset: 4px; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 img { display: block; width: 100%; height: auto; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 10px; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: absolute; left: var(--pad); background: var(--w1); padding: 12px; z-index: 1; }
 
 .wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(155deg, var(--w2), var(--w1) 72%); }
 .sun {
@@ -43,7 +45,7 @@ nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
 nav a { text-decoration: none; padding: 8px 0; } nav a:hover { text-decoration: underline; }
 
 .seg { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 16px; background: rgb(0 0 0 / .28); }
-.seg button { padding: 8px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; transition: background .25s, color .25s; }
+.seg button { min-width: 44px; min-height: 44px; padding: 8px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; transition: background .25s, color .25s; }
 .seg button:hover { background: rgb(255 255 255 / .14); }
 .seg button[aria-pressed=true] { background: #fff; color: #1b1b1b; }
 
@@ -88,15 +90,15 @@ h2 { font-size: clamp(28px, 3.2vw, 52px); line-height: 1.06; font-weight: 600; f
 .viz { display: grid; gap: 22px; min-width: 0; }
 .viz .seg { justify-self: start; }
 .figure { display: flex; align-items: flex-end; gap: 10px 20px; line-height: 1.35; }
-.figure > span { max-width: 30ch; padding-bottom: .35em; }
+.figure > span:not(.huge, .sr-only) { max-width: 30ch; padding-bottom: .35em; }
 .huge { font-size: clamp(64px, 8.4vw, 136px); line-height: .84; font-weight: 600; font-stretch: 108%; letter-spacing: -.045em; white-space: nowrap; color: var(--ac); }
 .dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: clamp(3px, .5vw, 8px); }
 .dots i, .queries i { aspect-ratio: 1; border-radius: 50%; background: var(--lt); transform: scale(.7); transition: background .35s, transform .45s var(--ease); }
 .lit i.on { background: var(--ac); transform: none; }
 .queries { columns: 2; column-gap: 40px; font-size: 15px; }
-.queries li { display: flex; align-items: center; gap: 12px; break-inside: avoid; padding: 7px 0; border-top: 1px solid rgb(255 255 255 / .16); }
+.queries li { display: flex; align-items: center; gap: 4px; break-inside: avoid; padding: 7px 0; border-top: 1px solid rgb(255 255 255 / .16); }
 .queries span { flex: 1; min-width: 0; line-height: 1.25; }
-.queries i { flex: none; width: 14px; margin-right: -7px; } .queries i:last-of-type { margin-right: 0; }
+.queries i { flex: none; width: 14px; }
 svg { width: 100%; height: auto; overflow: visible; touch-action: pan-y; cursor: crosshair; }
 svg text { fill: #fff; font-size: 14px; }
 svg .grid { stroke: rgb(255 255 255 / .16); } svg .exact { stroke: #fff; stroke-width: 1.5; }

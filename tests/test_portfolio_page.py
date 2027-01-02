@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from test_panel_sales_forecast import churn_modules
+
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "docs/index.html").read_text(encoding="utf-8")
 
@@ -46,13 +48,26 @@ def test_engine_estimates_give_the_published_error(data):
     assert len(errors) == 100 and sum(errors) / 100 == pytest.approx(published, abs=0.005)
 
 
+def test_churn_rates_match_the_panel(open_panel, churn_modules, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "customer-churn-prediction"))
+    low, _, high = open_panel("customer-churn-prediction/app.py")["panel"]["segments"]
+    page = HTML.split('id="churn"', 1)[1].split("</article>", 1)[0]
+    for group, risk in ((high, "alto"), (low, "bajo")):
+        rate = f'{100 * group["churned"] / group["customers"]:.1f}'
+        assert f'riesgo {risk} abandonó el {rate.replace(".", ",")}&nbsp;%' in page
+        assert f"{rate}% " in page
+
+
 def test_page_is_complete_in_both_languages():
     body = HTML.split("<body>")[1]
     assert body.count('lang="es"') == body.count('lang="en"')
-    for source in re.findall(r'src="(img/[^"]+)"', HTML):
+    for image in re.findall(r'<img [^>]+>', HTML):
+        assert 'loading="lazy"' in image
+        source = re.search(r'src="(img/[^"]+)"', image)[1]
         assert (ROOT / "docs" / source).is_file(), source
     targets = set(re.findall(r'href="#([^"]+)"', HTML))
     assert targets <= set(re.findall(r'id="([^"]+)"', HTML)) and len(targets) == 8
+    assert '<a class="skip" href="#top">' in body
 
 
 @pytest.mark.parametrize("readme", ["README.md", "README_ES.md"])

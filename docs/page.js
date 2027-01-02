@@ -11,6 +11,7 @@ function count(el, to, format) {
   const from = el.shown ?? to, start = performance.now();
   cancelAnimationFrame(el.frame);
   el.shown = to;
+  $("[role=status]", el.parentElement).textContent = format(to);
   if (reduced.matches || from === to) { el.textContent = format(to); return; }
   (function step(now) {
     const p = Math.min(1, Math.max(0, (now - start) / 700));
@@ -51,17 +52,24 @@ const complaints = (() => {
 /* Búsqueda: los cinco primeros resultados de cada consulta */
 const search = (() => {
   const box = $("#viz-search"), list = $(".queries", box), methods = ["words", "meaning", "combined"];
-  list.innerHTML = DATA.queries.map(q => `<li><span lang="es" data-text>${q.text}</span>${"<i></i>".repeat(5)}</li>`).join("");
+  list.innerHTML = DATA.queries.map(q => `<li><span lang="es" data-text>${q.text}</span><span class="sr-only"></span>${'<i aria-hidden="true"></i>'.repeat(5)}</li>`).join("");
   let method = 2;
   return function draw() {
     const key = methods[method];
     seg($(".seg", box), t("Método", "Method"), es() ? ["Solo palabras", "Solo significado", "Combinado"] : ["Words only", "Meaning only", "Combined"],
       method, i => { method = i; draw(); });
     count($(".huge", box), DATA.queries.reduce((sum, q) => sum + q[key].reduce((a, b) => a + b), 0) / (5 * DATA.queries.length), v => nf(v, 2));
-    $$("li", list).forEach((row, n) => $$("i", row).forEach((dot, i) => {
-      dot.style.transitionDelay = n * 18 + i * 30 + "ms";
-      dot.classList.toggle("on", DATA.queries[n][key][i] === 1);
-    }));
+    $$("li", list).forEach((row, n) => {
+      const hits = DATA.queries[n][key];
+      const positions = hits.flatMap((hit, i) => hit ? [i + 1] : []);
+      const summary = t(`${positions.length} de 5 resultados relevantes`, `${positions.length} of 5 relevant results`);
+      const ranks = positions.length ? t(". Posiciones ", ". Positions ") + positions.join(", ") : "";
+      $(".sr-only", row).textContent = ". " + summary + ranks;
+      $$("i", row).forEach((dot, i) => {
+        dot.style.transitionDelay = n * 18 + i * 30 + "ms";
+        dot.classList.toggle("on", hits[i] === 1);
+      });
+    });
   };
 })();
 
@@ -141,6 +149,8 @@ $$("[data-filter]").forEach(b => { b.onclick = () => { area = b.dataset.filter; 
 function language(lang) {
   root.lang = lang;
   document.title = t("Franklin Ramos · Portafolio de datos", "Franklin Ramos · Data portfolio");
+  $('meta[name="description"]').content = t("Ciencia de datos, aprendizaje automático y SQL. Siete proyectos con panel interactivo.",
+    "Data science, machine learning and SQL. Seven projects with interactive dashboards.");
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   filter();
   [complaints, search, turbofan].forEach(draw => draw());
