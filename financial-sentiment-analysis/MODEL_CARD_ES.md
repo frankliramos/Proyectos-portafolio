@@ -24,7 +24,9 @@ Falta evaluar FinBERT con frases etiquetadas que no haya visto en el entrenamien
 
 El [notebook 06](./notebooks/06_fastapi_inference.ipynb) sirve el modelo ajustado desde `models/finbert_final/` mediante FastAPI.
 
-El panel de Streamlit no usa el modelo ajustado. Ejecuta los pesos públicos de [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert/tree/0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031), fijados en la revisión `0bc2ac1`, cuyas etiquetas son `positive=0`, `negative=1` y `neutral=2`. `finbert.py` repite el cálculo con PyTorch para usar menos memoria, y una prueba lo compara con valores de referencia de Transformers. Las entradas se truncan a 512 tokens. Las listas de palabras sirven de comparación y siguen disponibles si el modelo no se puede cargar.
+El panel de Streamlit no usa el modelo ajustado. Ejecuta los pesos públicos de [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert/tree/0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031), fijados en la revisión `0bc2ac1`, cuyas etiquetas son `positive=0`, `negative=1` y `neutral=2`. `finbert.py` ejecuta la inferencia con PyTorch. Las entradas se truncan a 512 tokens. Las listas de palabras sirven de comparación y siguen disponibles si el modelo no se puede cargar.
+
+La prueba que compara las probabilidades de FinBERT con los valores de referencia de Transformers solo se ejecuta si el modelo está en la caché local y están instalados PyTorch, huggingface_hub y tokenizers. En la CI se omite esta prueba.
 
 ## Licencia
 

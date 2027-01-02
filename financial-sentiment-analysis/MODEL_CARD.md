@@ -24,7 +24,9 @@ FinBERT still needs an evaluation on labeled sentences it has not seen in traini
 
 [Notebook 06](./notebooks/06_fastapi_inference.ipynb) serves the fine-tuned model from `models/finbert_final/` via FastAPI.
 
-The Streamlit dashboard does not use the fine-tuned model. It runs the public [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert/tree/0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031) weights, pinned to revision `0bc2ac1`, whose labels are `positive=0`, `negative=1` and `neutral=2`. `finbert.py` repeats the calculation with PyTorch to use less memory, and a test checks it against reference values from Transformers. Inputs are truncated at 512 tokens. The word lists are shown for comparison and stay available if the model cannot be loaded.
+The Streamlit dashboard does not use the fine-tuned model. It runs the public [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert/tree/0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031) weights, pinned to revision `0bc2ac1`, whose labels are `positive=0`, `negative=1` and `neutral=2`. `finbert.py` runs inference with PyTorch. Inputs are truncated at 512 tokens. The word lists are shown for comparison and stay available if the model cannot be loaded.
+
+The test that compares FinBERT probabilities with reference values from Transformers runs only when the model is in the local cache and PyTorch, huggingface_hub and tokenizers are installed. CI skips this test.
 
 ## License
 

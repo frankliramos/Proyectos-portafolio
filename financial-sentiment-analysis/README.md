@@ -12,6 +12,8 @@ FinBERT accuracy on Financial PhraseBank is not reported here. ProsusAI/finbert,
 
 The logistic regression in [notebook 05](./notebooks/05_final_evaluation.ipynb) reaches **75.3% accuracy** and **71.3% macro F1** on its 726 test sentences. See the [model card](./MODEL_CARD.md) for the evaluation details.
 
+The test that compares FinBERT probabilities with reference values from Transformers runs only when the model is in the local cache and PyTorch, huggingface_hub and tokenizers are installed. CI skips this test.
+
 ## Run locally
 
 Clone the full repository to include `portfolio_ui/`. From this directory, start the dashboard and open `http://localhost:8501`.

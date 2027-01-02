@@ -12,6 +12,8 @@ Aquí no se publica la exactitud de FinBERT en Financial PhraseBank. ProsusAI/fi
 
 La regresión logística del [notebook 05](./notebooks/05_final_evaluation.ipynb) alcanza **75,3 % de exactitud** y **71,3 % de F1 macro** en sus 726 frases de prueba. La [ficha del modelo](./MODEL_CARD_ES.md) detalla la evaluación.
 
+La prueba que compara las probabilidades de FinBERT con los valores de referencia de Transformers solo se ejecuta si el modelo está en la caché local y están instalados PyTorch, huggingface_hub y tokenizers. En la CI se omite esta prueba.
+
 ## Ejecución local
 
 Clona el repositorio completo para incluir `portfolio_ui/`. Desde esta carpeta, inicia el panel y abre `http://localhost:8501`.

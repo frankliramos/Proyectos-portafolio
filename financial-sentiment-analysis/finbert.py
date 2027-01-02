@@ -1,6 +1,6 @@
 """FinBERT (ProsusAI/finbert, CC BY-NC-SA 4.0) en CPU, solo con PyTorch y el tokenizador.
 
-Repite el cálculo de BertForSequenceClassification sin cargar transformers, que sumaba unos 350 MB.
+Repite el cálculo de BertForSequenceClassification sin cargar transformers.
 """
 import contextlib
 import os
@@ -29,7 +29,7 @@ def load():
     tokenizer.post_processor = processors.TemplateProcessing(single="[CLS] $A [SEP]", special_tokens=marks)
     tokenizer.enable_truncation(512)
     weights = torch.load(path, map_location="cpu", weights_only=True)
-    # El formato original se lee entero en memoria. Una copia mapeada desde disco libera unos 400 MB.
+    # Se guarda una copia temporal en un formato que permite cargar los pesos con mmap.
     copy = Path(path).parent / f"mapped-{os.getpid()}.pt"
     with contextlib.suppress(OSError, RuntimeError):
         torch.save(weights, copy)
