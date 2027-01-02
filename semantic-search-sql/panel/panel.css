@@ -1,0 +1,68 @@
+/* Búsqueda */
+.search { grid-template: "head score" auto "list link" 1fr / 330px minmax(0, 1fr); gap: 22px 34px; }
+.search .head { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 60px; align-items: end; }
+.search h1 { max-width: 40ch; }
+.score { display: flex; align-items: flex-end; gap: 26px; }
+.score > div { width: 104px; }
+.score .col { display: flex; align-items: flex-end; height: 96px; margin-bottom: 8px; }
+.score .col i { width: 100%; height: calc(var(--v) * 100%); border-radius: 7px 7px 0 0; background: rgb(255 255 255 / .34); transform-origin: bottom; animation: rise 1s var(--ease) both .2s; transition: height .5s var(--ease); }
+.score > div:last-child .col i { background: var(--ac); }
+@keyframes rise { from { transform: scaleY(0); } }
+.score b { display: block; font-size: 28px; line-height: 1.1; font-weight: 600; font-stretch: 110%; }
+.score span { font-size: 13.5px; color: var(--soft); }
+.queries { grid-area: list; display: flex; flex-direction: column; height: clamp(440px, 62vh, 640px); }
+.queries ul { overflow: auto; margin: 10px -12px 0; scrollbar-width: thin; }
+.queries button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 12px; border-radius: 11px; text-align: left; font-size: 14px; transition: background .2s; }
+.queries button:hover { background: var(--fill); }
+.queries button[aria-pressed=true] { background: #fff; color: #1b1b1b; }
+.queries button span:last-child { flex: none; font-size: 13px; align-self: center; opacity: .9; }
+.link { grid-area: link; display: flex; flex-direction: column; }
+.ask { font-size: clamp(20px, 2vw, 28px); font-weight: 500; line-height: 1.2; min-height: 1.2em; }
+.ask::before { content: "«"; opacity: .7; }
+.ask::after { content: "»"; opacity: .7; }
+.slope { position: relative; flex: 1; min-height: 430px; margin-top: 12px; }
+.slope svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.slope text { fill: #fff; font-size: 13px; }
+.slope .hd { font-size: 14px; font-weight: 600; }
+.rk { cursor: default; }
+.rk rect { fill: #fff; fill-opacity: .2; transition: fill-opacity .2s, fill .2s; }
+.rk.rel rect { fill: var(--ac); fill-opacity: 1; }
+.rk.rel text.id { fill: #1b1b1b; font-weight: 600; }
+.rk:hover rect, .rk.hot rect { fill-opacity: .6; }
+.rk.rel:hover rect, .rk.rel.hot rect { fill: #fff; fill-opacity: 1; }
+.ln { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 1.6; stroke-dasharray: 1; animation: draw .9s var(--ease) both; transition: stroke-opacity .2s, stroke-width .2s; }
+.ln.rel { stroke: var(--ac); stroke-opacity: .95; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.slope.hov .ln:not(.hot) { stroke-opacity: .12; }
+.ln.hot { stroke-width: 3.5; stroke-opacity: 1; }
+.read { min-height: 22px; font-size: 14px; margin-top: 8px; }
+
+.extra { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); margin-top: 22px; align-items: start; }
+.extra .wide { grid-column: 1 / -1; }
+.extra .note { margin-top: 8px; }
+.sliders { display: grid; gap: 16px; margin-top: 14px; }
+.sliders label { display: grid; gap: 6px; font-size: 14px; }
+.sliders output { font-size: 18px; font-weight: 600; }
+.sliders .note { margin-top: 0; }
+.reset-row { margin-top: 14px; }
+.precision-chart { height: 720px; margin-top: 14px; }
+.precision-scroll { max-height: 420px; margin-top: 18px; }
+.precision-scroll thead { position: sticky; top: 0; z-index: 1; background: var(--w1); }
+.precision-scroll th { padding-top: 7px; }
+.sql-code { margin: 12px 0 0; padding: 14px 16px; border-radius: 14px; background: rgb(0 0 0 / .28); overflow: auto; font-size: 13px; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.queries-note { margin-top: 10px; }
+.top5-wrap td:first-child { width: 64px; }
+.empty-msg { font-size: 15px; color: #fff; }
+.mod-warn[hidden], .reset-btn[hidden] { display: none; }
+
+@media (max-width: 1060px) {
+  .search .head, .extra { grid-template-columns: minmax(0, 1fr); }
+  .search { grid-template: "head" "list" "link" / minmax(0, 1fr); }
+  .search .head { grid-area: head; }
+  .queries { height: 250px; }
+}
+@media (max-width: 640px) {
+  .score { gap: 14px; justify-content: space-between; }
+  .score > div { width: 31%; }
+  .slope text { font-size: 11.5px; }
+}

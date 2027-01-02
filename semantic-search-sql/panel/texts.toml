@@ -1,0 +1,40 @@
+# Textos del panel en ambos idiomas. {nombre} se sustituye desde panel.js.
+title = { es = "En {n} consultas, combinar palabras y significado alcanza {combined}, frente a {meaning} solo con significado y {words} solo con palabras.", en = "Across {n} queries, combining words and meaning reaches {combined}, vs. {meaning} with meaning only and {words} with words only." }
+subtitle = { es = "P@5: parte de los cinco primeros resultados que responde a la consulta, en promedio de las {n} consultas. En {zero} de ellas, la búsqueda por palabras no devuelve resultados.", en = "P@5: share of the first five results that answers the query, averaged across {n} queries. On {zero} of them, word search returns no results." }
+words = { es = "Solo palabras", en = "Words only" }
+meaning = { es = "Solo significado", en = "Meaning only" }
+combined = { es = "Combinado", en = "Combined" }
+evaluated_title = { es = "{n} consultas evaluadas", en = "{n} evaluated queries" }
+evaluated_note = { es = "Resultados por palabras / por significado (hasta 50).", en = "Results by words / by meaning (up to 50)." }
+legend_rel = { es = "Responde a la consulta", en = "Answers the query" }
+legend_other = { es = "No marcada como relevante", en = "Not marked as relevant" }
+col_words = { es = "Por palabras", en = "By words" }
+col_meaning = { es = "Por significado", en = "By meaning" }
+empty_words = { es = "La búsqueda por palabras no devuelve resultados.", en = "Word search returns no results." }
+info_one = { es = "{common} reseña aparece en ambas listas. Relevantes entre las cinco primeras: {hitA} por palabras, {hitB} por significado.", en = "{common} review appears in both lists. Relevant in the top five: {hitA} by words, {hitB} by meaning." }
+info_many = { es = "{common} reseñas aparecen en ambas listas. Relevantes entre las cinco primeras: {hitA} por palabras, {hitB} por significado.", en = "{common} reviews appear in both lists. Relevant in the top five: {hitA} by words, {hitB} by meaning." }
+read_words_at = { es = "puesto {p} por palabras", en = "rank {p} by words" }
+read_words_no = { es = "no sale por palabras", en = "absent by words" }
+read_meaning_at = { es = "puesto {p} por significado", en = "rank {p} by meaning" }
+read_meaning_no = { es = "fuera de los 50 por significado", en = "outside top 50 by meaning" }
+read_rel = { es = ". Responde a la consulta.", en = ". Answers the query." }
+fusion_title = { es = "Fusión de rankings", en = "Rank fusion" }
+fusion_note = { es = "Reciprocal Rank Fusion (RRF). El proyecto usa k = 60 y peso 0,5.", en = "Reciprocal Rank Fusion (RRF). The project uses k = 60 and weight 0.5." }
+k_help = { es = "Un valor bajo premia los primeros puestos.", en = "A lower value favors the top positions." }
+weight_label = { es = "Peso del significado", en = "Weight of meaning" }
+weight_help = { es = "0,5 da el mismo peso a ambas listas.", en = "0.5 gives both lists the same weight." }
+reset = { es = "Volver a k = 60 y peso 0,5", en = "Reset to k = 60 and weight 0.5" }
+modified_warn = { es = "Configuración distinta de la del proyecto: algunos resultados nuevos no tienen revisión y cuentan como fallos.", en = "This configuration differs from the project's: some new results were never reviewed and count as misses." }
+top5_title = { es = "Cinco primeros resultados combinados", en = "Top five combined results" }
+top5_note = { es = "Se muestran identificadores porque los textos no se pueden redistribuir. Para buscar con tus propias frases, ejecuta el proyecto en local.", en = "Identifiers are shown because the texts cannot be redistributed. To search with your own phrases, run the project locally." }
+col_pos = { es = "Puesto", en = "Position" }
+col_review = { es = "Reseña", en = "Review" }
+col_rank_meaning = { es = "Por significado", en = "By meaning" }
+col_rank_words = { es = "Por palabras", en = "By words" }
+col_answers = { es = "Responde", en = "Answers" }
+yes = { es = "Sí", en = "Yes" }
+no = { es = "No", en = "No" }
+precision_title = { es = "Precisión por consulta (P@5)", en = "Precision by query (P@5)" }
+col_query = { es = "Consulta", en = "Query" }
+sql_title = { es = "Consulta SQL", en = "SQL query" }
+footer = { es = "Evaluación con 20 consultas sobre 5.000 reseñas en español. Búsqueda híbrida con SQL y pgvector.", en = "Evaluation with 20 queries on 5,000 Spanish-language reviews. Hybrid search with SQL and pgvector." }

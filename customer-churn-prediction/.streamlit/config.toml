@@ -3,8 +3,11 @@ headless = true
 port = 8501
 
 [theme]
-primaryColor = "#1f77b4"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f0f2f6"
-textColor = "#262730"
-font = "sans serif"
+base = "dark"
+primaryColor = "#f4f2ef"
+backgroundColor = "#531c0e"
+secondaryBackgroundColor = "#742c17"
+textColor = "#ffffff"
+
+[client]
+toolbarMode = "minimal"

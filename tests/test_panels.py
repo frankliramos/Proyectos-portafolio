@@ -1,5 +1,4 @@
 """Abre los paneles con componente propio y comprueba los datos que reciben, en ambos idiomas."""
-import json
 import re
 import sys
 import tomllib
@@ -7,30 +6,8 @@ import types
 from pathlib import Path
 
 import pytest
-import streamlit as st
-from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-@pytest.fixture
-def open_panel(monkeypatch):
-    """AppTest no monta componentes v2: se sustituye el montaje y se recogen sus datos."""
-    st.cache_data.clear()
-    st.cache_resource.clear()
-
-    def run(script, lang=None, state=None):
-        received = []
-        monkeypatch.setattr(st.components.v2, "component", lambda name, css, js: lambda **kw: received.append(kw))
-        app = AppTest.from_file(str(ROOT / script), default_timeout=120)
-        if lang:
-            app.query_params["lang"] = lang
-        if state:
-            app.session_state["panel"] = state
-        app.run()
-        assert not app.exception and not app.error
-        return json.loads(json.dumps(received[-1]["data"], allow_nan=False))
-    return run
 
 
 @pytest.fixture

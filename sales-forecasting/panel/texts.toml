@@ -1,0 +1,72 @@
+footer = { es = "Corporación Favorita · Validación de XGBoost con GPU durante 15 días", en = "Corporación Favorita · 15-day validation of XGBoost on GPU" }
+missing = { es = "Las ventas diarias no se publican con el panel. Aquí están los resultados de la validación.", en = "Daily sales are not published with the dashboard. These are the validation results." }
+scope = { es = "Validación de XGBoost con los 15 últimos días del historial, del 1 al 15 de agosto de 2017. Ventas de Corporación Favorita en Ecuador.", en = "XGBoost validation on the last 15 days of history, from August 1 to 15, 2017. Corporación Favorita sales in Ecuador." }
+share = { es = "{error} de error absoluto", en = "{error} absolute error" }
+sold = { es = "Ventas reales, 100 %", en = "Actual sales, 100%" }
+stores = { es = "tiendas", en = "stores" }
+families = { es = "categorías", en = "categories" }
+forecasts = { es = "previsiones diarias", en = "daily forecasts" }
+measure = { es = "Cómo se mide", en = "How it is measured" }
+rmsle = { es = "El RMSLE compara las ventas en escala logarítmica, así que un mismo error relativo pesa casi igual en categorías grandes y pequeñas.", en = "RMSLE compares sales on a logarithmic scale, so the same relative error counts almost equally in large and small categories." }
+wapeOnly = { es = "El WAPE suma los errores absolutos de cada día, tienda y categoría y los divide por las ventas reales.", en = "WAPE divides the sum of absolute errors for each day, store and category by actual sales." }
+headline = { es = "El error de la previsión equivale al {error} de las ventas.", en = "The forecast error amounts to {error} of sales." }
+undefinedError = { es = "Sin ventas reales para calcular el error relativo.", en = "There are no actual sales to calculate relative error." }
+period = { es = "Validación del {start} al {end} · {days} días", en = "Validation from {start} to {end} · {days} days" }
+global = { es = "Validación completa", en = "Full validation" }
+actual = { es = "Ventas reales", en = "Actual sales" }
+forecast = { es = "Previsión", en = "Forecast" }
+wape = { es = "Error (WAPE)", en = "Error (WAPE)" }
+bias = { es = "Sesgo", en = "Bias" }
+diff = { es = "Diferencia", en = "Difference" }
+allStores = { es = "Todas las tiendas", en = "All stores" }
+store = { es = "Tienda", en = "Store" }
+family = { es = "Categoría", en = "Category" }
+all = { es = "Todas", en = "All" }
+daily = { es = "Ventas reales y previstas por día", en = "Actual and forecast sales by day" }
+dashed = { es = "Previsión (línea discontinua)", en = "Forecast (dashed line)" }
+axis = { es = "El eje vertical puede empezar por encima de cero.", en = "The vertical axis may start above zero." }
+matrix = { es = "Error por tienda y categoría", en = "Error by store and category" }
+choose = { es = "Pulsa una casilla para ver su previsión.", en = "Select a cell to see its forecast." }
+formula = { es = "El WAPE suma los errores absolutos de cada día, tienda y categoría y los divide por las ventas reales. El sesgo mide cuánto se desvía el total previsto del real.", en = "WAPE divides the sum of absolute errors for each day, store and category by actual sales. Bias measures how far the forecast total differs from the actual total." }
+zero = { es = "El guion indica que faltan datos o que las ventas suman cero.", en = "A dash means data is missing or total sales are zero." }
+date = { es = "Fecha", en = "Date" }
+dayTable = { es = "Unidades previstas por día", en = "Daily forecast units" }
+model = { es = "Variables del modelo", en = "Model features" }
+oil = { es = "Precio diario del petróleo WTI.", en = "Daily WTI crude oil price." }
+transactions = { es = "Rezagos y medias móviles de las transacciones por tienda.", en = "Lags and moving averages of transactions by store." }
+history = { es = "Rezagos y medias móviles de ventas de 7 a 30 días.", en = "Sales lags and moving averages over 7 to 30 days." }
+calendar = { es = "Feriados, fines de semana y promociones.", en = "Holidays, weekends and promotions." }
+training = { es = "XGBoost se entrenó con log(1 + ventas).", en = "XGBoost was trained on log(1 + sales)." }
+f0 = { es = "Automoción", en = "Automotive" }
+f1 = { es = "Cuidado infantil", en = "Baby care" }
+f2 = { es = "Belleza", en = "Beauty" }
+f3 = { es = "Bebidas", en = "Beverages" }
+f4 = { es = "Libros", en = "Books" }
+f5 = { es = "Panadería", en = "Bread and bakery" }
+f6 = { es = "Fiestas", en = "Celebration" }
+f7 = { es = "Limpieza", en = "Cleaning" }
+f8 = { es = "Lácteos", en = "Dairy" }
+f9 = { es = "Charcutería", en = "Deli" }
+f10 = { es = "Huevos", en = "Eggs" }
+f11 = { es = "Congelados", en = "Frozen foods" }
+f12 = { es = "Abarrotes I", en = "Grocery I" }
+f13 = { es = "Abarrotes II", en = "Grocery II" }
+f14 = { es = "Ferretería", en = "Hardware" }
+f15 = { es = "Hogar y cocina I", en = "Home and kitchen I" }
+f16 = { es = "Hogar y cocina II", en = "Home and kitchen II" }
+f17 = { es = "Electrodomésticos", en = "Home appliances" }
+f18 = { es = "Cuidado del hogar", en = "Home care" }
+f19 = { es = "Ropa de mujer", en = "Women’s clothing" }
+f20 = { es = "Jardinería", en = "Lawn and garden" }
+f21 = { es = "Lencería", en = "Lingerie" }
+f22 = { es = "Licores, vino y cerveza", en = "Liquor, wine and beer" }
+f23 = { es = "Revistas", en = "Magazines" }
+f24 = { es = "Carnes", en = "Meats" }
+f25 = { es = "Cuidado personal", en = "Personal care" }
+f26 = { es = "Mascotas", en = "Pet supplies" }
+f27 = { es = "Reproductores y electrónica", en = "Players and electronics" }
+f28 = { es = "Aves", en = "Poultry" }
+f29 = { es = "Comida preparada", en = "Prepared foods" }
+f30 = { es = "Frutas y verduras", en = "Produce" }
+f31 = { es = "Artículos escolares y de oficina", en = "School and office supplies" }
+f32 = { es = "Pescados y mariscos", en = "Seafood" }

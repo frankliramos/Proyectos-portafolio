@@ -83,5 +83,6 @@ ui.show("turbofan", lang, PROJECT / "panel", source="turbofan-predictive-mainten
     "runs": st.session_state.get("runs", 0),
     "thresholds": {"critical": CRITICAL, "warning": WARNING},
     "series": series(chosen if chosen in ids else urgent),
-    "card": f"{ui.REPOSITORY}/blob/main/turbofan-predictive-maintenance/MODEL_CARD.md",
+    "card": f"{ui.REPOSITORY}/blob/main/turbofan-predictive-maintenance/"
+            f"MODEL_CARD{'_ES' if lang == 'es' else ''}.md",
 }, on={"engine": lambda: None, "recompute": recompute})

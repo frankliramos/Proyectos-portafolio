@@ -1,0 +1,44 @@
+# Textos del panel en ambos idiomas. {nombre} se sustituye desde panel.js.
+locale = { es = "es-ES", en = "en-US" }
+title_one = { es = "Ejemplo con {total} pedidos sintéticos: {when}se canceló {dead} de {on}, el {share} del importe.", en = "Example with {total} synthetic orders: {when}{dead} of {on} was cancelled, {share} of the amount." }
+title_many = { es = "Ejemplo con {total} pedidos sintéticos: {when}se cancelaron {dead} de {on}, el {share} del importe.", en = "Example with {total} synthetic orders: {when}{dead} of {on} were cancelled, {share} of the amount." }
+in_jan = { es = "en enero ", en = "in January " }
+in_feb = { es = "en febrero ", en = "in February " }
+subtitle = { es = "Importes en pesos chilenos (CLP). La altura de cada columna es el importe del pedido.", en = "Amounts in Chilean pesos (CLP). Each column's height is the order amount." }
+synthetic = { es = "Datos sintéticos de demostración", en = "Synthetic demonstration data" }
+ch_web = { es = "Online", en = "Online" }
+ch_store = { es = "Tienda", en = "Store" }
+ch_marketplace = { es = "Marketplace", en = "Marketplace" }
+completed = { es = "Completado", en = "Completed" }
+cancelled = { es = "Cancelado", en = "Cancelled" }
+month_label = { es = "Mes", en = "Month" }
+month_all = { es = "Todos", en = "All" }
+month_01 = { es = "Enero", en = "January" }
+month_02 = { es = "Febrero", en = "February" }
+by_channel = { es = "Importe por canal", en = "Amount by channel" }
+by_status = { es = "Importe por estado", en = "Amount by status" }
+orders = { es = "Pedidos", en = "Orders" }
+orders_region = { es = "Tabla de pedidos", en = "Orders table" }
+col_date = { es = "Fecha", en = "Date" }
+col_channel = { es = "Canal", en = "Channel" }
+col_status = { es = "Estado", en = "Status" }
+col_amount = { es = "Importe", en = "Amount" }
+order_one = { es = "{n} pedido", en = "{n} order" }
+order_many = { es = "{n} pedidos", en = "{n} orders" }
+k_label = { es = "{n} mil", en = "{n}k" }
+query_result = { es = "Resultado de la consulta", en = "Query result" }
+query_note = { es = "La consulta se ejecutó en Amazon Athena; este panel la repite en memoria con SQLite.", en = "The query ran on Amazon Athena; this dashboard repeats it in memory with SQLite." }
+col_month = { es = "Mes", en = "Month" }
+col_orders = { es = "Pedidos", en = "Orders" }
+col_revenue = { es = "Ingresos (CLP)", en = "Revenue (CLP)" }
+col_rank = { es = "Posición", en = "Rank" }
+sql_title = { es = "Consulta SQL", en = "SQL query" }
+athena_title = { es = "Ejecución en Amazon Athena", en = "Amazon Athena run" }
+athena_item = { es = "Dato", en = "Item" }
+athena_value = { es = "Valor", en = "Value" }
+athena_date = { es = "Fecha y región", en = "Date and region" }
+athena_id = { es = "ID de la consulta", en = "Query ID" }
+athena_engine = { es = "Motor", en = "Engine" }
+athena_scanned = { es = "Datos leídos", en = "Data scanned" }
+athena_time = { es = "Tiempo total", en = "Total time" }
+footer = { es = "10 pedidos sintéticos de demostración. Consulta ejecutada en Amazon Athena y repetida con SQLite.", en = "10 synthetic demonstration orders. Query executed on Amazon Athena and repeated with SQLite." }

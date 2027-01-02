@@ -1,0 +1,52 @@
+byScore = { es = "El {first} de las reseñas de una estrella corresponde a pedidos tarde o sin entrega. Entre las de cinco, el {last}.", en = "Late or undelivered orders account for {first} of one-star reviews and {last} of five-star reviews." }
+byDelivery = { es = "Sin entrega, el {first} de las reseñas es de una estrella. Cuando llega a tiempo, el {last}.", en = "One-star reviews account for {first} of undelivered orders and {last} of on-time deliveries." }
+intro = { es = "{total} reseñas de Olist. Cada punto representa unas {n}. La asociación entre nota y entrega no demuestra causalidad.", en = "{total} Olist reviews. Each dot represents about {n}. The link between ratings and delivery does not establish causation." }
+group = { es = "Agrupar por", en = "Group by" }
+scoreMode = { es = "Por nota", en = "By rating" }
+deliveryMode = { es = "Por entrega", en = "By delivery" }
+undelivered = { es = "Sin entrega", en = "Undelivered" }
+late = { es = "Tarde", en = "Late" }
+onTime = { es = "A tiempo", en = "On time" }
+stars = { es = "{n} estrellas", en = "{n} stars" }
+star = { es = "Una estrella", en = "One star" }
+reviews = { es = "Reseñas", en = "Reviews" }
+problem = { es = "Tarde o sin entrega", en = "Late or undelivered" }
+oneStar = { es = "con 1 ★", en = "with 1 ★" }
+topics = { es = "Pedidos tarde o sin entrega por tema", en = "Late or undelivered orders by topic" }
+topicNote = { es = "Se usan las {n} reseñas más cercanas por significado a cada tema. Pulsa un tema para ver la nota media.", en = "Each topic uses the {n} closest reviews by meaning. Select a topic to see its average rating." }
+overall = { es = "Todas las reseñas", en = "All reviews" }
+average = { es = "Nota media", en = "Average rating" }
+missing = { es = "No llegó", en = "Not received" }
+broken = { es = "Llegó roto", en = "Arrived broken" }
+wrong = { es = "Producto equivocado", en = "Wrong product" }
+part = { es = "Falta una parte", en = "Missing part" }
+service = { es = "Mala atención", en = "Poor service" }
+satisfied = { es = "Satisfecho", en = "Satisfied" }
+aws = { es = "La misma búsqueda en dos servicios de AWS", en = "The same search on two AWS services" }
+measurement = { es = "Medición del {date} en {region} con {n} vectores en cada base. Latencia de red de {ms} ms. Las búsquedas se midieron desde el equipo local.", en = "Measured on {date} in {region} with {n} vectors in each database. Network latency was {ms} ms. Searches were timed from the local computer." }
+recall = { es = "Recall@50", en = "Recall@50" }
+recallFilters = { es = "Recall@50 con filtros", en = "Recall@50 with filters" }
+latency = { es = "Mediana", en = "Median latency" }
+latencyFilters = { es = "Mediana con filtros", en = "Median latency with filters" }
+precision = { es = "Precisión por modelo y tema", en = "Precision by model and topic" }
+precisionNote = { es = "P@50 mide la proporción de resultados con palabras del tema entre los primeros 50.", en = "P@50 measures the share of the top 50 results containing topic keywords." }
+query = { es = "Idioma de la consulta", en = "Query language" }
+spanish = { es = "Español", en = "Spanish" }
+portuguese = { es = "Portugués", en = "Portuguese" }
+explore = { es = "Explorar reseñas", en = "Explore reviews" }
+topic = { es = "Tema", en = "Topic" }
+delivery = { es = "Entrega", en = "Delivery" }
+rating = { es = "Nota", en = "Rating" }
+min = { es = "Nota mínima", en = "Minimum rating" }
+max = { es = "Nota máxima", en = "Maximum rating" }
+category = { es = "Categoría", en = "Category" }
+all = { es = "Todas", en = "All" }
+empty = { es = "Ninguna reseña cumple estos filtros.", en = "No reviews match these filters." }
+median = { es = "Mediana de días de atraso", en = "Median days late" }
+histogram = { es = "Días de atraso de los pedidos tardíos", en = "Days late for delayed orders" }
+days = { es = "Días de atraso", en = "Days late" }
+rank = { es = "Cercanía", en = "Closeness" }
+state = { es = "Estado", en = "State" }
+body = { es = "Reseña original", en = "Original review" }
+privacy = { es = "Los días negativos indican una entrega anticipada. Se ocultaron los textos con correos o números de contacto.", en = "Negative days indicate early delivery. Reviews with email addresses or contact numbers were hidden." }
+footer = { es = "Datos de <a href=\"https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce\">Brazilian E-Commerce Public Dataset by Olist</a> · <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>", en = "Data from <a href=\"https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce\">Brazilian E-Commerce Public Dataset by Olist</a> · <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>" }

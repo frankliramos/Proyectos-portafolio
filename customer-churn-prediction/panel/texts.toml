@@ -1,0 +1,88 @@
+footer = { es = "Telecomunicaciones · XGBoost · Muestra de prueba de Telco Customer Churn", en = "Telecommunications · XGBoost · Telco Customer Churn test set" }
+missingModel = { es = "Falta un archivo del modelo o de los datos de prueba. Revisa los archivos de models y data/raw.", en = "A model or test data file is missing. Check the files in models and data/raw." }
+missingMetrics = { es = "Falta results/metrics.json. Ejecuta python -m src.pipeline para generar las métricas.", en = "The file results/metrics.json is missing. Run python -m src.pipeline to generate the metrics." }
+wrongModel = { es = "Las métricas guardadas corresponden a otro modelo. Ejecuta python -m src.pipeline para actualizarlas.", en = "The saved metrics belong to another model. Run python -m src.pipeline to update them." }
+headline = { es = "En el grupo de riesgo alto abandonó el {high} de los clientes. En el bajo, el {low}.", en = "In the high-risk group, {high} of customers left. In the low-risk group, {low} left." }
+title = { es = "Riesgo de abandono por segmento", en = "Churn risk by segment" }
+intro = { es = "En la muestra de prueba de {n} clientes, abandonó el {rate}. El ancho de cada recipiente representa el número de clientes y el nivel indica la proporción que abandonó.", en = "Of the {n} customers in the test set, {rate} left. Each vessel’s width represents the number of customers and its fill level shows the share who left." }
+low = { es = "Bajo", en = "Low" }
+medium = { es = "Medio", en = "Medium" }
+high = { es = "Alto", en = "High" }
+tip = { es = "{name} · {n} clientes, el {share} de la muestra", en = "{name} · {n} customers, {share} of the sample" }
+rank = { es = "Cómo ordena el modelo", en = "How the model ranks customers" }
+interval = { es = "Intervalo del 95 % de {a} a {b}", en = "95% interval from {a} to {b}" }
+top = { es = "Entre los {n} clientes con más riesgo, abandonó el {rate}.", en = "Of the {n} customers at highest risk, {rate} left." }
+recall = { es = "El modelo detecta el {rate} de los abandonos", en = "The model detects {rate} of customers who leave" }
+threshold = { es = "Umbral de decisión del modelo", en = "Model decision threshold" }
+predictStay = { es = "Predice que sigue", en = "Predicted to stay" }
+predictLeave = { es = "Predice abandono", en = "Predicted to leave" }
+stay = { es = "Siguió", en = "Stayed" }
+leave = { es = "Abandonó", en = "Left" }
+importance = { es = "Variables con más peso en el modelo", en = "Most influential model features" }
+gain = { es = "La ganancia mide cuánto mejora el modelo al usar cada variable.", en = "Gain measures how much each feature improves the model." }
+calibration = { es = "Probabilidad prevista y abandono real", en = "Predicted probability and actual churn" }
+diagonal = { es = "En la diagonal, la previsión coincide con lo observado. Brier {score}.", en = "On the diagonal, predictions match observations. Brier score {score}." }
+predicted = { es = "Previsto", en = "Predicted" }
+observed = { es = "Observado", en = "Observed" }
+savings = { es = "Escenario de ahorro sin verificar", en = "Unverified savings scenario" }
+annual = { es = "Ahorro neto anualizado en la muestra de prueba, en USD.", en = "Annualized net savings in the test set, in USD." }
+assumptions = { es = "El escenario supone una tasa de retención del {success} y un coste por oferta del {cost} del cargo mensual, incluidos los falsos positivos. Se extrapola a {months} meses.", en = "The scenario assumes a retention rate of {success} and a cost per offer of {cost} of the monthly charge, including false positives. The estimate covers {months} months." }
+distribution = { es = "Distribución del riesgo", en = "Risk distribution" }
+customers = { es = "Clientes", en = "Customers" }
+risk = { es = "Riesgo", en = "Risk" }
+probability = { es = "Probabilidad de abandono", en = "Churn probability" }
+rate = { es = "Abandono real", en = "Actual churn" }
+strategy = { es = "Estrategia de retención", en = "Retention strategy" }
+lowPlan = { es = "Mantener el programa de fidelización, ofrecer servicios adicionales y mantener el contacto.", en = "Maintain the loyalty program, offer additional services and stay in touch." }
+mediumPlan = { es = "Enviar beneficios personalizados por correo y consultar la satisfacción del cliente.", en = "Email personalized benefits and ask about customer satisfaction." }
+highPlan = { es = "Llamar cuanto antes, ofrecer un beneficio personalizado y proponer un contrato anual.", en = "Call promptly, offer a personalized benefit and suggest an annual contract." }
+simulator = { es = "Simulador de riesgo individual", en = "Individual risk simulator" }
+submit = { es = "Predecir riesgo", en = "Predict risk" }
+pending = { es = "Calculando el riesgo…", en = "Calculating risk…" }
+invalid = { es = "Revisa los datos del cliente y vuelve a intentarlo.", en = "Check the customer details and try again." }
+lowAdvice = { es = "Mantener el plan de fidelización.", en = "Maintain the loyalty plan." }
+mediumAdvice = { es = "Hacer seguimiento y considerar un correo con beneficios.", en = "Follow up and consider emailing benefits." }
+highAdvice = { es = "Llamar cuanto antes y ofrecer un beneficio personalizado.", en = "Call promptly and offer a personalized benefit." }
+Gender = { es = "Género", en = "Gender" }
+SeniorCitizen = { es = "Persona mayor", en = "Senior citizen" }
+Partner = { es = "Pareja", en = "Partner" }
+Dependents = { es = "Dependientes", en = "Dependents" }
+TenureMonths = { es = "Antigüedad en meses", en = "Tenure in months" }
+PhoneService = { es = "Servicio telefónico", en = "Phone service" }
+MultipleLines = { es = "Varias líneas", en = "Multiple lines" }
+InternetService = { es = "Servicio de internet", en = "Internet service" }
+OnlineSecurity = { es = "Seguridad en línea", en = "Online security" }
+OnlineBackup = { es = "Copia de seguridad en línea", en = "Online backup" }
+DeviceProtection = { es = "Protección de dispositivos", en = "Device protection" }
+TechSupport = { es = "Soporte técnico", en = "Tech support" }
+StreamingTV = { es = "TV en línea", en = "Streaming TV" }
+StreamingMovies = { es = "Películas en línea", en = "Streaming movies" }
+Contract = { es = "Contrato", en = "Contract" }
+PaperlessBilling = { es = "Factura electrónica", en = "Paperless billing" }
+PaymentMethod = { es = "Método de pago", en = "Payment method" }
+MonthlyCharges = { es = "Cargo mensual (USD)", en = "Monthly charges (USD)" }
+TotalCharges = { es = "Cargos totales (USD)", en = "Total charges (USD)" }
+Female = { es = "Mujer", en = "Female" }
+Male = { es = "Hombre", en = "Male" }
+Yes = { es = "Sí", en = "Yes" }
+No = { es = "No", en = "No" }
+Nophoneservice = { es = "Sin teléfono", en = "No phone service" }
+Nointernetservice = { es = "Sin internet", en = "No internet service" }
+DSL = { es = "DSL", en = "DSL" }
+Fiberoptic = { es = "Fibra óptica", en = "Fiber optic" }
+Monthtomonth = { es = "Mes a mes", en = "Month-to-month" }
+Oneyear = { es = "Un año", en = "One year" }
+Twoyear = { es = "Dos años", en = "Two years" }
+Banktransferautomatic = { es = "Transferencia automática", en = "Automatic bank transfer" }
+Creditcardautomatic = { es = "Tarjeta de crédito automática", en = "Automatic credit card" }
+Electroniccheck = { es = "Cheque electrónico", en = "Electronic check" }
+Mailedcheck = { es = "Cheque por correo", en = "Mailed check" }
+ContractMonthtomonth = { es = "Contrato mes a mes", en = "Monthly contract" }
+OnlineSecurityNo = { es = "Sin seguridad en línea", en = "No online security" }
+InternetServiceFiberoptic = { es = "Internet por fibra", en = "Fiber internet" }
+DependentsYes = { es = "Con dependientes", en = "With dependents" }
+TechSupportNo = { es = "Sin soporte técnico", en = "No tech support" }
+ContractTwoyear = { es = "Contrato de dos años", en = "Two-year contract" }
+DependentsNo = { es = "Sin dependientes", en = "No dependents" }
+InternetServiceDSL = { es = "Internet por DSL", en = "DSL internet" }
+ContractOneyear = { es = "Contrato de un año", en = "One-year contract" }

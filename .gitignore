@@ -44,3 +44,5 @@ Thumbs.db
 !customer-churn-prediction/models/metadata.json
 !customer-churn-prediction/models/xgboost_churn_v2_*.json
 !customer-churn-prediction/models/xgboost_churn_v2_*.joblib
+
+sales-forecasting/data/
