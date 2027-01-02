@@ -17,6 +17,7 @@ Franklin Ramos
 | [Financial sentiment analysis](./financial-sentiment-analysis) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/) | Classifies financial text as positive, neutral or negative. The FinBERT model card reports 87.3% accuracy, 86.1% macro F1 and 0.94 ROC-AUC for the project based on 4,840 annotated Financial PhraseBank sentences. |
 | [Telecom customer churn prediction](./customer-churn-prediction) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/) | Uses XGBoost to estimate churn risk in the Telco Customer Churn dataset. The project evaluates how the decision threshold affects which customers are selected for a retention offer. |
 | [AWS sales analytics](./aws-sales-analytics) | — | Ranks sales channels by monthly revenue using synthetic orders. Run on Amazon Athena and tested locally with SQLite. |
+| [Customer complaints: vectors and SQL on AWS](./olist-complaints-search) | — | Searches 40,950 reviews by meaning and joins them with order delivery data. 68% of poor-service complaints belong to late or undelivered orders, compared with 14% overall. Compares Aurora with pgvector and S3 Vectors. |
 
 ## Limitations
 
