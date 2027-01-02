@@ -13,6 +13,7 @@ venv/
 
 # Data
 *.csv
+!turbofan-predictive-maintenance/results/metrics_lstm_test.csv
 *.parquet
 *.pkl
 *.h5

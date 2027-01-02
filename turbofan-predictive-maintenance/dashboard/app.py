@@ -67,6 +67,7 @@ def stop(key, error):
 
 try:
     load_data()
+    metrics = pd.read_csv(PROJECT / "results" / "metrics_lstm_test.csv").iloc[0].to_dict()
 except Exception as error:
     stop("error_data", error)
 try:
@@ -80,6 +81,7 @@ chosen = ui.value("engine", urgent)
 
 ui.show("turbofan", lang, PROJECT / "panel", source="turbofan-predictive-maintenance", data={
     "fleet": fleet,
+    "metrics": metrics,
     "runs": st.session_state.get("runs", 0),
     "thresholds": {"critical": CRITICAL, "warning": WARNING},
     "series": series(chosen if chosen in ids else urgent),

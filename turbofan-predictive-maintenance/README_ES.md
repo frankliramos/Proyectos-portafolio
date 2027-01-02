@@ -59,12 +59,14 @@ turbofan-predictive-maintenance/
 │   ├── 02_model_baseline_fd001.ipynb  # Modelos baseline (Random Forest)
 │   └── 03_model_lstm_fd001.ipynb  # Entrenamiento del modelo LSTM
 ├── results/                        # Resultados de evaluación del modelo
+│   ├── metrics_lstm_test.csv
 │   ├── metrics_rf_baseline.csv
 │   └── feature_importance_rf.csv
 └── src/                            # Módulos de código fuente
     ├── __init__.py
     ├── config.py                   # Configuración y rutas
     ├── data_loading.py             # Utilidades de carga de datos
+    ├── evaluate_test.py            # Evaluación de la LSTM en prueba
     ├── features.py                 # Funciones de ingeniería de características
     ├── models.py                   # Arquitecturas de modelos PyTorch
     └── inference.py                # Motor de inferencia para predicciones
@@ -134,7 +136,13 @@ Arquitectura:
 
 ### Evaluación
 
-El [Random Forest de referencia](./results/metrics_rf_baseline.csv) obtuvo en prueba un MAE de **22,09 ciclos**, un RMSE de **30,81 ciclos** y un R² de **0,45**. La evaluación independiente de la LSTM está pendiente. El [notebook 03](./notebooks/03_model_lstm_fd001.ipynb) registra un RMSE de **1,17 ciclos** sobre las trayectorias de entrenamiento.
+La [LSTM](./results/metrics_lstm_test.csv) obtuvo un **MAE de 13,87 ciclos**, un **RMSE de 18,09 ciclos** y un **R² de 0,81** en los 100 motores de prueba de FD001, que se excluyeron del entrenamiento. Para cada motor se comparó la predicción del último ciclo observado con el RUL real sin recortar de `RUL_FD001.txt`.
+
+Para reproducir las métricas, ejecuta `python src/evaluate_test.py` desde el directorio del proyecto con los datos originales y los archivos del modelo en `models/`. El [script](./src/evaluate_test.py) escribe los resultados en `results/metrics_lstm_test.csv`.
+
+El [Random Forest de referencia](./results/metrics_rf_baseline.csv) obtuvo en prueba un MAE de **22,09 ciclos**, un RMSE de **30,81 ciclos** y un R² de **0,45**.
+
+El [notebook 03](./notebooks/03_model_lstm_fd001.ipynb) registra un RMSE de **1,17 ciclos** sobre las trayectorias de entrenamiento.
 
 Consulta la [ficha del modelo](./MODEL_CARD_ES.md).
 
