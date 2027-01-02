@@ -1,13 +1,15 @@
 # Model card for the XGBoost retail sales forecaster
 
+[Versión en español](./MODEL_CARD_ES.md)
+
 Franklin Ramos · v1.0 · March 2026 · MIT  
 Model card format from Mitchell et al. (2019). [Google Model Cards](https://modelcards.withgoogle.com/about)
 
 ## Data and intended use
 
-The model estimates daily unit sales by store and product family over 15 days. The processed Corporación Favorita data covers January 2013 to August 2017, with 2,947,428 rows, 54 stores and 33 product families.
+The model estimates daily unit sales by store and product family over 15 days. [Notebook 02](./notebooks/02_modelado_ventas.ipynb) reports 2,947,428 processed rows.
 
-The processed table has 27 columns. The modeling notebook selects a subset that includes past sales and transactions, calendar variables, oil price, store type and cluster, product family, and promotions.
+The validation export covers 54 stores and 33 product families. The processed table has 27 columns. The modeling notebook selects a subset that includes past sales and transactions, calendar variables, oil price, store type and cluster, product family, and promotions.
 
 | Input group | Columns |
 |-------------|---------|
@@ -22,7 +24,7 @@ The table also includes `year`, `city` and `state`, which are outside the model'
 
 ## Training and validation
 
-The documented environment uses XGBoost 2.x. The notebook configures it with `tree_method='hist'` and `device='cuda'`. It fits `log1p(sales)` using the default regression objective (`reg:squarederror`) and sets a learning rate of 0.03 rather than the 0.3 previously listed. For dashboard predictions, the notebook clips negative log-scale predictions to 0 and applies `expm1`.
+The 15-day run fits `log1p(sales)` with XGBoost using `tree_method='hist'`, `device='cuda'`, learning rate 0.03 and maximum depth 10. The last 15 days serve as the validation set for early stopping and scoring. The notebook clips negative log-scale predictions to 0 and applies `expm1` to recover units.
 
 | Evaluation | Metric | Value |
 |------------|--------|-------|
@@ -34,9 +36,9 @@ The log for the 30-day run includes boosting round 1,277. The 15-day experiment 
 
 ## Limitations
 
-The holdout covers known stores and families in Ecuador. The model estimates units, and the dashboard displays saved predictions without testing inventory decisions or horizons beyond 15 days. The preprocessing shifts historical rolling windows by 16 observations, but fills missing transaction features with store averages before the temporal split.
+The holdout covers stores and families in Ecuador. The model estimates units, and the dashboard displays saved predictions without testing inventory decisions or horizons beyond 15 days. The preprocessing shifts historical rolling windows by 16 observations, but fills missing transaction features with store averages before the temporal split.
 
-The notebook does not substantiate the earlier ~83% accuracy interpretation, the lag-7 baseline of ~31% WAPE and ~45% improvement, or the segment estimates of ~11% for Grocery & Cleaning, ~15% for Beverages & Produce, ~28% for Automotive & Books, and ~22% for holidays. It also does not measure a promotional bias of ~+10%, deterioration after 3 months, latency below 50 ms, or serving capacity for 54×33 combinations. A retraining threshold above 5% WAPE drift and a 7-day monitoring window were proposals with no evaluation here.
+The public dashboard shows only the validation results, because the sales data is not published. With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
 
 ## References
 

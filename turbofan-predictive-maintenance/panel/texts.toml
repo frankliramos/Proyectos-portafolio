@@ -1,0 +1,80 @@
+# Textos del panel en ambos idiomas. {nombre} se sustituye desde panel.js.
+title_many = { es = "{n} de los {total} motores tienen menos de {limit} ciclos restantes. El motor {id} es el más urgente.", en = "{n} of the {total} engines have fewer than {limit} cycles left. Engine {id} is the most urgent." }
+title_one = { es = "{n} de los {total} motores tiene menos de {limit} ciclos restantes. El motor {id} es el más urgente.", en = "{n} of the {total} engines has fewer than {limit} cycles left. Engine {id} is the most urgent." }
+title_none = { es = "Ninguno de los {total} motores tiene menos de {limit} ciclos restantes.", en = "None of the {total} engines has fewer than {limit} cycles left." }
+critical = { es = "Crítico", en = "Critical" }
+warning = { es = "Precaución", en = "Warning" }
+ok = { es = "Normal", en = "Normal" }
+none = { es = "Sin predicción", en = "No prediction" }
+range_critical = { es = "menos de {a} ciclos", en = "fewer than {a} cycles" }
+range_warning = { es = "de {a} a menos de {b}", en = "{a} to fewer than {b}" }
+range_ok = { es = "{b} o más", en = "{b} or more" }
+range_none = { es = "historial corto", en = "short history" }
+list_critical = { es = "Críticos, del más al menos urgente", en = "Critical, most urgent first" }
+list_warning = { es = "En precaución, del más al menos urgente", en = "Warning, most urgent first" }
+list_ok = { es = "Normales, del más al menos urgente", en = "Normal, most urgent first" }
+list_none = { es = "Sin predicción: menos de 30 ciclos registrados", en = "No prediction: fewer than 30 recorded cycles" }
+list_search = { es = "Motores que empiezan por {q}", en = "Engines starting with {q}" }
+list_empty = { es = "No hay ningún motor {q}", en = "There is no engine {q}" }
+states = { es = "Estado de los motores", en = "Engine status" }
+search = { es = "Buscar motor", en = "Find engine" }
+number = { es = "Número", en = "Number" }
+of = { es = "{n} de {total}", en = "{n} of {total}" }
+more = { es = "Ver {n} más", en = "Show {n} more" }
+engine = { es = "Motor {id}", en = "Engine {id}" }
+engine_label = { es = "Motor {id}, {v} ciclos restantes, {state}", en = "Engine {id}, {v} cycles left, {state}" }
+ring = { es = "Ciclos restantes que estima el modelo. El anillo completo equivale a {n} ciclos.", en = "Cycles left as estimated by the model. A full ring stands for {n} cycles." }
+ring_max = { es = "Ciclos restantes que estima el modelo. El anillo completo equivale a {n} ciclos, el máximo de la flota.", en = "Cycles left as estimated by the model. A full ring stands for {n} cycles, the fleet maximum." }
+ring_mixed = { es = "Ciclos restantes que estima el modelo. La escala del anillo depende del estado de cada motor.", en = "Cycles left as estimated by the model. The ring scale depends on each engine's status." }
+left = { es = "ciclos restantes, motor {id}", en = "cycles left, engine {id}" }
+current = { es = "Ciclo actual", en = "Current cycle" }
+reference = { es = "Ciclos restantes de referencia", en = "Reference cycles left" }
+difference = { es = "Diferencia de la estimación", en = "Estimate difference" }
+sensor = { es = "Sensor {n}", en = "Sensor {n}" }
+setting = { es = "Ajuste {n}", en = "Setting {n}" }
+at_cycle = { es = "{v} en el ciclo {c}", en = "{v} at cycle {c}" }
+cycle = { es = "Ciclo", en = "Cycle" }
+explore = { es = "Explorar los sensores, elegir ciclos y descargar los datos del motor {id}", en = "Explore the sensors, choose cycles and download the data of engine {id}" }
+choose = { es = "Sensores", en = "Sensors" }
+choose_one = { es = "Selecciona al menos un sensor.", en = "Select at least one sensor." }
+cycles_from = { es = "Ciclos desde", en = "Cycles from" }
+cycles_to = { es = "hasta", en = "to" }
+all_cycles = { es = "Todos los ciclos", en = "All cycles" }
+no_cycles = { es = "El motor no tiene datos en ese rango de ciclos.", en = "The engine has no data in that cycle range." }
+stats = { es = "Estadísticas de los sensores", en = "Sensor statistics" }
+mean = { es = "Media", en = "Mean" }
+std = { es = "Desviación", en = "Std. dev." }
+count = { es = "Registros", en = "Count" }
+min = { es = "Mínimo", en = "Min" }
+max = { es = "Máximo", en = "Max" }
+rows = { es = "Datos del motor", en = "Engine data" }
+last = { es = "Últimas {n}", en = "Last {n}" }
+everything = { es = "Todo", en = "All" }
+download = { es = "Descargar CSV", en = "Download CSV" }
+spread = { es = "Cómo se reparte la flota", en = "How the fleet is spread" }
+spread_note = { es = "Motores por tramo de {n} ciclos restantes. Mueve los umbrales para cambiar los estados de todo el panel.", en = "Engines per band of {n} cycles left. Move the thresholds to change the statuses across the dashboard." }
+spread_tip = { es = "De {a} a menos de {b} ciclos", en = "{a} to fewer than {b} cycles" }
+engines = { es = "{n} motores", en = "{n} engines" }
+critical_below = { es = "Crítico por debajo de", en = "Critical below" }
+warning_below = { es = "Precaución por debajo de", en = "Warning below" }
+all_engines = { es = "Estimación de todos los motores", en = "Estimates for every engine" }
+all_states = { es = "Todos", en = "All" }
+showing = { es = "{n} de {total} motores", en = "{n} of {total} engines" }
+col_engine = { es = "Motor", en = "Engine" }
+col_rul = { es = "Estimados", en = "Estimated" }
+col_real = { es = "Referencia", en = "Reference" }
+col_state = { es = "Estado", en = "Status" }
+help = { es = "Cómo leer el panel", en = "How to read the dashboard" }
+help_read = { es = "Qué significa", en = "What it means" }
+help_read_text = { es = "Los ciclos restantes (RUL) estiman cuánto falta para la falla simulada. El estado sale de comparar esa estimación con los dos umbrales.", en = "Cycles left (RUL) estimate how long remains until the simulated failure. The status comes from comparing that estimate with the two thresholds." }
+help_compare = { es = "Cómo comparar", en = "How to compare" }
+help_compare_text = { es = "Elige un motor para ver sus sensores y comparar la estimación con el valor de referencia en su último ciclo. Una diferencia positiva indica que el modelo fue optimista.", en = "Choose an engine to see its sensors and compare the estimate with the reference value at its last cycle. A positive difference means the model was optimistic." }
+help_limits = { es = "Limitaciones", en = "Limitations" }
+help_limits_text = { es = "El modelo usa los últimos 30 ciclos y se entrenó con FD001, que simula una sola condición operativa. Da una estimación puntual y necesita todas las variables. El notebook reutiliza datos de entrenamiento al evaluar el LSTM.", en = "The model uses the last 30 cycles and was trained on FD001, which simulates a single operating condition. It gives a point estimate and needs every variable. The notebook reuses training data when evaluating the LSTM." }
+model = { es = "LSTM v1.0 de 2 capas y 64 unidades ocultas. Datos: NASA CMAPSS FD001.", en = "LSTM v1.0 with 2 layers and 64 hidden units. Data: NASA CMAPSS FD001." }
+model_card = { es = "Ficha del modelo", en = "Model card" }
+recompute = { es = "Recalcular las estimaciones", en = "Recompute the estimates" }
+computing = { es = "Recalculando…", en = "Recomputing…" }
+footer = { es = "Demostración con datos simulados de NASA CMAPSS FD001.", en = "Demonstration with simulated data from NASA CMAPSS FD001." }
+error_model = { es = "No se pudo cargar el modelo: {error}", en = "The model could not be loaded: {error}" }
+error_data = { es = "No se pudieron cargar los datos: {error}", en = "The data could not be loaded: {error}" }

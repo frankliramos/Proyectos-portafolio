@@ -3,16 +3,16 @@ version: '3.8'
 services:
   dashboard:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: turbofan-predictive-maintenance/Dockerfile
     container_name: turbofan-rul-dashboard
     ports:
       - "8501:8501"
     volumes:
       # Mount data directories for persistence
-      - ./data:/app/data
-      - ./models:/app/models
-      - ./results:/app/results
+      - ./data:/app/turbofan-predictive-maintenance/data
+      - ./models:/app/turbofan-predictive-maintenance/models
+      - ./results:/app/turbofan-predictive-maintenance/results
     environment:
       - STREAMLIT_SERVER_PORT=8501
       - STREAMLIT_SERVER_ADDRESS=0.0.0.0

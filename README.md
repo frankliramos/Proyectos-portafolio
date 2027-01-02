@@ -12,20 +12,20 @@ Franklin Ramos
 
 | Project | Dashboard | What the project covers |
 |---|---|---|
-| [Turbofan predictive maintenance](./turbofan-predictive-maintenance) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/) | Estimates remaining useful life with an LSTM in PyTorch. NASA CMAPSS FD001 covers 200 engines, 33K+ cycles and 21 sensors. Reported results are MAE ~14.2 cycles, RMSE ~19.7 cycles and R² 0.78. |
-| [Sales forecasting](./sales-forecasting) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/) | Uses XGBoost to forecast sales 15 days ahead by store and product family in Ecuador. The data covers 2.9M+ records, 54 stores and 33 product families. Reported validation results are RMSLE 0.40 and WAPE 16.9%. |
-| [Financial sentiment analysis](./financial-sentiment-analysis) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/) | Classifies financial text as positive, neutral or negative. The FinBERT model card reports 87.3% accuracy, 86.1% macro F1 and 0.94 ROC-AUC for the project based on 4,840 annotated Financial PhraseBank sentences. |
-| [Telecom customer churn prediction](./customer-churn-prediction) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/) | Uses XGBoost to estimate churn risk in the Telco Customer Churn dataset. The project evaluates how the decision threshold affects which customers are selected for a retention offer. |
-| [AWS sales analytics](./aws-sales-analytics) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/) | Ranks sales channels by monthly revenue using synthetic orders. Run on Amazon Athena and tested locally with SQLite. |
-| [Semantic search with SQL and pgvector](./semantic-search-sql) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/) | Searches 5,000 Spanish-language reviews by meaning and by words in one SQL query. On 20 test queries, precision in the first 5 results was 0.79 for the combined search and 0.37 for word search alone. |
-| [Customer complaints: vectors and SQL on AWS](./olist-complaints-search) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/) | Searches 40,950 reviews by meaning and joins them with order delivery data. 68% of poor-service complaints belong to late or undelivered orders, compared with 14% overall. Compares Aurora with pgvector and S3 Vectors. |
+| [Turbofan predictive maintenance](./turbofan-predictive-maintenance/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-fvuxxicflgewt7jxjtdzd.streamlit.app/?lang=en) | An LSTM estimates remaining useful life on NASA CMAPSS FD001. The Random Forest baseline scored 22.09 cycles MAE, 30.81 cycles RMSE and 0.45 R² on the test set. |
+| [Sales forecasting](./sales-forecasting/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-amcgczthtr4a7s3epewp2q.streamlit.app/?lang=en) | XGBoost forecasts sales 15 days ahead for 54 stores and 33 product families in Ecuador. Validation yielded an RMSLE of 0.40 and a WAPE of 16.9%. |
+| [Financial sentiment analysis](./financial-sentiment-analysis/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-erzcz3etb9efmhgmw8qxep.streamlit.app/?lang=en) | FinBERT classifies financial sentences as positive, neutral or negative. It achieved 87.8% accuracy and 86.3% macro F1 on the 968 evaluation sentences used during fine-tuning. |
+| [Telecom customer churn prediction](./customer-churn-prediction/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://proyectos-portafolio-batbljpwqey6pemu5s2dr7.streamlit.app/?lang=en) | Uses XGBoost to estimate churn risk in the Telco Customer Churn dataset. The project evaluates how the decision threshold affects which customers are selected for a retention offer. |
+| [AWS sales analytics](./aws-sales-analytics/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/?lang=en) | Ranks sales channels by monthly revenue using synthetic orders. Run on Amazon Athena and tested locally with SQLite. |
+| [Semantic search with SQL and pgvector](./semantic-search-sql/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/?lang=en) | Searches 5,000 Spanish-language reviews by meaning and by words in one SQL query. On 20 test queries, precision in the first 5 results was 0.79 for the combined search and 0.37 for word search alone. |
+| [Customer complaints: vectors and SQL on AWS](./olist-complaints-search/README.md) | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/?lang=en) | Searches 40,950 reviews by meaning and joins them with order delivery data. Of the 300 reviews closest in meaning to “poor service”, 68% belong to late or undelivered orders, compared with 14% of all reviews. Compares Aurora with pgvector and S3 Vectors. |
 
 ## Limitations
 
-- Turbofan results come from simulated engine data.
-- The sales dashboard generates synthetic data for stores 1–5 when `dashboard/data_forecast.csv` is missing. The roughly 83% complement of WAPE is a different quantity from classification accuracy.
-- The sentiment dashboard scores text using keyword rules. Its scores are separate from the FinBERT evaluation.
-- The churn dashboard needs the saved model and preprocessing files. The retention savings it displays depend on assumptions about offer cost and success rate.
+- The LSTM still needs an independent evaluation. Its RMSE of 1.17 cycles comes from training trajectories.
+- Sales. The public dashboard shows only the validation results, because the sales data is not published. With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
+- The sentiment dashboard scores text using keyword lists. The FinBERT metrics come from notebook 03.
+- The churn dashboard needs the IBM spreadsheet, saved model and preprocessing files. The retention savings it displays depend on assumptions about offer cost and success rate.
 - The AWS sales dashboard uses 10 synthetic orders and repeats the Athena query with SQLite.
 - The two search dashboards show saved results. Searching with new phrases requires running those projects locally.
 
@@ -45,7 +45,7 @@ git clone https://github.com/frankliramos/Proyectos-portafolio.git
 - `cd "Proyectos-portafolio/semantic-search-sql"`
 - `cd "Proyectos-portafolio/olist-complaints-search"`
 
-The generic command is `cd "[project-directory]"`. After entering the project folder, install the dependencies and start the dashboard.
+From the project folder, install the dependencies and start the dashboard. The apps share the `portfolio_ui/` directory at the repository root.
 
 ```bash
 pip install -r requirements.txt
@@ -64,14 +64,18 @@ Each project's README covers its own data, code and results.
 Proyectos-portafolio/
 ├── README.md
 ├── README_ES.md
+├── CONTRIBUTING.md / CONTRIBUTING_ES.md
+├── DASHBOARD_ACCESS.md / DASHBOARD_ACCESS_ES.md
+├── portfolio_ui/
 ├── LICENSE
 ├── .gitignore
 ├── .github/workflows/ci.yml
 │
 ├── turbofan-predictive-maintenance/
 │   ├── app.py
-│   ├── README.md
-│   ├── MODEL_CARD.md
+│   ├── README.md / README_ES.md
+│   ├── MODEL_CARD.md / MODEL_CARD_ES.md
+│   ├── panel/
 │   ├── data/
 │   ├── models/
 │   ├── notebooks/
@@ -82,14 +86,19 @@ Proyectos-portafolio/
 │
 ├── sales-forecasting/
 │   ├── app.py
+│   ├── panel/
 │   ├── dashboard/app.py
+│   ├── README.md / README_ES.md
+│   ├── MODEL_CARD.md / MODEL_CARD_ES.md
 │   ├── notebooks/
 │   ├── src/
 │   └── requirements.txt
 │
 ├── financial-sentiment-analysis/
 │   ├── app.py
-│   ├── README.md
+│   ├── README.md / README_ES.md
+│   ├── MODEL_CARD.md / MODEL_CARD_ES.md
+│   ├── panel/
 │   ├── data/
 │   ├── models/
 │   ├── notebooks/
@@ -98,7 +107,9 @@ Proyectos-portafolio/
 │
 ├── customer-churn-prediction/
 │   ├── app.py
-│   ├── README.md
+│   ├── README.md / README_ES.md
+│   ├── reports/
+│   ├── panel/
 │   ├── data/
 │   ├── models/
 │   ├── notebooks/
@@ -107,14 +118,16 @@ Proyectos-portafolio/
 │
 ├── aws-sales-analytics/
 │   ├── app.py
-│   ├── README.md
+│   ├── README.md / README_ES.md
+│   ├── panel/
 │   ├── athena.sh
 │   ├── data/
 │   └── sql/
 │
 ├── semantic-search-sql/
 │   ├── app.py
-│   ├── README.md
+│   ├── README.md / README_ES.md
+│   ├── panel/
 │   ├── buscador.py
 │   ├── evaluacion/
 │   ├── sql/
@@ -122,7 +135,8 @@ Proyectos-portafolio/
 │
 ├── olist-complaints-search/
 │   ├── app.py
-│   ├── README.md
+│   ├── README.md / README_ES.md
+│   ├── panel/
 │   ├── complaints.py
 │   ├── aws.py
 │   ├── dashboard/
@@ -130,7 +144,7 @@ Proyectos-portafolio/
 │   └── tests/
 │
 ├── assets/
-└── tests/test_dashboards.py
+└── tests/
 ```
 
 ## Contact and license

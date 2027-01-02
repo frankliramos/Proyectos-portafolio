@@ -45,7 +45,7 @@ XGBoost solo supera ligeramente a la regresión logística, y la diferencia es m
 
 ### Ahorro: un escenario sin verificar, no un resultado
 
-Según los supuestos, el ahorro neto anualizado va de **−12.222,60 a +17.369,91 USD**, de modo que la campaña también podría dar pérdidas. El escenario supone que se retiene entre el 15 % y el 35 % de los clientes contactados y que cada oferta cuesta entre el 10 % y el 25 % del cargo mensual, incluidas las ofertas enviadas a falsos positivos. Esos rangos salen de fuentes de baja calidad (GrowSurf, Paylode) y no los he verificado. Se retiró una cifra anterior de 74.076 USD porque dependía de una retención del 40 % sin fuente.
+Según los supuestos, el ahorro neto anualizado va de **−12.222,60 a +17.369,91 USD**, de modo que la campaña también podría dar pérdidas. El escenario supone que se retiene entre el 15 % y el 35 % de los clientes contactados y que cada oferta cuesta entre el 10 % y el 25 % del cargo mensual, incluidas las ofertas enviadas a falsos positivos. Esos rangos salen de fuentes de baja calidad (GrowSurf, Paylode) y no los he verificado.
 
 Los números completos están en [`results/metrics.json`](results/metrics.json).
 
@@ -53,9 +53,10 @@ Los números completos están en [`results/metrics.json`](results/metrics.json).
 
 ```
 customer-churn-prediction/
-├── dashboard/        app de Streamlit
+├── app.py            app de Streamlit
+├── panel/            archivos de la interfaz
 ├── notebooks/        análisis exploratorio
-├── reports/          reporte ejecutivo
+├── reports/          resumen ejecutivo en ambos idiomas
 ├── results/          metrics.json generado por el pipeline
 ├── src/              carga de datos, preprocesamiento, modelado y métricas de negocio
 └── tests/            test de fuga de datos y prueba rápida del pipeline
@@ -63,12 +64,16 @@ customer-churn-prediction/
 
 ## Cómo ejecutarlo
 
+Clona el repositorio completo para incluir `portfolio_ui/`. Guarda el archivo de IBM en `data/raw/Telco_customer_churn.xlsx`.
+
 ```bash
 python -m pip install -r requirements.txt   # fija xgboost==3.1.3
 python -m src.pipeline                      # entrena y escribe models/ y results/
 python -m pytest -q tests
-streamlit run dashboard/app.py
+streamlit run app.py
 ```
+
+[Resumen ejecutivo](./reports/Executive_Summary_ES.md)
 
 ## Limitaciones
 

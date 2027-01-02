@@ -4,7 +4,7 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.0+-red.svg)](https://streamlit.io)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-orange.svg)](https://pytorch.org)
 
-[English Version](./README.md)
+[English version](./README.md)
 
 ## Qué hace el proyecto
 
@@ -30,13 +30,17 @@ FD001 simula la degradación de motores turbofan bajo una sola condición operat
 
 **Fuente de Datos**: [NASA Prognostics Data Repository](https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/)
 
-## Estructura del Proyecto
+## Estructura del proyecto
 
 ```
 turbofan-predictive-maintenance/
 ├── app.py                          # Aplicación dashboard Streamlit
-├── README.md                       # Documentación en inglés
-├── README_ES.md                    # Este archivo (español)
+├── README.md / README_ES.md
+├── MODEL_CARD.md / MODEL_CARD_ES.md
+├── prepare_all_data.py
+├── prepare_train_data.py
+├── prepare_test_data.py
+├── panel/
 ├── requirements.txt                # Dependencias de Python
 ├── data/
 │   ├── raw/                        # Archivos de datos originales NASA CMAPSS
@@ -44,7 +48,8 @@ turbofan-predictive-maintenance/
 │   │   ├── test_FD001.txt
 │   │   └── RUL_FD001.txt
 │   └── processed/                  # Datos preprocesados
-│       └── fd001_prepared.parquet
+│       ├── fd001_prepared.parquet
+│       └── fd001_test_prepared.parquet
 ├── models/                         # Modelos entrenados y artefactos
 │   ├── lstm_model_v1.pth          # Modelo LSTM PyTorch
 │   ├── scaler_v1.pkl              # StandardScaler para normalización
@@ -65,9 +70,9 @@ turbofan-predictive-maintenance/
     └── inference.py                # Motor de inferencia para predicciones
 ```
 
-## Primeros Pasos
+## Primeros pasos
 
-### Prerequisitos
+### Requisitos previos
 
 - Python 3.12 o superior
 - Gestor de paquetes pip o conda
@@ -91,7 +96,7 @@ source venv/bin/activate  # En Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-4. **Verificar archivos de datos**: Asegurarse de que el directorio `data/raw/` contiene los archivos NASA CMAPSS.
+4. Comprueba los archivos de NASA CMAPSS en `data/raw/`. Si falta el Parquet de prueba, ejecuta `python prepare_test_data.py`.
 
 ### Ejecutar el Dashboard
 
@@ -101,33 +106,19 @@ Iniciar el dashboard interactivo de Streamlit:
 streamlit run app.py
 ```
 
-El dashboard se abrirá en tu navegador en `http://localhost:8501`.
+Abre `http://localhost:8501`.
 
-## Dashboard Interactivo
+## Panel interactivo
 
-### Visualización del Dashboard
+El panel calcula el RUL a partir de las trayectorias de prueba de FD001. Consulta la [guía de inicio rápido](./QUICKSTART_ES.md) y la [guía de despliegue](./DEPLOYMENT_ES.md).
 
-El panel de Streamlit calcula el RUL a partir del conjunto de prueba preparado de FD001.
+![Panel de mantenimiento predictivo](../assets/proyecto1-dashboard.png)
 
-**Acceso Rápido**:
-```bash
-# Desde el directorio turbofan-predictive-maintenance
-streamlit run app.py
-```
+Selecciona un motor, los sensores y el intervalo de ciclos. El panel compara la estimación con la referencia del último ciclo observado, muestra la distribución de la flota y permite ajustar los umbrales y exportar datos a CSV.
 
-El dashboard se abre automáticamente en `http://localhost:8501` y proporciona:
-- Predicciones de RUL para motores individuales
-- Análisis de salud de toda la flota
-- Visualización de datos de sensores
-- Filtrado y exploración interactiva
+Para publicar el panel en Streamlit Community Cloud, selecciona `frankliramos/Proyectos-portafolio`, la rama `main` y `turbofan-predictive-maintenance/app.py`. La aplicación usa `portfolio_ui/` de la raíz del repositorio.
 
-![Dashboard de Mantenimiento Predictivo](../assets/proyecto1-dashboard.png)
-
-### Qué se puede consultar
-
-La barra lateral permite elegir el motor, los sensores, el rango de ciclos y los umbrales. El panel muestra el RUL estimado por motor, su distribución en la flota y tablas que se pueden exportar a CSV.
-
-## Arquitectura del Modelo
+## Arquitectura del modelo
 
 ### Red Neuronal LSTM
 
@@ -141,19 +132,15 @@ Arquitectura:
 - Optimizador: Adam
 ```
 
-### Métricas de Rendimiento
+### Evaluación
 
-Las cifras de la tabla son referencias sin validar. El notebook de LSTM reutiliza los datos de entrenamiento para evaluar y los resultados guardados de Random Forest usan otro protocolo. Consulta `MODEL_CARD.md`.
+El [Random Forest de referencia](./results/metrics_rf_baseline.csv) obtuvo en prueba un MAE de **22,09 ciclos**, un RMSE de **30,81 ciclos** y un R² de **0,45**. La evaluación independiente de la LSTM está pendiente. El [notebook 03](./notebooks/03_model_lstm_fd001.ipynb) registra un RMSE de **1,17 ciclos** sobre las trayectorias de entrenamiento.
 
-| Métrica | Baseline (RF) | Modelo LSTM |
-|---------|---------------|-------------|
-| **MAE** | ~18.5 ciclos | ~14.2 ciclos |
-| **RMSE** | ~24.3 ciclos | ~19.7 ciclos |
-| **R²** | 0.68 | 0.78 |
+Consulta la [ficha del modelo](./MODEL_CARD_ES.md).
 
-*Nota: Ver `MODEL_CARD.md` para análisis detallado de rendimiento.*
+## Entrenamiento del modelo
 
-## Entrenamiento del Modelo
+Consulta la [guía de preparación de datos](./DATA_PREPARATION_GUIDE_ES.md).
 
 ### Preprocesamiento de Datos
 
@@ -164,7 +151,7 @@ Las cifras de la tabla son referencias sin validar. El notebook de LSTM reutiliz
 
 ### Proceso de Entrenamiento
 
-Ejecutar los notebooks en orden:
+Ejecuta `python prepare_all_data.py` para preparar ambos conjuntos y luego ejecuta los notebooks en orden.
 
 1. **EDA**: `notebooks/01_eda_fd001.ipynb`
    - Análisis de correlación de sensores
@@ -182,21 +169,21 @@ Ejecutar los notebooks en orden:
    - Entrenamiento de 30 épocas en el notebook
    - Evaluación del modelo
 
-## Ejemplos de Uso
+## Ejemplos de uso
 
 ### API de Python
 
 ```python
 from src.inference import RULInference
-from src.data_loading import load_fd001_train
+import pandas as pd
 from pathlib import Path
 
 # Inicializar motor de inferencia
-project_root = Path(__file__).parent
+project_root = Path.cwd()
 inference_engine = RULInference(project_root)
 
 # Cargar datos para un motor específico
-df = load_fd001_train()
+df = pd.read_parquet("data/processed/fd001_test_prepared.parquet")
 engine_data = df[df['unit_id'] == 42].sort_values('time_cycles')
 
 # Predecir RUL
@@ -207,8 +194,6 @@ print(f"RUL Predicho: {predicted_rul:.1f} ciclos")
 ### Predicciones por Lotes
 
 ```python
-import pandas as pd
-
 # Predecir para todos los motores
 results = {}
 for engine_id in df['unit_id'].unique():
@@ -220,27 +205,15 @@ predictions_df = pd.DataFrame.from_dict(results, orient='index', columns=['RUL']
 predictions_df.to_csv('fleet_predictions.csv')
 ```
 
-## Hallazgos Clave
+## Análisis de sensores
 
-### Análisis de Sensores
-
-**Sensores Más Importantes para Predicción de RUL**:
-1. `s_4` - Alta correlación con degradación
-2. `s_11` - Medición crítica de temperatura
-3. `s_12` - Indicador de presión
-4. `s_15` - Métrica de rendimiento
-5. `s_7` - Eficiencia operacional
-
-**Sensores de Baja Varianza** (excluidos del modelo):
-- `s_1`, `s_5`, `s_6`, `s_10`, `s_16`, `s_18`, `s_19`: Valores constantes o casi constantes
-
-El análisis previo agrupaba los ciclos por RUL (> 125, 50 < RUL < 125 y < 50). Estos cortes sirven para revisar los gráficos.
+En el [notebook 01](./notebooks/01_eda_fd001.ipynb), los sensores con mayor correlación absoluta con el RUL son `sensor_11`, `sensor_4`, `sensor_12`, `sensor_7` y `sensor_15`. El notebook 03 guarda su lista de variables en `models/feature_cols_v1.pkl`.
 
 ## Limitaciones
 
-FD001 simula una sola condición operativa. El proyecto no mide cambios en seguridad, vida del motor ni mantenimiento no programado. La reducción del 30-40% citada antes queda como una hipótesis sin comprobar.
+FD001 simula una única condición operativa. Queda por medir el efecto sobre la seguridad, la vida del motor y el mantenimiento no programado.
 
-## Mejoras Futuras
+## Mejoras futuras
 
 ### Corto Plazo
 - [ ] Agregar intervalos de confianza a predicciones (Monte Carlo Dropout)

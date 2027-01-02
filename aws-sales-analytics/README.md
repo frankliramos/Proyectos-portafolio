@@ -25,11 +25,11 @@ bash athena.sh --dry-run example-sales us-east-2
 
 `--dry-run` only prints the commands. `QUERY_EXECUTION_ID` stands for the identifier that Athena would return for each query.
 
-### Budget and estimated cost
+### Budget
 
 Before running it, open **Billing and Cost Management → Budgets**. Create a monthly cost budget of 1 USD with an email alert at 80% of actual spend. The alert can arrive late and does not stop spending. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 
-A run with these CSV files should cost less than 0.01 USD in `us-east-1`. At the reference rate of 5 USD per TB, the 10 MB minimum billed per query is about 0.00005 USD for the SELECT. Athena does not charge for DDL statements. S3 charges for requests and storage. The estimate assumes that the catalog stays within the first million free Glue objects and requests. [Athena](https://aws.amazon.com/athena/pricing/) · [S3](https://aws.amazon.com/s3/pricing/) · [Glue](https://aws.amazon.com/glue/pricing/)
+Check regional pricing before running the query. [Athena](https://aws.amazon.com/athena/pricing/) · [S3](https://aws.amazon.com/s3/pricing/) · [Glue](https://aws.amazon.com/glue/pricing/)
 
 ### Steps
 
@@ -76,7 +76,7 @@ From this folder, `python3 -m unittest -v` runs the analysis query on the same C
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/?lang=en)
 
-To run it locally:
+Clone the full repository to include `portfolio_ui/`. Run these commands from the project folder.
 
 ```bash
 pip install -r requirements.txt
@@ -92,6 +92,7 @@ It filters by month, compares channels and shows the SQL query and the Athena ru
 ```
 aws-sales-analytics/
 ├── app.py                  Streamlit dashboard
+├── panel/
 ├── athena.sh               runs and cleans up the Athena workflow
 ├── data/                   synthetic orders and channels
 ├── sql/                    catalog and monthly sales query
