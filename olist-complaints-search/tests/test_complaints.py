@@ -1,5 +1,6 @@
 """Necesita la base levantada (docker compose up -d). No usa el modelo ni los datos de Olist."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -20,6 +21,8 @@ def test_dsn():
     try:
         admin = psycopg.connect(complaints.DSN, connect_timeout=3, autocommit=True)
     except psycopg.OperationalError:
+        if os.getenv("CI"):
+            raise  # en la CI, saltarse las pruebas ocultaría un fallo
         pytest.skip("base de datos no disponible")
     with admin:
         admin.execute("DROP DATABASE IF EXISTS olist_test")
