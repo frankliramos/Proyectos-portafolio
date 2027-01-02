@@ -1,5 +1,6 @@
 """Fixture para abrir un panel con componente propio y leer sus datos."""
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -27,3 +28,18 @@ def open_panel(monkeypatch):
         assert not app.exception and not app.error
         return json.loads(json.dumps(received[-1]["data"], allow_nan=False))
     return run
+
+
+@pytest.fixture
+def churn_modules(monkeypatch):
+    pytest.importorskip("sklearn")
+    pytest.importorskip("xgboost")
+    pytest.importorskip("openpyxl")
+    # Los proyectos usan el mismo nombre de paquete, src.
+    for name in list(sys.modules):
+        if name == "src" or name.startswith("src."):
+            monkeypatch.delitem(sys.modules, name)
+    yield
+    for name in list(sys.modules):
+        if name == "src" or name.startswith("src."):
+            sys.modules.pop(name)

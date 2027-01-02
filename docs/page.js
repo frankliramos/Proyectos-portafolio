@@ -20,16 +20,39 @@ function count(el, to, format) {
   })(start);
 }
 
+/* Lleva la pastilla blanca hasta el botón elegido */
+function slide(box) {
+  const button = $("[aria-pressed=true]", box), thumb = $(".thumb", box);
+  if (!button?.offsetWidth) return;
+  Object.assign(thumb.style, { width: button.offsetWidth + "px", height: button.offsetHeight + "px",
+    transform: `translate(${button.offsetLeft}px, ${button.offsetTop}px)` });
+}
+const resized = new ResizeObserver(entries => entries.forEach(({ target }) => slide(target)));
+function thumb(box) {
+  box.prepend(Object.assign(document.createElement("i"), { className: "thumb", ariaHidden: "true" }));
+  resized.observe(box);
+}
+
 /* Botones de un solo valor; conserva el foco al cambiar de idioma */
 function seg(box, label, options, chosen, pick) {
   box.setAttribute("aria-label", label);
-  if (!box.children.length) box.append(...options.map(() => Object.assign(document.createElement("button"), { type: "button" })));
-  [...box.children].forEach((b, i) => {
+  if (!box.children.length) {
+    thumb(box);
+    box.append(...options.map(() => Object.assign(document.createElement("button"), { type: "button" })));
+  }
+  $$("button", box).forEach((b, i) => {
     b.textContent = options[i];
     b.setAttribute("aria-pressed", i === chosen);
-    b.onclick = () => pick(i);
+    b.onclick = () => { box.classList.add("moving"); pick(i); };
   });
+  slide(box);
 }
+
+/* Vistas que comparten marco: la elegida se ve y las demás salen hacia su lado */
+const show = (panes, chosen) => panes.forEach((pane, i) => {
+  pane.classList.toggle("off", i !== chosen);
+  pane.classList.toggle("before", i < chosen);
+});
 
 /* Quejas: 300 reseñas por tema */
 const TOPICS = { "Mala atención": "Poor service", "No llegó": "Not received", "Falta una parte": "Missing part",
@@ -107,44 +130,56 @@ const turbofan = (() => {
   };
 })();
 
-/* Cada gráfica se enciende la primera vez que aparece */
-const appear = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
-  if (isIntersecting) target.classList.add("lit");
-}), { rootMargin: "0px 0px -25%" });
-$$(".viz").forEach(box => appear.observe(box));
-
-/* La pared toma el color del cuarto que ocupa el centro de la ventana */
-const slats = $$(".slat");
-const paint = room => { root.dataset.room = room; };
-const inHero = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
-  if (isIntersecting) paint(target.dataset.room ?? $(".slat.open").dataset.room);
-}), { rootMargin: "-50% 0px -50%" });
-[$(".hero"), ...$$(".project")].forEach(section => inHero.observe(section));
-const rest = new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) paint("sentiment"); }, { rootMargin: "-50% 0px -50%" });
-rest.observe($(".rest"));
-
-function open(slat) {
-  slats.forEach(s => s.classList.toggle("open", s === slat));
-  paint(slat.dataset.room);
-}
-slats.forEach(slat => {
-  slat.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(slat); });
-  slat.addEventListener("focus", () => { if (slat.matches(":focus-visible")) open(slat); });
-  /* En pantalla táctil, el primer toque abre el cuarto y el segundo lleva al proyecto */
-  slat.addEventListener("click", e => { if (!slat.classList.contains("open")) { e.preventDefault(); open(slat); } });
+/* Cada caso alterna entre la gráfica y la captura del panel */
+const views = $$(".case .stage").map(stage => {
+  let view = 0;
+  return function draw() {
+    seg($(".view", stage), t("Vista", "View"), es() ? ["Gráfica", "Captura del panel"] : ["Chart", "Dashboard screenshot"], view, i => { view = i; draw(); });
+    show([...$(".panes", stage).children], view);
+  };
 });
 
-/* Filtro por área */
-let area = "";
-function filter() {
-  const fits = el => !area || el.dataset.area.split(" ").includes(area);
-  $$("[data-area]").forEach(el => el.classList.toggle("out", !fits(el)));
-  $$("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === area));
-  const visible = slats.filter(fits);
-  if (!visible.includes($(".slat.open"))) open(visible[0]);
-  $(".shown").textContent = t(`${visible.length} de ${slats.length} proyectos`, `${visible.length} of ${slats.length} projects`);
+/* Resumen de la presentación */
+const preview = (() => {
+  const box = $("#preview"), peeks = $$(".peek", box);
+  let chosen = 0;
+  return function draw() {
+    seg($(".seg", box), t("Proyecto destacado", "Featured project"), es() ? ["Quejas", "Búsqueda", "Motores"] : ["Complaints", "Search", "Engines"],
+      chosen, i => { chosen = i; $(".hero").dataset.wall = peeks[i].dataset.room; paint($(".hero")); draw(); });
+    show(peeks, chosen);
+  };
+})();
+
+/* Al llegar a la vista, cada bloque aparece y su gráfica se enciende */
+root.classList.add("js");
+const appear = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+  if (isIntersecting) { target.classList.add("seen", "lit"); appear.unobserve(target); }
+}), { rootMargin: "0px 0px -12%" });
+$$(".case, .small").forEach(block => appear.observe(block));
+
+/* El fondo y el índice siguen al bloque que ocupa el centro de la ventana */
+const paint = block => { root.dataset.room = block.dataset.wall ?? block.dataset.room; };
+const index = $(".index");
+function mark(id) {
+  $$("a", index).forEach(a => {
+    const on = a.hash === "#" + id;
+    a.toggleAttribute("aria-current", on);
+    if (on) a.setAttribute("aria-current", "true");
+    if (on) Object.assign($("i", index).style, { height: a.offsetHeight + "px", transform: `translateY(${a.offsetTop}px)` });
+  });
 }
-$$("[data-filter]").forEach(b => { b.onclick = () => { area = b.dataset.filter; filter(); }; });
+const blocks = $$(".hero, .case, #more, #about, #contact");
+let current;
+function follow() {
+  const end = innerHeight + scrollY >= root.scrollHeight - 4;
+  const block = end ? blocks.at(-1) : blocks.findLast(b => b.getBoundingClientRect().top < innerHeight * .45) ?? blocks[0];
+  if (block === current) return;
+  current = block;
+  paint(block);
+  mark(block.id);
+}
+addEventListener("scroll", follow, { passive: true });
+addEventListener("resize", follow);
 
 function language(lang) {
   root.lang = lang;
@@ -152,11 +187,14 @@ function language(lang) {
   $('meta[name="description"]').content = t("Ciencia de datos, aprendizaje automático y SQL. Siete proyectos con panel interactivo.",
     "Data science, machine learning and SQL. Seven projects with interactive dashboards.");
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  filter();
-  [complaints, search, turbofan].forEach(draw => draw());
+  $$(".langs").forEach(slide);
+  [complaints, search, turbofan, preview, ...views].forEach(draw => draw());
+  current = null;
+  follow();
 }
 $$("[data-lang]").forEach(b => {
   b.onclick = () => {
+    $(".langs").classList.add("moving");
     try { localStorage.setItem("lang", b.dataset.lang); } catch { /* sin almacenamiento: vale para esta visita */ }
     const url = new URL(location);
     url.searchParams.set("lang", b.dataset.lang);
@@ -164,8 +202,5 @@ $$("[data-lang]").forEach(b => {
     language(b.dataset.lang);
   };
 });
+thumb($(".langs"));
 language(root.lang);
-
-const scrolled = () => root.classList.toggle("scrolled", scrollY > 90);
-addEventListener("scroll", scrolled, { passive: true });
-scrolled();

@@ -1,6 +1,6 @@
 # Data science and machine learning portfolio
 
-![Franklin Ramos. Seven data projects, each with its own color.](./docs/img/header-en.webp)
+![Franklin Ramos. Data science and machine learning.](./docs/img/header-en.webp)
 
 All seven projects have a dashboard you can open in the browser.
 

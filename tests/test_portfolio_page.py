@@ -7,8 +7,6 @@ from pathlib import Path
 
 import pytest
 
-from test_panel_sales_forecast import churn_modules
-
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "docs/index.html").read_text(encoding="utf-8")
 
@@ -48,6 +46,18 @@ def test_engine_estimates_give_the_published_error(data):
     assert len(errors) == 100 and sum(errors) / 100 == pytest.approx(published, abs=0.005)
 
 
+def test_engine_case_quotes_the_recorded_errors():
+    project = ROOT / "turbofan-predictive-maintenance"
+    cells = json.loads((project / "notebooks/02_model_baseline_fd001.ipynb").read_text(encoding="utf-8"))["cells"]
+    output = "".join("".join(o.get("text", [])) for cell in cells for o in cell.get("outputs", []))
+    assert "RMSE: 33.05" in output and "RMSE con Clipping: 19.73" in output
+    with (project / "results/metrics_lstm_test.csv").open() as file:
+        rmse = f'{float(next(csv.DictReader(file))["rmse"]):.2f}'
+    page = HTML.split('id="turbofan"', 1)[1].split("</article>", 1)[0]
+    for figure in ("33.05", "19.73", rmse):
+        assert figure in page and figure.replace(".", ",") in page
+
+
 def test_churn_rates_match_the_panel(open_panel, churn_modules, monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "customer-churn-prediction"))
     low, _, high = open_panel("customer-churn-prediction/app.py")["panel"]["segments"]
@@ -65,8 +75,9 @@ def test_page_is_complete_in_both_languages():
         assert 'loading="lazy"' in image
         source = re.search(r'src="(img/[^"]+)"', image)[1]
         assert (ROOT / "docs" / source).is_file(), source
-    targets = set(re.findall(r'href="#([^"]+)"', HTML))
-    assert targets <= set(re.findall(r'id="([^"]+)"', HTML)) and len(targets) == 8
+    ids = re.findall(r'id="([^"]+)"', HTML)
+    assert len(ids) == len(set(ids)) and set(re.findall(r'href="#([^"]+)"', HTML)) <= set(ids)
+    assert {"complaints", "search", "turbofan", "forecast", "churn", "orders", "sentiment"} <= set(ids)
     assert '<a class="skip" href="#top">' in body
 
 

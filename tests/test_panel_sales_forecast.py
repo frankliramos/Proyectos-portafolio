@@ -1,5 +1,4 @@
 """Pronóstico de ventas y abandono de clientes en la base común."""
-import sys
 from pathlib import Path
 
 import pytest
@@ -31,21 +30,6 @@ def test_forecast_validation(open_panel):
     assert len(data["dates"]) == 15
     assert sum(len(g["days"]) for g in data["groups"]) == 26730
     assert round(data["rmsle"], 2) == 0.40 and round(data["wape"], 1) == 16.9
-
-
-@pytest.fixture
-def churn_modules(monkeypatch):
-    pytest.importorskip("sklearn")
-    pytest.importorskip("xgboost")
-    pytest.importorskip("openpyxl")
-    # Los proyectos usan el mismo nombre de paquete, src.
-    for name in list(sys.modules):
-        if name == "src" or name.startswith("src."):
-            monkeypatch.delitem(sys.modules, name)
-    yield
-    for name in list(sys.modules):
-        if name == "src" or name.startswith("src."):
-            sys.modules.pop(name)
 
 
 @pytest.mark.parametrize("script, lang", [("app.py", "es"), ("dashboard/app.py", "en")])

@@ -1,6 +1,6 @@
 # Portafolio de ciencia de datos y aprendizaje automático
 
-![Franklin Ramos. Siete proyectos de datos, cada uno con su color.](./docs/img/header-es.webp)
+![Franklin Ramos. Ciencia de datos y aprendizaje automático.](./docs/img/header-es.webp)
 
 Los siete proyectos tienen un panel que se puede abrir en el navegador.
 
