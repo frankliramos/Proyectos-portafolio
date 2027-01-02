@@ -3,15 +3,11 @@ headless = true
 port = 8501
 
 [theme]
-base = "light"
-primaryColor = "#2a78d6"
-backgroundColor = "#f5f6f8"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#101828"
-borderColor = "#e4e7ec"
-baseRadius = "0.75rem"
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700"
-headingFont = "Sora:https://fonts.googleapis.com/css2?family=Sora:wght@600;700"
+primaryColor = "#3987e5"
+backgroundColor = "#0f172a"
+secondaryBackgroundColor = "#020617"
+textColor = "#e5e7eb"
+font = "sans serif"
 
 [client]
 toolbarMode = "minimal"

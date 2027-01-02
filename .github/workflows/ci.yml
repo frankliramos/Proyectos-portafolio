@@ -41,6 +41,7 @@ jobs:
             "turbofan-predictive-maintenance/src" \
             "financial-sentiment-analysis/src" \
             "customer-churn-prediction/src" \
+            "portfolio_ui" \
             "olist-complaints-search" \
             "aws-sales-analytics" \
             "semantic-search-sql/app.py" \

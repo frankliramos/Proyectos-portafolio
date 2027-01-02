@@ -4,4 +4,4 @@ pgvector
 plotly>=5.14.0
 psycopg[binary]
 pytest
-streamlit>=1.50.0
+streamlit>=1.51.0

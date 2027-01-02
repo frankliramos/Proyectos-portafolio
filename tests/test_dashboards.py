@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def open_app(project, language="Español"):
     app = AppTest.from_file(str(ROOT / project / "app.py"), default_timeout=60).run()
     if language == "English":
-        next(r for r in app.radio if r.label == "Idioma / Language").set_value("English").run()
+        app.sidebar.radio[0].set_value("English").run()
     assert not app.exception
     return app
 

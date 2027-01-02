@@ -2,7 +2,7 @@
 FROM python:3.12-slim
 
 # Set working directory
-WORKDIR /app
+WORKDIR /app/turbofan-predictive-maintenance
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
@@ -16,14 +16,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
+# The build context is the repository root, because the dashboard uses ../portfolio_ui
 # Copy requirements first for better caching
-COPY requirements.txt .
+COPY turbofan-predictive-maintenance/requirements.txt .
 
 # Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy project files
-COPY . .
+COPY portfolio_ui /app/portfolio_ui
+COPY turbofan-predictive-maintenance .
 
 # Create necessary directories
 RUN mkdir -p data/processed data/raw models results

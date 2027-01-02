@@ -1,0 +1,22 @@
+# The build context is the repository root: only this project and the shared interface are sent
+*
+!portfolio_ui
+!turbofan-predictive-maintenance
+
+**/__pycache__
+**/*.py[cod]
+**/.ipynb_checkpoints
+**/*.ipynb
+**/.pytest_cache
+**/venv
+**/.venv
+**/env
+**/.env
+**/.env.local
+**/.streamlit/secrets.toml
+**/.vscode
+**/.idea
+**/.DS_Store
+**/*.log
+**/Dockerfile*
+**/docker-compose.yml
