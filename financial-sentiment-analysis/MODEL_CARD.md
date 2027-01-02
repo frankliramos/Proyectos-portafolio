@@ -14,15 +14,21 @@ The [Financial PhraseBank](https://www.kaggle.com/datasets/ankurzing/sentiment-a
 
 Notebook 03 randomly splits the cleaned data into 80% for training and 20% for evaluation with seed 42. It truncates inputs at 128 tokens and trains for 3 epochs with batch size 16, learning rate 2e-5 and weight decay 0.01.
 
-[Notebook 03](./notebooks/03_finbert_finetuning.ipynb) reports **87.8% accuracy** and **86.3% macro F1** for FinBERT on the **968 sentences** in the 20% evaluation split. The trainer used this same split at each epoch and to select the best checkpoint. Macro F1 weights all three classes equally.
+FinBERT accuracy on Financial PhraseBank is not reported. ProsusAI/finbert was already trained on that dataset, so the evaluation sentences are not new to the model. [Notebook 03](./notebooks/03_finbert_finetuning.ipynb) also used its evaluation split to select the best checkpoint.
 
-Notebook 05 uses the 726 sentences in the logistic regression test split, which may overlap with FinBERT training. Its saved comparison reports accuracy and macro F1 of 0.753444 and 0.712601 for logistic regression and 0.926997 and 0.907566 for FinBERT. These values describe that comparison only.
+In notebook 05, logistic regression reaches an accuracy of 0.753444 and a macro F1 of 0.712601 on its 726 test sentences. Macro F1 weights all three classes equally.
 
 ## Limitations and use
 
-The evaluation covers short financial sentences in English. Performance on other languages, informal posts and long documents remains unmeasured. [Notebook 04](./notebooks/04_model_interpretability.ipynb) illustrates token attribution with SHAP.
+FinBERT still needs an evaluation on labeled sentences it has not seen in training. Performance on other languages, informal posts and long documents remains unmeasured. [Notebook 04](./notebooks/04_model_interpretability.ipynb) illustrates token attribution with SHAP.
 
-[Notebook 06](./notebooks/06_fastapi_inference.ipynb) serves the fine-tuned model from `models/finbert_final/` via FastAPI. The Streamlit dashboard uses positive and negative keyword lists. The results above apply to the notebook models.
+[Notebook 06](./notebooks/06_fastapi_inference.ipynb) serves the fine-tuned model from `models/finbert_final/` via FastAPI.
+
+The Streamlit dashboard does not use the fine-tuned model. It runs the public [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert/tree/0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031) weights, pinned to revision `0bc2ac1`, whose labels are `positive=0`, `negative=1` and `neutral=2`. `finbert.py` repeats the calculation with PyTorch to use less memory, and a test checks it against reference values from Transformers. Inputs are truncated at 512 tokens. The word lists are shown for comparison and stay available if the model cannot be loaded.
+
+## License
+
+ProsusAI/finbert was created by Prosus AI and is distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), which does not allow commercial use and requires derivatives, such as the fine-tuned model, to keep the same license.
 
 ## References
 

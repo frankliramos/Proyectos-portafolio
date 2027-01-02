@@ -1,34 +1,51 @@
 function panel(ui) {
   const {main, $, $$, t, esc, memory} = ui;
   main.replaceChildren();
+  let refresh;
   return function update(S) {
-    if ($("section")) return;
+    memory.scores ??= new Map();
+    S.scores.forEach(([text, odds]) => memory.scores.set(text, odds));
+    if (S.status !== "loading") memory.status = S.status;
+    if (refresh) { refresh(); return; }
     const POS = new Set(S.positive_words), NEG = new Set(S.negative_words);
     const NAME = {positive: t("positive"), negative: t("negative"), neutral: t("neutral")};
+    const COLOR = {positive: "#8cd9b8", negative: "#ed9e8d", neutral: "#fff"};
     const words = s => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
     const rule = s => {
       const w = words(s);
       const p = w.filter(x => POS.has(x)), n = w.filter(x => NEG.has(x));
       return { p, n, v: p.length > n.length ? "positive" : n.length > p.length ? "negative" : "neutral" };
     };
+    /* Python recorta los textos largos, así que la clave es el texto ya recortado */
+    const key = s => s.slice(0, S.limits.characters);
+    const model = s => {
+      const odds = memory.status === "failed" ? null : memory.scores.get(key(s));
+      return odds && { odds, v: S.labels[odds.indexOf(Math.max(...odds))] };
+    };
+    const ask = texts => {
+      const missing = [...new Set(texts.filter(s => s.trim()).map(key))].filter(s => !memory.scores.has(s));
+      if (missing.length && memory.status !== "failed") ui.send("texts", missing);
+    };
     const ok = S.headlines.filter(([h, l]) => rule(h).v === l).length;
     const blind = S.headlines.filter(([h, l]) => { const r = rule(h); return r.v !== l && !r.p.length && !r.n.length; }).length;
     memory.headline ??= S.headlines[0][0];
     memory.batch ??= S.headlines.map(([h]) => h).join("\n");
     main.insertAdjacentHTML("afterbegin", `<section class="p-sentiment">
-      <div class="head"><h1>${t("title", {n: S.headlines.length, ok})} ${blind && blind === S.headlines.length - ok ? t("missed", {n: blind}) : ""}</h1><span class="warn">${t("method")}</span></div>
+      <div class="head"><h1></h1><p class="sub few" hidden>${t("few")}</p><span class="warn state" role="status"></span></div>
       <div class="glass type" style="--i:1"><label for="hl">${t("input")}</label><textarea id="hl" rows="3" lang="en" spellcheck="false"></textarea><p class="lit" lang="en"></p></div>
-      <div class="scale" style="--i:2"><p class="verdict" aria-live="polite"></p><p class="note tally"></p>
+      <div class="scale" style="--i:2"><div class="duel">
+        <div class="bert"><span class="note">FinBERT</span><p class="verdict" aria-live="polite"></p><dl class="odds" aria-label="${t("odds")}">${S.labels.map(l => `<dt>${NAME[l]}</dt><dd class="bar ${l}"><i></i></dd><dd></dd>`).join("")}</dl></div>
+        <div class="count"><span class="note">${t("words")}</span><p class="verdict" aria-live="polite"></p><p class="note tally"></p></div></div>
         <svg viewBox="0 0 520 270" role="img" aria-label="${t("scale")}"><path d="M260 66V246M206 250H314" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="beam" style="transform-origin:260px 66px"><path d="M90 66H430" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><circle cx="260" cy="66" r="11" fill="#fff"/>
         ${[["n", 90], ["p", 430]].map(([k, x]) => `<g class="pan" data-pan="${k}"><path d="M${x} 66L${x - 62} 168M${x} 66L${x + 62} 168" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><path d="M${x - 78} 168H${x + 78}Q${x + 62} 196 ${x} 196T${x - 78} 168Z" fill="var(--${k === "n" ? "neg" : "pos"})"/><g class="load"></g><text x="${x}" y="220" text-anchor="middle">${t(k === "n" ? "neg" : "pos")}</text></g>`).join("")}</svg></div>
       <div class="glass" style="--i:3">
         <h2>${t("examples")}</h2><p class="note">${t("hint")}</p>
         <div class="heads">
-          <div class="th"><span>${t("headline")}</span><span>${t("label")}</span><span>${t("rule")}</span></div>
+          <div class="th"><span>${t("headline")}</span><span>${t("label")}</span><span>${t("rule")}</span><span>FinBERT</span></div>
           ${S.headlines.map(([headline, label], i) => {
             const {v} = rule(headline);
             return `<button data-h="${i}"><span lang="en">${esc(headline)}</span>
-              <span>${NAME[label]}</span><span class="${v === label ? "" : "bad"}">${NAME[v]}</span></button>`;
+              <span>${NAME[label]}</span><span class="${v === label ? "" : "bad"}">${NAME[v]}</span><span class="fb"></span></button>`;
           }).join("")}
         </div>
       </div>
@@ -48,7 +65,7 @@ function panel(ui) {
         <button class="btn analyze">${t("analyze")}</button>
         <div class="results" aria-live="polite"></div>
       </div>
-      <details class="glass about"><summary>${t("about")}</summary><p class="sub">${t("description")}</p></details>
+      <details class="glass about"><summary>${t("about")}</summary><p class="sub">${t("description")}</p><p class="note"><a href="${esc(S.model_url)}" target="_blank" rel="noopener">${t("license")}</a></p></details>
     </section>`);
     const ta = $("#hl");
     ta.value = memory.headline;
@@ -60,7 +77,14 @@ function panel(ui) {
         if (NEG.has(x.toLowerCase())) return `<mark class="neg">${esc(x)}</mark>`;
         return esc(x);
       }).join("") || t("empty");
-      $(".verdict").textContent = headline.trim() ? NAME[r.v] : "—";
+      $(".count .verdict").textContent = headline.trim() ? NAME[r.v] : "—";
+      const m = model(headline);
+      $(".bert").hidden = memory.status === "failed";
+      $(".bert .verdict").textContent = m ? NAME[m.v] : headline.trim() ? "…" : "—";
+      S.labels.forEach((label, i) => {
+        $(`.odds .${label} i`).style.width = (m ? 100 * m.odds[i] : 0) + "%";
+        $(`.odds .${label} + dd`).textContent = m ? ui.pct(100 * m.odds[i]) : "–";
+      });
       $(".tally").textContent = !r.p.length && !r.n.length ? t("none") : `${t("pos")} ${r.p.length} · ${t("neg")} ${r.n.length}`;
       const a = Math.max(-16, Math.min(16, 6 * (r.p.length - r.n.length)));
       const dy = 170 * Math.sin(a * Math.PI / 180), dx = 170 * (1 - Math.cos(a * Math.PI / 180));
@@ -82,47 +106,79 @@ function panel(ui) {
       const all = new Set([...r.p, ...r.n]);
       $$("[data-w]").forEach(b => b.classList.toggle("on", all.has(b.dataset.w)));
     }
-    ta.oninput = draw;
-    $$("[data-h]").forEach(b => b.onclick = () => { ta.value = S.headlines[b.dataset.h][0]; draw(); if (innerWidth <= 1060) ui.reveal($(".type")); });
-    $$("[data-w]").forEach(b => b.onclick = () => { ta.value = (ta.value.trimEnd() + " " + b.dataset.w).trim(); draw(); });
-    draw();
+    /* Espera a que se deje de escribir antes de pedir el cálculo */
+    let typing;
+    ta.oninput = () => { draw(); clearTimeout(typing); typing = setTimeout(() => ask([ta.value]), 500); };
+    const use = text => { ta.value = text; draw(); ask([text]); };
+    $$("[data-h]").forEach(b => b.onclick = () => { use(S.headlines[b.dataset.h][0]); if (innerWidth <= 1060) ui.reveal($(".type")); });
+    $$("[data-w]").forEach(b => b.onclick = () => { use((ta.value.trimEnd() + " " + b.dataset.w).trim()); });
+    function status() {
+      const found = S.headlines.map(([h, label]) => [model(h), label]), ready = found.every(([m]) => m);
+      $("h1").textContent = ready ? t("title_both", {n: S.headlines.length, ok, model: found.filter(([m, label]) => m.v === label).length})
+        : t("title", {n: S.headlines.length, ok}) + (blind && blind === S.headlines.length - ok ? " " + t("missed", {n: blind}) : "");
+      $(".few").hidden = !ready;
+      $(".state").hidden = memory.status === "ready";
+      $(".state").textContent = t(memory.status === "failed" ? "failed" : "loading");
+      $(".heads").classList.toggle("single", memory.status === "failed");
+      $$(".heads .fb").forEach((cell, i) => {
+        const [m, label] = found[i];
+        cell.textContent = m ? NAME[m.v] : "…";
+        cell.classList.toggle("bad", !!m && m.v !== label);
+      });
+    }
 
     const batch = $("#lines"), results = $(".results");
     batch.value = memory.batch;
     batch.oninput = () => { memory.batch = batch.value; };
-    let pie;
+    let chart, pending;
+    const batchLines = () => batch.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     $(".analyze").onclick = () => {
-      if (pie) ui.drop([pie]);
-      const lines = batch.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-      if (!lines.length) {
-        results.textContent = t("required");
-        return;
-      }
-      const counts = {positive: 0, negative: 0, neutral: 0};
+      const all = batchLines();
+      pending = all.slice(0, S.limits.texts);
+      if (!pending.length) { pending = null; results.textContent = t("required"); return; }
+      pending.cut = all.length > pending.length;
+      ask(pending);
+      report();
+    };
+    /* Espera a FinBERT; si no está disponible, el informe sale solo de las palabras */
+    function report() {
+      if (!pending) return;
+      const failed = memory.status === "failed";
+      if (!failed && !pending.every(model)) { results.textContent = t("working"); return; }
+      const lines = pending, kinds = ["positive", "neutral", "negative"];
+      pending = null;
+      if (chart) ui.drop([chart]);
+      const methods = failed ? [[t("words"), s => rule(s).v]] : [[t("words"), s => rule(s).v], ["FinBERT", s => model(s).v]];
+      const columns = [t("headline"), t("rule"), t("pos"), t("neg"), ...(failed ? [] : ["FinBERT", ...S.labels.map(l => `${NAME[l]} (%)`)])];
       const rows = lines.map(line => {
-        const {p, n, v} = rule(line);
-        counts[v]++;
-        return [line, NAME[v], p.length, n.length];
+        const r = rule(line), m = model(line);
+        return [line, NAME[r.v], r.p.length, r.n.length, ...(failed ? [] : [NAME[m.v], ...m.odds.map(x => +(100 * x).toFixed(1))])];
       });
-      const columns = [t("headline"), t("rule"), t("pos"), t("neg")];
-      const colors = ["#8cd9b8", "#ed9e8d", "#fff"];
-      const data = Object.keys(counts).map((key, i) => ({
-        name: NAME[key], value: counts[key], itemStyle: {color: colors[i]}
-      }));
-      results.innerHTML = `<div class="row between">
-        ${data.map(d => `<span class="key" style="--c:${d.itemStyle.color}">${d.name} · ${d.value}</span>`).join("")}
+      results.innerHTML = `${lines.cut ? `<p class="note">${t("limit", {n: S.limits.texts})}</p>` : ""}<div class="row between">
+        <div class="row">${kinds.map(k => `<span class="key" style="--c:${COLOR[k]}">${NAME[k]}</span>`).join("")}</div>
         <button class="btn download">${t("download")}</button></div>
         <div class="chart" role="img" aria-label="${t("distribution")}"></div>
-        <div class="scroll" tabindex="0"><table>
-        <thead><tr>${columns.map(c => `<th>${c}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map(([line, label, p, n]) => `<tr><td lang="en">${esc(line)}</td><td>${label}</td><td>${p}</td><td>${n}</td></tr>`).join("")}</tbody>
+        <div class="scroll" tabindex="0" role="region" aria-label="${t("batch")}"><table>
+        <thead><tr>${columns.map((c, i) => `<th${i > 1 && i !== 4 ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(([line, ...rest]) => `<tr><td lang="en">${esc(line)}</td>${rest.map((v, i) => typeof v === "number"
+          ? `<td class="num">${ui.nf(v, i > 3 ? 1 : 0)}</td>` : `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody>
         </table></div>`;
-      pie = ui.chart($(".batch .chart"), {
-        tooltip: {formatter: "{b} · {c}"},
-        series: [{type: "pie", radius: ["45%", "82%"], label: {show: false}, data}]
+      chart = ui.chart($(".batch .chart"), {
+        grid: {left: 8, right: 8, top: 8, bottom: 8, containLabel: true},
+        tooltip: {formatter: p => `${p.name} · ${p.seriesName}<br><b>${ui.nf(p.value)}</b>`},
+        xAxis: {type: "value", max: lines.length, show: false},
+        yAxis: ui.axis({type: "category", data: methods.map(([name]) => name), axisLine: {show: false}, splitLine: {show: false}, axisLabel: {color: ui.INK, fontSize: 14}}),
+        series: kinds.map(k => ({type: "bar", stack: "all", name: NAME[k], barWidth: 34,
+          itemStyle: {color: COLOR[k], borderColor: "#242b38", borderWidth: 2, borderRadius: 6},
+          label: {show: true, color: "#15202b", fontWeight: 600, formatter: p => p.value || ""},
+          data: methods.map(([, verdict]) => lines.filter(line => verdict(line) === k).length)}))
       });
       $(".download").onclick = () => ui.csv("sentiment_results.csv", [columns, ...rows.map(([line, ...rest]) =>
         [/^[=+@-]/.test(line) ? "'" + line : line, ...rest])]);
-    };
-  }
+    }
+
+    refresh = () => { status(); draw(); report(); };
+    refresh();
+    ask([...S.headlines.map(([h]) => h), ta.value]);
+  };
 }

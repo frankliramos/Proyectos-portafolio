@@ -48,3 +48,5 @@ python-dotenv>=1.0.0
 tqdm>=4.65.0
 
 torch==2.10.0
+tokenizers>=0.20.0,<1
+huggingface_hub>=0.25.0
