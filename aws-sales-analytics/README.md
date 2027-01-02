@@ -64,11 +64,11 @@ The AWS resources were deleted after saving this data.
 | Month | Channel | Completed orders | Revenue (CLP) | Rank |
 |---|---|---:|---:|---:|
 | 2026-01 | Online | 2 | 40,000 | 1 |
-| 2026-01 | Tienda (store) | 1 | 30,000 | 2 |
+| 2026-01 | Tienda | 1 | 30,000 | 2 |
 | 2026-02 | Online | 2 | 40,000 | 1 |
-| 2026-02 | Tienda (store) | 2 | 40,000 | 1 |
+| 2026-02 | Tienda | 2 | 40,000 | 1 |
 
-Online led in January and tied with the store in February. Marketplace is not in the ranking because all its orders were canceled.
+Online led in January and tied with Tienda in February. Marketplace is not in the ranking because all its orders were canceled.
 
 From this folder, `python3 -m unittest -v` runs the analysis query on the same CSV files with SQLite and checks the four rows.
 

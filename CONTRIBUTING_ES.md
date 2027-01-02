@@ -21,7 +21,7 @@ git push origin feature/your-description
 
 ## Código y documentación
 
-- Sigue PEP 8 y limita las líneas de Python a 100 caracteres. Usa anotaciones de tipos cuando sea práctico y docstrings breves de estilo Google para las funciones y clases públicas.
+- Sigue PEP 8 y limita las líneas de Python a 120 caracteres. Usa anotaciones de tipos cuando sea práctico y docstrings breves de estilo Google para las funciones y clases públicas.
 - Ordena las celdas de los notebooks según su ejecución y explica los pasos principales en Markdown. Antes de registrar cambios, borra las salidas con `Kernel → Restart & Clear Output`. Puedes usar nombres como `01_eda_projectname.ipynb` y `02_modeling.ipynb`.
 - Actualiza `README.md` y `README_ES.md` cuando el cambio afecte a ambas versiones. Documenta los módulos nuevos y excluye credenciales, claves privadas y datos personales de la solicitud.
 
@@ -29,7 +29,7 @@ Usa estos comandos para formatear y revisar el código Python.
 
 ```bash
 black .
-flake8 . --max-line-length=100
+flake8 . --max-line-length=120
 ```
 
 Para mantenimiento predictivo de turbofanes (Proyecto 1), ejecuta `python -m pytest` desde la carpeta del proyecto.

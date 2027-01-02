@@ -12,7 +12,7 @@ Search engine for Spanish-language reviews that combines search by meaning (embe
 
 ## Run
 
-Requirements: Docker, Python 3.11 or later and [Ollama](https://ollama.com).
+Requirements: Docker, Python 3.12 (recommended and used in CI, minimum 3.11) and [Ollama](https://ollama.com).
 
 ```bash
 ollama pull jina/jina-embeddings-v2-base-es

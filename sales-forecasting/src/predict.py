@@ -1,6 +1,4 @@
 import pandas as pd
-import numpy as np
-import xgboost as xgb
 from pathlib import Path
 
 
@@ -8,6 +6,7 @@ def prepare_test_data(test_df, train_df, oil_df, stores_df, holidays_df):
     """Prepara las variables de prueba con el historial de ventas."""
 
     df = test_df.merge(stores_df, on="store_nbr", how="left")
+    df["date"] = pd.to_datetime(df["date"])
     df = df.merge(oil_df, on="date", how="left")
 
     holidays_df["date"] = pd.to_datetime(holidays_df["date"])
@@ -23,7 +22,6 @@ def prepare_test_data(test_df, train_df, oil_df, stores_df, holidays_df):
     df = df.merge(holidays_daily, on="date", how="left")
     df["is_holiday"] = df["is_holiday"].fillna(0).astype(int)
 
-    df["date"] = pd.to_datetime(df["date"])
     df["month"] = df["date"].dt.month
     df["day_of_week"] = df["date"].dt.dayofweek
     df["year"] = df["date"].dt.year
@@ -46,52 +44,54 @@ def prepare_test_data(test_df, train_df, oil_df, stores_df, holidays_df):
 
     return full_df[full_df["id"].isin(test_df["id"])].copy()
 
-base_path = Path(__file__).parent.parent
-raw_path = base_path / "data" / "raw"
 
-print("Cargando datos para predicción...")
-test = pd.read_csv(raw_path / "test.csv")
-train = pd.read_csv(raw_path / "train.csv")
-oil = pd.read_csv(raw_path / "oil.csv")
-stores = pd.read_csv(raw_path / "stores.csv")
-holidays = pd.read_csv(raw_path / "holidays_events.csv")
+if __name__ == "__main__":
+    base_path = Path(__file__).parent.parent
+    raw_path = base_path / "data" / "raw"
 
-# Completar la serie diaria del precio del petróleo.
-oil["date"] = pd.to_datetime(oil["date"])
-all_days = pd.date_range(start=oil["date"].min(), end=test["date"].max(), freq="D")
-oil = (
-    oil.set_index("date")
-    .reindex(all_days)
-    .ffill()
-    .bfill()
-    .reset_index()
-    .rename(columns={"index": "date"})
-)
+    print("Cargando datos para predicción...")
+    test = pd.read_csv(raw_path / "test.csv", parse_dates=["date"])
+    train = pd.read_csv(raw_path / "train.csv", parse_dates=["date"])
+    oil = pd.read_csv(raw_path / "oil.csv")
+    stores = pd.read_csv(raw_path / "stores.csv")
+    holidays = pd.read_csv(raw_path / "holidays_events.csv")
 
-print("Preparando variables de test...")
-test_processed = prepare_test_data(test, train, oil, stores, holidays)
+    # Completar la serie diaria del precio del petróleo.
+    oil["date"] = pd.to_datetime(oil["date"])
+    all_days = pd.date_range(start=oil["date"].min(), end=test["date"].max(), freq="D")
+    oil = (
+        oil.set_index("date")
+        .reindex(all_days)
+        .ffill()
+        .bfill()
+        .reset_index()
+        .rename(columns={"index": "date"})
+    )
 
-# La codificación debe coincidir con la del notebook.
-for col in ["family", "city", "state", "type"]:
-    test_processed[col] = test_processed[col].astype("category").cat.codes
+    print("Preparando variables de test...")
+    test_processed = prepare_test_data(test, train, oil, stores, holidays)
 
-features = [
-    "store_nbr",
-    "family",
-    "onpromotion",
-    "type",
-    "cluster",
-    "month",
-    "day_of_week",
-    "is_weekend",
-    "is_holiday",
-    "dcoilwtico",
-    "sales_lag_16",
-    "sales_lag_21",
-    "sales_lag_30",
-    "sales_roll_mean_7",
-    "sales_roll_mean_14",
-    "sales_roll_mean_30",
-]
+    # La codificación debe coincidir con la del notebook.
+    for col in ["family", "city", "state", "type"]:
+        test_processed[col] = test_processed[col].astype("category").cat.codes
 
-# La inferencia requiere el modelo guardado por el notebook.
+    features = [
+        "store_nbr",
+        "family",
+        "onpromotion",
+        "type",
+        "cluster",
+        "month",
+        "day_of_week",
+        "is_weekend",
+        "is_holiday",
+        "dcoilwtico",
+        "sales_lag_16",
+        "sales_lag_21",
+        "sales_lag_30",
+        "sales_roll_mean_7",
+        "sales_roll_mean_14",
+        "sales_roll_mean_30",
+    ]
+
+    # La inferencia requiere el modelo guardado por el notebook.

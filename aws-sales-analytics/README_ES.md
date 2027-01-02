@@ -61,7 +61,6 @@ La limpieza elimina las tablas externas, la base y los objetos bajo el prefijo e
 
 Los recursos de AWS se eliminaron después de guardar estos datos.
 
-
 | Mes | Canal | Pedidos completados | Ingresos (CLP) | Posición |
 |---|---|---:|---:|---:|
 | 2026-01 | Online | 2 | 40.000 | 1 |
@@ -69,13 +68,13 @@ Los recursos de AWS se eliminaron después de guardar estos datos.
 | 2026-02 | Online | 2 | 40.000 | 1 |
 | 2026-02 | Tienda | 2 | 40.000 | 1 |
 
-Online lideró en enero y empató con Tienda en febrero. La consulta excluyó los pedidos cancelados. Marketplace quedó fuera del ranking porque todos sus pedidos estaban cancelados.
+Online lideró en enero y empató con Tienda en febrero. Marketplace quedó fuera del ranking porque todos sus pedidos estaban cancelados.
 
 Desde esta carpeta, `python3 -m unittest -v` ejecuta la consulta de análisis contra los mismos CSV mediante SQLite y verifica las cuatro filas.
 
 ## Panel
 
-[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/)
+[![Abrir en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-aws-sales.streamlit.app/?lang=es)
 
 Clona el repositorio completo para incluir `portfolio_ui/`. Ejecuta estos comandos desde la carpeta del proyecto.
 

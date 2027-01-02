@@ -18,7 +18,7 @@ venv/
 *.pkl
 *.h5
 
-# Models - archivos de pesos (demasiado grandes para GitHub)
+# Generated artifacts and checkpoints / Artefactos generados y puntos de control
 *.json
 *.joblib
 *.safetensors

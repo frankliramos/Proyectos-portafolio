@@ -34,13 +34,13 @@ streamlit run app.py
 
 Open `http://localhost:8501`. The dashboard reads `dashboard/data_forecast.csv`, exported by the modeling notebook. With the CSV, you can compare actual and forecast sales by store and family, review WAPE and bias, and inspect daily forecasts.
 
-The public dashboard shows only the validation results, because the sales data is not published. With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
+Without the CSV, the public dashboard displays the validation scores hard-coded in the app (RMSLE 0.40 and WAPE 16.9%). With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
 
 ![Sales forecasting dashboard](../assets/proyecto2-dashboard.png)
 
 ## Prepare the data and reproduce validation
 
-Place `train.csv`, `oil.csv`, `stores.csv`, `holidays_events.csv` and `transactions.csv` from the Kaggle competition in `data/raw/`. Run this command from the project directory.
+Place `train.csv`, `oil.csv`, `stores.csv`, `holidays_events.csv` and `transactions.csv` from the Kaggle competition in `data/raw/`. To prepare test features with `python src/predict.py`, also place `test.csv` in that directory. To prepare the training data, run this command from the project directory.
 
 ```bash
 python src/feature_engineering.py
@@ -50,7 +50,7 @@ The script creates `data/processed/train_features.parquet`. Run [notebook 02](./
 
 ## Limitations
 
-Validation covers a single 15-day period. WAPE measures total absolute error as a share of observed sales. The dashboard displays saved predictions. Inventory outcomes remain untested.
+XGBoost used the same 15 days for early stopping and for computing RMSLE and WAPE. These scores do not provide an independent evaluation. WAPE measures total absolute error as a share of observed sales. The dashboard displays saved predictions. Inventory outcomes remain untested.
 
 ## References
 

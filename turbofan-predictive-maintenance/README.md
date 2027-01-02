@@ -25,7 +25,7 @@ FD001 simulates turbofan degradation under one operating condition.
 - `unit_id`: Unique engine identifier
 - `time_cycles`: Time step (cycle number)
 - `op_1`, `op_2`, `op_3`: Operational settings
-- `s_1` to `s_21`: 21 sensor measurements (temperature, pressure, speed, etc.)
+- `s_1` to `s_21`: 21 sensor measurements (temperature, pressure, speed, etc.). Data preparation renames these columns to `sensor_1` through `sensor_21`.
 - `RUL`: Remaining Useful Life (target variable)
 
 **Data Source**: [NASA Prognostics Data Repository](https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/)

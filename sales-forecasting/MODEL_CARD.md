@@ -24,7 +24,7 @@ The table also includes `year`, `city` and `state`, which are outside the model'
 
 ## Training and validation
 
-The 15-day run fits `log1p(sales)` with XGBoost using `tree_method='hist'`, `device='cuda'`, learning rate 0.03 and maximum depth 10. The last 15 days serve as the validation set for early stopping and scoring. The notebook clips negative log-scale predictions to 0 and applies `expm1` to recover units.
+The 15-day run fits `log1p(sales)` with XGBoost using `tree_method='hist'`, `device='cuda'`, learning rate 0.03 and maximum depth 10. The model uses the same final 15 days for early stopping and for computing RMSLE and WAPE. These scores do not provide an independent evaluation. The notebook clips negative log-scale predictions to 0 and applies `expm1` to recover units.
 
 | Evaluation | Metric | Value |
 |------------|--------|-------|
@@ -38,7 +38,7 @@ The log for the 30-day run includes boosting round 1,277. The 15-day experiment 
 
 The holdout covers stores and families in Ecuador. The model estimates units, and the dashboard displays saved predictions without testing inventory decisions or horizons beyond 15 days. The preprocessing shifts historical rolling windows by 16 observations, but fills missing transaction features with store averages before the temporal split.
 
-The public dashboard shows only the validation results, because the sales data is not published. With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
+Without the CSV, the public dashboard displays the validation scores hard-coded in the app (RMSLE 0.40 and WAPE 16.9%). With `dashboard/data_forecast.csv` in place, it also shows daily sales and the error by store and category.
 
 ## References
 

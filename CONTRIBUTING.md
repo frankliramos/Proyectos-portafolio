@@ -21,7 +21,7 @@ git push origin feature/your-description
 
 ## Code and documentation
 
-- Follow PEP 8 and keep Python lines at or below 100 characters. Use type hints where practical and short Google-style docstrings for public functions and classes.
+- Follow PEP 8 and keep Python lines at or below 120 characters. Use type hints where practical and short Google-style docstrings for public functions and classes.
 - Keep notebook cells in execution order and use Markdown to explain the main steps. Clear outputs before committing with `Kernel → Restart & Clear Output`. Example notebook names are `01_eda_projectname.ipynb` and `02_modeling.ipynb`.
 - Update `README.md` and `README_ES.md` when a change affects both versions. Document new source modules and keep credentials, private keys and personal data out of the pull request.
 
@@ -29,7 +29,7 @@ Format and lint Python with the following commands.
 
 ```bash
 black .
-flake8 . --max-line-length=100
+flake8 . --max-line-length=120
 ```
 
 For turbofan predictive maintenance (Proyecto 1), run `python -m pytest` from its project folder.

@@ -25,7 +25,7 @@ FD001 simula la degradación de motores turbofan bajo una sola condición operat
 - `unit_id`: Identificador único del motor
 - `time_cycles`: Paso de tiempo (número de ciclo)
 - `op_1`, `op_2`, `op_3`: Configuraciones operacionales
-- `s_1` a `s_21`: 21 mediciones de sensores (temperatura, presión, velocidad, etc.)
+- `s_1` a `s_21`: 21 mediciones de sensores (temperatura, presión, velocidad, etc.). Al preparar los datos, estas columnas pasan a llamarse `sensor_1` a `sensor_21`.
 - `RUL`: Vida Útil Remanente (variable objetivo)
 
 **Fuente de Datos**: [NASA Prognostics Data Repository](https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/)
