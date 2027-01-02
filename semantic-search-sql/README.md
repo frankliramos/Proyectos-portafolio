@@ -53,6 +53,10 @@ The measurement has limits: there are few queries, the marks had no second revie
 
 ## Dashboard
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-semantic-search.streamlit.app/?lang=en)
+
+To run it locally:
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py

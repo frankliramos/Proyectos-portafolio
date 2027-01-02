@@ -151,6 +151,10 @@ aws rds delete-db-cluster --db-cluster-identifier olist-complaints --skip-final-
 
 ## Dashboard
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://franklin-customer-complaints.streamlit.app/?lang=en)
+
+To run it locally:
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py

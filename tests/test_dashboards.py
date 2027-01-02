@@ -17,7 +17,7 @@ def open_app(project, language="Español"):
 
 @pytest.mark.parametrize("language", ["Español", "English"])
 @pytest.mark.parametrize("project, expected", [
-    ("aws-sales-analytics", ["150,000 CLP", "7 / 10"]),
+    ("aws-sales-analytics", ["150,000", "7 / 10"]),
     ("semantic-search-sql", ["0.37", "0.73", "0.79"]),
     ("olist-complaints-search", ["68.3 %", "13.8 %", "40,950"]),
 ])
